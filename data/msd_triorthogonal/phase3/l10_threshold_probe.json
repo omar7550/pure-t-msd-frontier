@@ -1,0 +1,74 @@
+{
+  "target": "Small-blocklength one-copy (u | u+v) probe at (L=10, r=4), n_parent=2048, dim_A=386",
+  "catalogue_reference": {
+    "label": "1675.373.4.a",
+    "n": 1675,
+    "k": 373,
+    "d": 4,
+    "gamma_9dp": ["1.083456779", "1.083456780"]
+  },
+  "evidence_class": "non-exhaustive search probe (says nothing about non-existence)",
+  "probes": [
+    {
+      "k": 371,
+      "n": 1677,
+      "t": 15,
+      "r_chk": 26,
+      "gamma_9dp": ["1.088195798", "1.088195799"],
+      "status": "found_d4",
+      "local_p_iters": 1000,
+      "best_sigma_colls": 0,
+      "sigma_triples": 1364,
+      "sa_h_steps_to_zero": 1,
+      "seconds": 0.09
+    },
+    {
+      "k": 372,
+      "n": 1676,
+      "t": 14,
+      "r_chk": 25,
+      "gamma_9dp": ["1.085823811", "1.085823812"],
+      "status": "found_d4_verified",
+      "local_p_iters": 2000,
+      "best_sigma_colls": 0,
+      "sigma_triples": 2799,
+      "sa_h_steps_to_zero": 446,
+      "A_4": 776214,
+      "exhaustive_triples_checked": 10349790,
+      "moment_violations": 0,
+      "seconds": 1.35,
+      "note": "One qubit short of catalogue #1 [[1675,373,4]]; not included in the frontier-beating headline table."
+    },
+    {
+      "k": 373,
+      "n": 1675,
+      "t": 13,
+      "r_chk": 24,
+      "gamma_9dp": ["1.083456779", "1.083456780"],
+      "status": "not_found_in_budget",
+      "p_trials": 2,
+      "local_p_iters": 5000,
+      "best_sigma_colls": 3,
+      "sigma_triples": 5507,
+      "sa_h_steps": 40000,
+      "best_screen_bad": 2,
+      "seconds": 18.48
+    },
+    {
+      "k": 374,
+      "n": 1674,
+      "t": 12,
+      "r_chk": 23,
+      "gamma_9dp": ["1.081094676", "1.081094677"],
+      "status": "not_found_in_budget",
+      "p_trials": 3,
+      "local_p_iters": 8000,
+      "best_sigma_colls": 16,
+      "sigma_triples": 11111,
+      "sa_h_steps": 60000,
+      "best_screen_bad": 21,
+      "seconds": 52.33,
+      "diagnostic": "At t=12 (2^12=4096 syndromes for |Z|=650 points), expected random sigma-collisions (~51.6) and sigma-triples (~11,130, expected C3 violations ~43.5) exceed the single-bit-flip SA basin because flipping one h[j] toggles ~|Z|/2 values of mu(z)."
+    }
+  ]
+}

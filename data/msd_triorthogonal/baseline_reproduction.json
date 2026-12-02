@@ -1,0 +1,762 @@
+{
+ "source": {
+  "source": "https://github.com/shubhamj810/magic-state-factory-repo",
+  "source_commit": "7f738166c013444c401f7afde04294f8627afc4e",
+  "source_file": "master_catalog/master_catalog.json",
+  "license": "Apache-2.0"
+ },
+ "provenance": {
+  "source_sha256": "14527fe23390ac8efacb0ad5d26ea1d5e21df0b930d36ba590a83dc2859aef03",
+  "files": {
+   "src/qc_lab/msd_triorthogonal.py": "7c3861935cf480108cc4646766abb0bc2b7469b4147fc5d7876a04296be9174d",
+   "src/qc_lab/distance_ilp.py": "8532ba77503a4a5b6e56df77fef66b4b9151ce3998d50797373b158cbb8f8e99",
+   "scripts/certify_msd_triorthogonal.py": "45c211ae1867f9c63a1c605809af8ea2adc8047aadd34ebf3b39d7b8b1c70483",
+   "scripts/msd_dz_enum.c": "ce0f345d4c55988cd1caeb14909e3ac61b92b436fd5e83c662e296a222cb2c5e"
+  }
+ },
+ "factories": {
+  "15.1.3.a": {
+   "exact_oracle": {
+    "n": 15,
+    "k": 1,
+    "r": 4,
+    "N": 5,
+    "moment_violations": [],
+    "moments_ok": true,
+    "check_rank": 4,
+    "full_rank": 5,
+    "checks_independent": true,
+    "outputs_independent_mod_checks": true,
+    "reduced": true,
+    "zero_syndrome_columns": [],
+    "syndrome_collision": null,
+    "d_ge_3": true,
+    "A_3": 35,
+    "weight3_witness": [
+     0,
+     1,
+     2
+    ],
+    "seconds": 0.0
+   },
+   "c11_enumerator": {
+    "engine": "msd_dz_enum.c (C11, exhaustive)",
+    "cflags": "-std=c11 -O2 -Wall -Wextra -Werror -DNDEBUG -fsanitize=undefined -fno-sanitize-recover=all",
+    "per_weight": [
+     {
+      "n": 15,
+      "k": 1,
+      "r": 4,
+      "weight": 1,
+      "accepted": 0,
+      "accepted_harmful": 0
+     },
+     {
+      "n": 15,
+      "k": 1,
+      "r": 4,
+      "weight": 2,
+      "accepted": 0,
+      "accepted_harmful": 0
+     },
+     {
+      "n": 15,
+      "k": 1,
+      "r": 4,
+      "weight": 3,
+      "accepted": 35,
+      "accepted_harmful": 35,
+      "d_Z": 3,
+      "witness": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "seconds": 0.002,
+    "d_Z": 3,
+    "A_d": 35,
+    "witness": [
+     0,
+     1,
+     2
+    ]
+   },
+   "brouwer_zimmermann": {
+    "d_Z": 3,
+    "lower_bound_exact": true,
+    "witness_support": [
+     0,
+     13,
+     14
+    ],
+    "stats": {
+     "engine": "gf2-information-set-enumeration",
+     "candidates": 66,
+     "max_candidates": 20000000,
+     "code_dimension": 11,
+     "information_set_ranks": [
+      11,
+      4
+     ],
+     "message_weights_completed": [
+      2,
+      0
+     ],
+     "lower_bound": 3,
+     "best_weight_found": 3
+    },
+    "seconds": 0.001
+   },
+   "highs_milp": {
+    "d_Z": 3,
+    "lower_bound_exact": false,
+    "witness_support": [
+     0,
+     7,
+     8
+    ],
+    "stats": {
+     "engine": "milp-highs",
+     "solver": "scipy.optimize.milp (HiGHS), scipy 1.18.1",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": 3.0,
+     "mip_dual_bound": 3.0,
+     "mip_gap": 0.0,
+     "mip_node_count": 1,
+     "variables": 21,
+     "constraints": 6,
+     "time_limit": 600.0
+    },
+    "seconds": 0.371
+   },
+   "d_Z": 3,
+   "d_Z_exact_engines": [
+    "bz",
+    "c11",
+    "syndrome_criterion"
+   ],
+   "milp_agrees": true,
+   "catalog_A_d": 35,
+   "A_d_matches_catalog": true,
+   "gamma": 2.464974,
+   "frontier": {
+    "n": 15,
+    "k": 1,
+    "d": 3,
+    "gamma": 2.464974,
+    "n_over_k": 15.0,
+    "paper_2610_06535_table1": {
+     "best_same_d_at_n_le": {
+      "n": 15,
+      "k": 1,
+      "d": 3,
+      "gamma": 2.464974
+     },
+     "strictly_lower_gamma": false,
+     "dominated_by": [
+      {
+       "n": 15,
+       "k": 1,
+       "d": 3
+      }
+     ]
+    },
+    "live_catalog": {
+     "best_same_d_at_n_le": {
+      "n": 15,
+      "k": 1,
+      "d": 3,
+      "gamma": 2.464974,
+      "label": "15.1.3.a"
+     },
+     "strictly_lower_gamma": false,
+     "dominated_by": [
+      {
+       "n": 15,
+       "k": 1,
+       "d": 3
+      }
+     ]
+    },
+    "paper_table3_same_d": {
+     "d": 3,
+     "haah_hastings": {
+      "n": 863,
+      "k": 161,
+      "gamma": 1.528
+     },
+     "n": 750,
+     "k": 210,
+     "gamma_printed": 1.159,
+     "gamma_exact": 1.158703,
+     "beats": false
+    }
+   }
+  },
+  "49.1.5.a": {
+   "exact_oracle": {
+    "n": 49,
+    "k": 1,
+    "r": 11,
+    "N": 12,
+    "moment_violations": [],
+    "moments_ok": true,
+    "check_rank": 11,
+    "full_rank": 12,
+    "checks_independent": true,
+    "outputs_independent_mod_checks": true,
+    "reduced": true,
+    "zero_syndrome_columns": [],
+    "syndrome_collision": null,
+    "d_ge_3": true,
+    "A_3": 0,
+    "weight3_witness": null,
+    "seconds": 0.0
+   },
+   "c11_enumerator": {
+    "engine": "msd_dz_enum.c (C11, exhaustive)",
+    "cflags": "-std=c11 -O2 -Wall -Wextra -Werror -DNDEBUG -fsanitize=undefined -fno-sanitize-recover=all",
+    "per_weight": [
+     {
+      "n": 49,
+      "k": 1,
+      "r": 11,
+      "weight": 1,
+      "accepted": 0,
+      "accepted_harmful": 0
+     },
+     {
+      "n": 49,
+      "k": 1,
+      "r": 11,
+      "weight": 2,
+      "accepted": 0,
+      "accepted_harmful": 0
+     },
+     {
+      "n": 49,
+      "k": 1,
+      "r": 11,
+      "weight": 3,
+      "accepted": 0,
+      "accepted_harmful": 0
+     },
+     {
+      "n": 49,
+      "k": 1,
+      "r": 11,
+      "weight": 4,
+      "accepted": 401,
+      "accepted_harmful": 0
+     },
+     {
+      "n": 49,
+      "k": 1,
+      "r": 11,
+      "weight": 5,
+      "accepted": 1819,
+      "accepted_harmful": 1819,
+      "d_Z": 5,
+      "witness": [
+       0,
+       1,
+       2,
+       7,
+       8
+      ]
+     }
+    ],
+    "seconds": 0.004,
+    "d_Z": 5,
+    "A_d": 1819,
+    "witness": [
+     0,
+     1,
+     2,
+     7,
+     8
+    ]
+   },
+   "brouwer_zimmermann": {
+    "d_Z": 5,
+    "lower_bound_exact": true,
+    "witness_support": [
+     0,
+     25,
+     26,
+     47,
+     48
+    ],
+    "stats": {
+     "engine": "gf2-information-set-enumeration",
+     "candidates": 82992,
+     "max_candidates": 20000000,
+     "code_dimension": 38,
+     "information_set_ranks": [
+      38,
+      11
+     ],
+     "message_weights_completed": [
+      4,
+      0
+     ],
+     "lower_bound": 5,
+     "best_weight_found": 5
+    },
+    "seconds": 0.124
+   },
+   "highs_milp": {
+    "d_Z": 5,
+    "lower_bound_exact": false,
+    "witness_support": [
+     1,
+     4,
+     5,
+     41,
+     42
+    ],
+    "stats": {
+     "engine": "milp-highs",
+     "solver": "scipy.optimize.milp (HiGHS), scipy 1.18.1",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": 4.999999999999926,
+     "mip_dual_bound": 4.999999999999926,
+     "mip_gap": 0.0,
+     "mip_node_count": 103,
+     "variables": 62,
+     "constraints": 13,
+     "time_limit": 600.0
+    },
+    "seconds": 0.177
+   },
+   "d_Z": 5,
+   "d_Z_exact_engines": [
+    "bz",
+    "c11"
+   ],
+   "milp_agrees": true,
+   "catalog_A_d": 1819,
+   "A_d_matches_catalog": true,
+   "gamma": 2.418124,
+   "frontier": {
+    "n": 49,
+    "k": 1,
+    "d": 5,
+    "gamma": 2.418124,
+    "n_over_k": 49.0,
+    "paper_2610_06535_table1": {
+     "best_same_d_at_n_le": {
+      "n": 49,
+      "k": 1,
+      "d": 5,
+      "gamma": 2.418124
+     },
+     "strictly_lower_gamma": false,
+     "dominated_by": [
+      {
+       "n": 49,
+       "k": 1,
+       "d": 5
+      }
+     ]
+    },
+    "live_catalog": {
+     "best_same_d_at_n_le": {
+      "n": 49,
+      "k": 1,
+      "d": 5,
+      "gamma": 2.418124,
+      "label": "49.1.5.a"
+     },
+     "strictly_lower_gamma": false,
+     "dominated_by": [
+      {
+       "n": 49,
+       "k": 1,
+       "d": 5
+      }
+     ]
+    },
+    "paper_table3_same_d": {
+     "d": 5,
+     "haah_hastings": {
+      "n": 887,
+      "k": 137,
+      "gamma": 1.161
+     },
+     "n": 879,
+     "k": 145,
+     "gamma_printed": 1.12,
+     "gamma_exact": 1.119677,
+     "beats": false
+    }
+   }
+  },
+  "63.11.3.a": {
+   "exact_oracle": {
+    "n": 63,
+    "k": 11,
+    "r": 6,
+    "N": 17,
+    "moment_violations": [],
+    "moments_ok": true,
+    "check_rank": 6,
+    "full_rank": 17,
+    "checks_independent": true,
+    "outputs_independent_mod_checks": true,
+    "reduced": true,
+    "zero_syndrome_columns": [],
+    "syndrome_collision": null,
+    "d_ge_3": true,
+    "A_3": 651,
+    "weight3_witness": [
+     0,
+     1,
+     56
+    ],
+    "seconds": 0.0
+   },
+   "c11_enumerator": {
+    "engine": "msd_dz_enum.c (C11, exhaustive)",
+    "cflags": "-std=c11 -O2 -Wall -Wextra -Werror -DNDEBUG -fsanitize=undefined -fno-sanitize-recover=all",
+    "per_weight": [
+     {
+      "n": 63,
+      "k": 11,
+      "r": 6,
+      "weight": 1,
+      "accepted": 0,
+      "accepted_harmful": 0
+     },
+     {
+      "n": 63,
+      "k": 11,
+      "r": 6,
+      "weight": 2,
+      "accepted": 0,
+      "accepted_harmful": 0
+     },
+     {
+      "n": 63,
+      "k": 11,
+      "r": 6,
+      "weight": 3,
+      "accepted": 651,
+      "accepted_harmful": 651,
+      "d_Z": 3,
+      "witness": [
+       0,
+       1,
+       56
+      ]
+     }
+    ],
+    "seconds": 0.002,
+    "d_Z": 3,
+    "A_d": 651,
+    "witness": [
+     0,
+     1,
+     56
+    ]
+   },
+   "brouwer_zimmermann": {
+    "d_Z": 3,
+    "lower_bound_exact": true,
+    "witness_support": [
+     7,
+     57,
+     60
+    ],
+    "stats": {
+     "engine": "gf2-information-set-enumeration",
+     "candidates": 1653,
+     "max_candidates": 20000000,
+     "code_dimension": 57,
+     "information_set_ranks": [
+      57,
+      6
+     ],
+     "message_weights_completed": [
+      2,
+      0
+     ],
+     "lower_bound": 3,
+     "best_weight_found": 3
+    },
+    "seconds": 0.005
+   },
+   "highs_milp": {
+    "d_Z": 3,
+    "lower_bound_exact": false,
+    "witness_support": [
+     50,
+     57,
+     58
+    ],
+    "stats": {
+     "engine": "milp-highs",
+     "solver": "scipy.optimize.milp (HiGHS), scipy 1.18.1",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": 3.0,
+     "mip_dual_bound": 3.0,
+     "mip_gap": 0.0,
+     "mip_node_count": 76,
+     "variables": 91,
+     "constraints": 18,
+     "time_limit": 600.0
+    },
+    "seconds": 0.243
+   },
+   "d_Z": 3,
+   "d_Z_exact_engines": [
+    "bz",
+    "c11",
+    "syndrome_criterion"
+   ],
+   "milp_agrees": true,
+   "catalog_A_d": 651,
+   "A_d_matches_catalog": true,
+   "gamma": 1.588585,
+   "frontier": {
+    "n": 63,
+    "k": 11,
+    "d": 3,
+    "gamma": 1.588585,
+    "n_over_k": 5.727273,
+    "paper_2610_06535_table1": {
+     "best_same_d_at_n_le": {
+      "n": 63,
+      "k": 11,
+      "d": 3,
+      "gamma": 1.588585
+     },
+     "strictly_lower_gamma": false,
+     "dominated_by": [
+      {
+       "n": 63,
+       "k": 11,
+       "d": 3
+      }
+     ]
+    },
+    "live_catalog": {
+     "best_same_d_at_n_le": {
+      "n": 63,
+      "k": 11,
+      "d": 3,
+      "gamma": 1.588585,
+      "label": "63.11.3.a"
+     },
+     "strictly_lower_gamma": false,
+     "dominated_by": [
+      {
+       "n": 63,
+       "k": 11,
+       "d": 3
+      }
+     ]
+    },
+    "paper_table3_same_d": {
+     "d": 3,
+     "haah_hastings": {
+      "n": 863,
+      "k": 161,
+      "gamma": 1.528
+     },
+     "n": 750,
+     "k": 210,
+     "gamma_printed": 1.159,
+     "gamma_exact": 1.158703,
+     "beats": false
+    }
+   }
+  },
+  "127.23.3.a": {
+   "exact_oracle": {
+    "n": 127,
+    "k": 23,
+    "r": 7,
+    "N": 30,
+    "moment_violations": [],
+    "moments_ok": true,
+    "check_rank": 7,
+    "full_rank": 30,
+    "checks_independent": true,
+    "outputs_independent_mod_checks": true,
+    "reduced": true,
+    "zero_syndrome_columns": [],
+    "syndrome_collision": null,
+    "d_ge_3": true,
+    "A_3": 2667,
+    "weight3_witness": [
+     0,
+     1,
+     6
+    ],
+    "seconds": 0.002
+   },
+   "c11_enumerator": {
+    "engine": "msd_dz_enum.c (C11, exhaustive)",
+    "cflags": "-std=c11 -O2 -Wall -Wextra -Werror -DNDEBUG -fsanitize=undefined -fno-sanitize-recover=all",
+    "per_weight": [
+     {
+      "n": 127,
+      "k": 23,
+      "r": 7,
+      "weight": 1,
+      "accepted": 0,
+      "accepted_harmful": 0
+     },
+     {
+      "n": 127,
+      "k": 23,
+      "r": 7,
+      "weight": 2,
+      "accepted": 0,
+      "accepted_harmful": 0
+     },
+     {
+      "n": 127,
+      "k": 23,
+      "r": 7,
+      "weight": 3,
+      "accepted": 2667,
+      "accepted_harmful": 2667,
+      "d_Z": 3,
+      "witness": [
+       0,
+       1,
+       6
+      ]
+     }
+    ],
+    "seconds": 0.003,
+    "d_Z": 3,
+    "A_d": 2667,
+    "witness": [
+     0,
+     1,
+     6
+    ]
+   },
+   "brouwer_zimmermann": {
+    "d_Z": 3,
+    "lower_bound_exact": true,
+    "witness_support": [
+     4,
+     111,
+     124
+    ],
+    "stats": {
+     "engine": "gf2-information-set-enumeration",
+     "candidates": 7260,
+     "max_candidates": 20000000,
+     "code_dimension": 120,
+     "information_set_ranks": [
+      120,
+      7
+     ],
+     "message_weights_completed": [
+      2,
+      0
+     ],
+     "lower_bound": 3,
+     "best_weight_found": 3
+    },
+    "seconds": 0.069
+   },
+   "highs_milp": {
+    "d_Z": 3,
+    "lower_bound_exact": false,
+    "witness_support": [
+     36,
+     108,
+     124
+    ],
+    "stats": {
+     "engine": "milp-highs",
+     "solver": "scipy.optimize.milp (HiGHS), scipy 1.18.1",
+     "status": 0,
+     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "objective": 3.0,
+     "mip_dual_bound": 3.0,
+     "mip_gap": 0.0,
+     "mip_node_count": 180,
+     "variables": 180,
+     "constraints": 31,
+     "time_limit": 600.0
+    },
+    "seconds": 0.893
+   },
+   "d_Z": 3,
+   "d_Z_exact_engines": [
+    "bz",
+    "c11",
+    "syndrome_criterion"
+   ],
+   "milp_agrees": true,
+   "catalog_A_d": 2667,
+   "A_d_matches_catalog": true,
+   "gamma": 1.555319,
+   "frontier": {
+    "n": 127,
+    "k": 23,
+    "d": 3,
+    "gamma": 1.555319,
+    "n_over_k": 5.521739,
+    "paper_2610_06535_table1": {
+     "best_same_d_at_n_le": {
+      "n": 127,
+      "k": 23,
+      "d": 3,
+      "gamma": 1.555319
+     },
+     "strictly_lower_gamma": false,
+     "dominated_by": [
+      {
+       "n": 127,
+       "k": 23,
+       "d": 3
+      }
+     ]
+    },
+    "live_catalog": {
+     "best_same_d_at_n_le": {
+      "n": 127,
+      "k": 23,
+      "d": 3,
+      "gamma": 1.555319,
+      "label": "127.23.3.a"
+     },
+     "strictly_lower_gamma": false,
+     "dominated_by": [
+      {
+       "n": 127,
+       "k": 23,
+       "d": 3
+      }
+     ]
+    },
+    "paper_table3_same_d": {
+     "d": 3,
+     "haah_hastings": {
+      "n": 863,
+      "k": 161,
+      "gamma": 1.528
+     },
+     "n": 750,
+     "k": 210,
+     "gamma_printed": 1.159,
+     "gamma_exact": 1.158703,
+     "beats": false
+    }
+   }
+  }
+ }
+}

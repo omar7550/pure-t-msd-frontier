@@ -1,0 +1,184 @@
+{
+ "catalogue": {
+  "repository": "https://github.com/shubhamj810/magic-state-factory-repo",
+  "commit": "7f738166c013444c401f7afde04294f8627afc4e",
+  "ls_remote_head_verified_utc": "2026-12-02T14:34:31Z",
+  "ls_remote_head_commit": "7f738166c013444c401f7afde04294f8627afc4e",
+  "pure_T_rows": 1522,
+  "excluded_non_pure_T_rows": [
+   {
+    "label": "25.2.2.a",
+    "n": 25,
+    "k": 2,
+    "d": 2,
+    "gate_family": "T",
+    "gate": "0+01"
+   },
+   {
+    "label": "76.2.4.a",
+    "n": 76,
+    "k": 2,
+    "d": 4,
+    "gate_family": "T",
+    "gate": "0+01"
+   },
+   {
+    "label": "117.2.4.a",
+    "n": 117,
+    "k": 2,
+    "d": 4,
+    "gate_family": "T",
+    "gate": "0+01"
+   }
+  ],
+  "exact_d3_rows": 350
+ },
+ "paper_2610_06535v1": {
+  "table_v_total_rows": 220,
+  "table_v_exact_d3_rows": 149,
+  "table_iii_d3_row": {
+   "d": 3,
+   "haah_hastings": {
+    "n": 863,
+    "k": 161,
+    "gamma": 1.528
+   },
+   "n": 750,
+   "k": 210,
+   "gamma_printed": 1.159,
+   "gamma_exact": 1.158703
+  }
+ },
+ "wills_2608_24000v1": {
+  "source": "A. Wills, arXiv:2608.24000v1 (Aug 2026)",
+  "lemma41_m_checked": [
+   3,
+   104
+  ],
+  "lemma41_d3_members_count": 0,
+  "lemma41_d3_proof_note": "For positive integers h, w <= r, d = min(C(r+1, >w), 2^(r-h+1) + C(r-h+1, >w)). If h = r then d <= 2; if h <= r - 1 and w = r then d = 1; if h <= r - 1 and w <= r - 1 then r >= 2, C(r+1, >w) >= r + 2 >= 4, and 2^(r-h+1) >= 4, so d >= 4. Hence no admissible Lemma 4.1 member has d = 3.",
+  "example38_d3_m_checked": [
+   4,
+   30
+  ],
+  "example38_d3_family": "[[2^m - 1, 1, 3]] for m >= 4 (r = 1, w = 0)",
+  "example38_d3_best": {
+   "m": 4,
+   "r": 1,
+   "w": 0,
+   "n": 15,
+   "k": 1,
+   "d": 3,
+   "formula": "ln(15/1)/ln(3)",
+   "enclosure_9dp": [
+    "2.464973520",
+    "2.464973521"
+   ],
+   "float_approx": 2.464973521
+  }
+ },
+ "asymptotic_limit": {
+  "family": "four-block one-copy a = 1 designs: k = 2^L - 2 - C(L,2), n = 3*2^L + 2 + C(L,2)",
+  "ratio_limit": "n / k -> 3 as L -> infinity",
+  "gamma_limit": "ln(3) / ln(3) = 1 (strictly approached from above: gamma > 1 for all finite L)"
+ },
+ "phase1_regression_file": "data/msd_triorthogonal/phase4/phase1_regression.json",
+ "phase1_regression_pass": true,
+ "certificates": [
+  {
+   "file": "data/msd_triorthogonal/phase4/qc-msd-2351-721-3.json",
+   "id": "fb10f16_2351_721",
+   "n": 2351,
+   "k": 721,
+   "d_Z": 3,
+   "r": 13,
+   "N": 734,
+   "A_3": 376985,
+   "gamma_enclosure_9dp": [
+    "1.075863544",
+    "1.075863545"
+   ],
+   "columns_sha256": "d042b615ccec537ff6d325abd5fcc9d9699705f586823fd46aa8428c86bb4ec4",
+   "role": "Strictly Pareto-dominates catalogue n <= 2400 champion [[2360,712,3]]"
+  },
+  {
+   "file": "data/msd_triorthogonal/phase4/qc-msd-3119-977-3.json",
+   "id": "fb10_3119_977",
+   "n": 3119,
+   "k": 977,
+   "d_Z": 3,
+   "r": 13,
+   "N": 990,
+   "A_3": 926753,
+   "gamma_enclosure_9dp": [
+    "1.056588458",
+    "1.056588459"
+   ],
+   "columns_sha256": "e784e4946d08f451e8a85afe1eb84a6e5e2acada27b961b173417666aa1903e7",
+   "role": "Strictly Pareto-dominates global #1 catalogue d = 3 factory [[3122,974,3]]"
+  },
+  {
+   "file": "data/msd_triorthogonal/phase4/qc-msd-6201-1991-3.json",
+   "id": "fb11_6201_1991",
+   "n": 6201,
+   "k": 1991,
+   "d_Z": 3,
+   "r": 14,
+   "N": 2005,
+   "A_3": 3880430,
+   "gamma_enclosure_9dp": [
+    "1.034098704",
+    "1.034098705"
+   ],
+   "columns_sha256": "2581bb36402a1711b44ee0ed499fe3af0a56f9e0f96ab734e64262eb6760bd03",
+   "role": "Global d = 3 pure-T frontier at L = 11"
+  },
+  {
+   "file": "data/msd_triorthogonal/phase4/qc-msd-12356-4028-3.json",
+   "id": "fb12_12356_4028",
+   "n": 12356,
+   "k": 4028,
+   "d_Z": 3,
+   "r": 15,
+   "N": 4043,
+   "A_3": 15982252,
+   "gamma_enclosure_9dp": [
+    "1.020261480",
+    "1.020261481"
+   ],
+   "columns_sha256": "8b139bab44a9a697cadfc831ad4b36a77603f3f8aceb06d41cf834b9ff23b668",
+   "role": "Global d = 3 pure-T frontier at L = 12"
+  },
+  {
+   "file": "data/msd_triorthogonal/phase4/qc-msd-24656-8112-3.json",
+   "id": "fb13_24656_8112",
+   "n": 24656,
+   "k": 8112,
+   "d_Z": 3,
+   "r": 16,
+   "N": 8128,
+   "A_3": 65199390,
+   "gamma_enclosure_9dp": [
+    "1.011890949",
+    "1.011890950"
+   ],
+   "columns_sha256": "f94cb91b28a4c821ee3f6a32ef5b3120037b5b0981a24b06c5500aa296895a84",
+   "role": "Global d = 3 pure-T frontier at L = 13"
+  }
+ ],
+ "provenance": {
+  "source_sha256": "bbac6e429f48fbf08d866d4c9e208ba0291e9e55549c5f8d391f1159790aa362",
+  "files": {
+   "scripts/msd_phase4_engine.c": "cd8e1fdc087d810f9e62e2707712d6085606fd970d1f49fa8aa5bac0c05aeea9",
+   "scripts/msd_phase4_verify_hash.c": "a3cab10515cea629f662834f701a204a1a49ce9e8650a7cd1fb39bf78fe5a7e2",
+   "scripts/msd_phase4_verify_sort.c": "b7dcd32e397adcac2a8a3be29f7e5e46e0fc3521189c085a2b7a493993fffc90",
+   "scripts/msd_phase4_pipeline.py": "caa50a399f65dd7b045ca8bb4e3fecb0579d5e5179f0348d3a714a9d6d5f0770",
+   "src/qc_lab/msd_triorthogonal.py": "7c3861935cf480108cc4646766abb0bc2b7469b4147fc5d7876a04296be9174d",
+   "src/qc_lab/msd_uuv.py": "9be0569cc7f5b2411f1d456917ea39f8d06ed1278f9c270fb9ac557dcd511c59",
+   "scripts/msd_dz_enum.c": "ce0f345d4c55988cd1caeb14909e3ac61b92b436fd5e83c662e296a222cb2c5e",
+   "scripts/msd_mitm.c": "a92653879c75536c14c33c77b27e23368ca1e1692e599bce548818f1f472d4d6",
+   "data/msd_triorthogonal/frontier_snapshot.json": "452038ce2438c2591881afed68c1dcadcb2e76a36fd5c64c22b7d4246140d43c",
+   "data/msd_triorthogonal/uuv_d4_catalogue_gates.json": "65a5fec7645e4eda669fdd9ac3b87ac456259ba11df3bca6b773d55108edd740"
+  }
+ }
+}

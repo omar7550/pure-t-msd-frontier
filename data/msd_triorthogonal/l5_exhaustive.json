@@ -1,0 +1,171 @@
+{
+ "L": 5,
+ "seed": 7,
+ "validation": {
+  "instances_with_equal_counts": 3000,
+  "positives_confirmed_by_oracle": 12
+ },
+ "W12": {
+  "Z": [
+   3,
+   7,
+   11,
+   12,
+   13,
+   14,
+   19,
+   23,
+   27,
+   28,
+   29,
+   30
+  ],
+  "a": 1,
+  "dim_K": 5,
+  "injective_H": 0,
+  "triangles": 0,
+  "solutions": []
+ },
+ "F8": [
+  {
+   "orbit_size": 42,
+   "Z": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "a": 2,
+   "dim_K": 6,
+   "injective_H": 0,
+   "triangles": 0,
+   "solutions": []
+  },
+  {
+   "orbit_size": 168,
+   "Z": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ],
+   "a": 1,
+   "dim_K": 5,
+   "injective_H": 0,
+   "triangles": 0,
+   "solutions": []
+  },
+  {
+   "orbit_size": 2688,
+   "Z": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    16
+   ],
+   "a": 1,
+   "dim_K": 5,
+   "injective_H": 256,
+   "triangles": 0,
+   "solutions": []
+  },
+  {
+   "orbit_size": 336,
+   "Z": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    16,
+    17
+   ],
+   "a": 1,
+   "dim_K": 5,
+   "injective_H": 0,
+   "triangles": 0,
+   "solutions": []
+  },
+  {
+   "orbit_size": 2016,
+   "Z": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    16,
+    18
+   ],
+   "a": 1,
+   "dim_K": 5,
+   "injective_H": 128,
+   "triangles": 0,
+   "solutions": []
+  },
+  {
+   "orbit_size": 5376,
+   "Z": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    16,
+    24
+   ],
+   "a": 1,
+   "dim_K": 5,
+   "injective_H": 192,
+   "triangles": 2304,
+   "solutions": []
+  }
+ ],
+ "A0": {
+  "samples": 2000,
+  "dim_K_5": 2000,
+  "with_injective_H": 1970,
+  "with_triangle": 1475,
+  "solutions": []
+ },
+ "seconds": 148.2
+}

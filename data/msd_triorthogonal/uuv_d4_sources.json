@@ -1,0 +1,192 @@
+{
+ "catalogue": {
+  "repository": "https://github.com/shubhamj810/magic-state-factory-repo",
+  "license": "Apache-2.0",
+  "commit": "7f738166c013444c401f7afde04294f8627afc4e",
+  "files_sha256": {
+   "master_catalog/master_catalog.json": "7bc432ec8be0495cbbbb50c5de591d2c4e4efcefa529fc613c7e0eb9d4c16a72",
+   "master_catalog/master_catalog_large.json": "16170ecddb95cf4105926ea4eff429d26321bcd56e5bd4f7108137490bd8258a",
+   "master_catalog/MASTER_CATALOG.md": "ae1a5de1308f59e4f3e6efc7b4304ba3a0bab45dd71a6d9760e626ee583363df",
+   "theory/01_factories_and_distance.md": "1f4246f58e069fa4fbc12fd9dd1d12aefc5589c94708c0d70422a405db29655d"
+  },
+  "distance_definition": {
+   "file": "theory/01_factories_and_distance.md",
+   "section": "Circuit distance",
+   "definition": "d = min { |F| : XOR_{m in F} S_m = 0 and XOR_{m in F} P_m != 0 }, stated there to be the Z-distance of the generalized-triorthogonal CSS code built from the same rows",
+   "reporting_convention": "the verifiers are exact through weight 4; a catalogued d = 5 means no damaging fault of weight 4 or less"
+  },
+  "gamma_definition": {
+   "file": "master_catalog/MASTER_CATALOG.md",
+   "definition": "gamma = log(n/k)/log d"
+  },
+  "refs_observed": {
+   "observed_utc": "2026-11-30T12:55:36Z",
+   "command": "git ls-remote https://github.com/shubhamj810/magic-state-factory-repo.git",
+   "output": [
+    "7f738166c013444c401f7afde04294f8627afc4e HEAD",
+    "7f738166c013444c401f7afde04294f8627afc4e refs/heads/main",
+    "d6889c1393f887231037daa5bb671717dab870af refs/heads/submission/issue-1",
+    "d6889c1393f887231037daa5bb671717dab870af refs/pull/2/head",
+    "5a364465b726409ce24e2762a85a11f1cadb129c refs/pull/2/merge"
+   ]
+  }
+ },
+ "paper": {
+  "arxiv": "2610.06535",
+  "version": "v1",
+  "v1_submitted_utc": "2026-10-05T15:36:37Z",
+  "authors": "S. P. Jain, A. Wills, S. Singh",
+  "tables_used": "TABLE V ('Factories with a pure T^{(x)k} output: k independent magic states. Only the highest k at each n and d is listed.', TeX label tab:catalogue), parsed from the v1 TeX source into the snapshot, which stores it under the key paper_2610_06535_table1; and TABLE III ('The punctured Reed-Muller factories tabulated by Haah and Hastings [haah2018codes], beside the lowest overhead exponent we find at n<=1000 for the same distance.', TeX label tab:rates), for its d = 4 row",
+  "v1_eprint_sha256": "6d7d5965b790331e0ac3ce497378321e98b720359ea1f1b1b6f35d73c54d589b",
+  "v1_pdf_sha256": "c61801e80615bb28652aeb7a4d4efcedff2eba6530a8bd3060407afc9413ada5",
+  "v1_main_tex_sha256": "37fb3ebf27058a4b9ac375f78791f304cadbda0383b68cdd1925002a703a1caf",
+  "table_numbering": "printed numbers in v1: TABLE I tab:bydistance (classes by distance), II tab:flagship (highlighted factories), III tab:rates (punctured Reed-Muller factories of Haah and Hastings beside the paper's lowest exponents), IV tab:readings (binary matrix formulation), V tab:catalogue (pure-T factories, via \\refstepcounter{table}), VI tab:catalogue-mixed (other outputs)",
+  "table_iii_d4_row": {
+   "haah_hastings": {
+    "n": 872,
+    "k": 152,
+    "d": 4,
+    "printed_gamma": "1.260"
+   },
+   "this_work": {
+    "n": 429,
+    "k": 83,
+    "d": 4,
+    "printed_gamma": "1.185"
+   }
+  }
+ },
+ "arxiv_search": {
+  "observed_utc": "2026-11-30T19:34:58Z",
+  "interface": "arXiv export API (search_query), results sorted by submission date",
+  "window": "submittedDate from 2026-10-01 to 2026-11-30",
+  "queries": {
+   "all:triorthogonal": [
+    "2611.31953",
+    "2610.29457",
+    "2610.21879",
+    "2610.08012",
+    "2610.06535"
+   ],
+   "abs:\"magic state distillation\"": [
+    "2611.15952",
+    "2611.05047",
+    "2610.37840",
+    "2610.36963",
+    "2610.29457",
+    "2610.21879",
+    "2610.18225",
+    "2610.06811",
+    "2610.06730",
+    "2610.06535",
+    "2610.03605"
+   ],
+   "abs:\"transversal T\"": [
+    "2611.16691",
+    "2611.04964",
+    "2610.09341"
+   ],
+   "abs:\"weighted Reed-Muller\"": []
+  },
+  "previous_observation": {
+   "observed_utc": "2026-11-30",
+   "queries": {
+    "all:triorthogonal": [
+     "2611.31953",
+     "2610.29457",
+     "2610.21879",
+     "2610.08012",
+     "2610.06535"
+    ],
+    "abs:\"magic state distillation\"": [
+     "2611.15952",
+     "2611.05047",
+     "2610.37840",
+     "2610.36963",
+     "2610.29457",
+     "2610.21879",
+     "2610.18225",
+     "2610.06811",
+     "2610.06730",
+     "2610.06535",
+     "2610.03605"
+    ],
+    "abs:\"transversal T\"": [
+     "2611.16691",
+     "2611.04964",
+     "2610.09341"
+    ]
+   },
+   "same_hits_for_these_queries": true
+  },
+  "use": "hits are listed for the record only; none of them except 2610.06535 is used as a comparator, and their contents are not assessed here"
+ },
+ "weighted_rm_paper": {
+  "arxiv": "2608.24000",
+  "version": "v1",
+  "title": "Improved Quantum Codes with Transversal T Gates",
+  "authors": "A. Wills",
+  "v1_submitted_utc": "2026-08-25T02:44:20Z",
+  "v1_eprint_sha256": "dd4570bf79b83a6dd582a02bfa34d6819b633a59cb587530bd4e1355029ef84f",
+  "v1_pdf_sha256": "456b0262fe5fdade122443fd3790bb6510a2c10b06aa8754f57817f4ef987339",
+  "v1_main_tex_sha256": "d80a98b7f79b9df7313d38d64b272894b47f43718fbc2d0008fc2522bb8cbd9e",
+  "versions_observed": {
+   "observed_utc": "2026-11-30T19:30:20Z",
+   "interface": "arXiv export API id_list=2608.24000 and the abstract page",
+   "versions": [
+    "v1"
+   ]
+  },
+  "quotes": {
+   "Definition 1.1": "We say that a quantum code supports a transversal T gate if the application of the physical T gate separately on every physical qubit (the physical transversal T gate) executes the logical T gate separately on every logical qubit (the logical transversal T gate).",
+   "Remark 1.2": "Note that it is common to consider T gate transversality as the situation where physical T on each physical qubit executes logical T^dagger on each logical qubit [hastings2018distillation]. We consider this situation to be the same as Definition 1.1, and do not distinguish between them throughout the paper.",
+   "Proposition 2.20": "Suppose that the classical linear code C in the above construction is 8-divisible, and suppose that we make a choice of logical basis for the quantum CSS code Q as given in Proposition 2.18. The physical operator acting transversally with T on each physical qubit executes the operator T^dagger on each logical qubit transversally, that is, T^{(x)n} = (T^dagger)^{(x)k}. In short, Q supports a transversal T gate (without Clifford corrections).",
+   "Lemma 4.1": "Let s be a vector of length m, where s = (1, 1, 1, ..., 1, 1, h) [m - 1 ones], for some positive integer h. [...] We further consider positive integers w, r for which w, h <= r and 2r <= m - 2 + h. With these choices, we consider the downsets Delta = W_{s,r}, Gamma = {A subset of [m-1] : |A| <= w}. [...] Then, the corresponding quantum code arising from Proposition 3.7 is well-defined, and has parameters [[n, k, d]], where n = 2^m - k, k = sum_{i=0}^{w} C(m-1, i), d = min{ C(r+1, >w), 2^{r-h+1} + C(r-h+1, >w) }, where C(A, >B) := sum_{i=B+1}^{A} C(A, i), and the sum is taken to be zero if B + 1 > A. Moreover, if the three conditions 3r < m - 1 + h, 2r < m - 1, r < m - 2 all hold, then the corresponding quantum code supports a transversal T gate.",
+   "Definition 2.15": "Let s = (s_1, s_2, ..., s_m) be a vector of positive integers. [...] |A|_s = sum_{i in A} s_i [...] Given a choice of s, and a positive integer r, we have a classical weighted Reed-Muller code defined as C(W_{s,r}), where W_{s,r} := {A subset of [m] : |A|_s <= r}."
+  },
+  "statements_with_a_transversal_T_gate": {
+   "Lemma 4.1": "explicit [[n, k, d]] for every admissible (m, h, w, r); its distance-4 members are enumerated in uuv_d4_lemma41_family.json",
+   "Example 3.4": "the Hastings-Haah choice of downsets, Delta = {A : |A| <= r} and Gamma = {A : |A| <= w} with 0 <= w < r < m/2; a statement about the classical punctured Reed-Muller code C(Delta, Gamma), whose distance is sum_{i=w+1}^{m-r} C(m-r, i); it states no quantum code and no transversal gate",
+   "Example 3.8": "the quantum code Q(Delta, Gamma) of the downsets of Example 3.4 (w < r, 2r < m): k = sum_{i<=w} C(m, i), n = 2^m - k, distance C(r+1, >w), transversal T if 3r < m; its members with d = 4 and 3r < m are exactly those with r = 2 and w = 1, that is [[2^m - m - 1, m + 1, 4]] for m >= 7 (97 members for m up to 103, enumerated in uuv_d4_lemma41_family.json under example_3_8_members_d4); each of them has a larger gamma than both certified factories",
+   "Theorems 1, 2, 4 and Corollary 3, Sections 4.2, 4.3, 5": "asymptotic statements (k and d in Omega(...) form, existence via random hypergraphs, concatenation with Haah's codes); none states a code of distance 4",
+   "tables": "the paper has no table of codes"
+  },
+  "pure_T_status": "the paper's codes give logical T^dagger on every logical qubit with no Clifford correction (Proposition 2.20, whose proof the paper omits as standard, and Proposition 3.7); the catalogue's pure-T gate 0+1+...+(k-1) allows a diagonal Clifford correction (theory/01_factories_and_distance.md, section The Clifford correction: 'T rather than T^dagger for the 15-to-1'), so these codes are pure-T factories in the catalogue's sense on the paper's word; for the members [[475,37,4]] (m = 9) and [[1872,176,4]] (m = 11) it is also checked here (tests/test_msd_uuv.py)",
+  "forward_citations": {
+   "observed_utc": "2026-11-30T19:30:34Z",
+   "inspire": {
+    "record": "https://inspirehep.net/api/literature?q=arxiv:2608.24000",
+    "control_number": 3195568,
+    "citation_count": 8,
+    "query": "https://inspirehep.net/api/literature?q=refersto:recid:3195568",
+    "citing": [
+     "2609.08203",
+     "2609.26691",
+     "2609.35129",
+     "2609.38996",
+     "2610.06535",
+     "2610.06730",
+     "2610.06811",
+     "2611.04964"
+    ]
+   },
+   "openalex": {
+    "work": "W7204246110",
+    "cited_by_count": 8,
+    "query": "https://api.openalex.org/works?filter=cites:W7204246110",
+    "note": "the anonymous daily budget of the API was exhausted for this address; the same query was retrieved through a third-party fetch",
+    "citing": [
+     "2609.08203",
+     "2609.26691",
+     "2609.35129",
+     "2609.38996",
+     "2610.06535",
+     "2610.06730",
+     "2610.06811",
+     "2611.04964"
+    ]
+   },
+   "use": "listed for the record; 2610.06535 is population (b); the contents of the others are not assessed here"
+  }
+ }
+}

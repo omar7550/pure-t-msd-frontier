@@ -1,0 +1,290 @@
+{
+  "claim": "[[6625,1567,4]] pure-T^1567 generalised triorthogonal factory (binary CSS), d_Z = 4 exactly",
+  "parameters": {
+    "n": 6625,
+    "k": 1567,
+    "d_Z": 4,
+    "r_chk": 32,
+    "N": 1599
+  },
+  "construction": {
+    "family": "(u | u+v) weighted Reed-Muller parent, one-copy design",
+    "L": 12,
+    "r": 5,
+    "k": 1567,
+    "n": 6625,
+    "copy1_count": 769,
+    "is_downset_on_y0": false,
+    "design_file": "data/msd_triorthogonal/phase3/designs/uuv12_6625_1567.json",
+    "design_sha256": "3668a39fb1394c85ac2916e8bd169734bbb98e7afb44ceaa098dc79370268729"
+  },
+  "verification": {
+    "certified_property": "Z-distance of the factory: d_Z = min{ wt(e) : e in GF(2)^n, G_0 e = 0, G_1 e != 0 }, the smallest number of input Z faults that pass every check (accepted) and flip at least one output (harmful); equivalently the Z-distance of the CSS code with X-stabilisers G_0, X-logicals G_1 and Z-stabilisers ker G. This is the distance d of the catalogue (theory/01_factories_and_distance.md, section Circuit distance) and of gamma = log(n/k)/log(d).",
+    "d_Z": 4,
+    "A_4": 61158793,
+    "d_Z_exact_engines": [
+      "msd_uuv_phase3_verify_hash",
+      "msd_uuv_phase3_verify_sort",
+      "msd_dz_enum",
+      "msd_mitm"
+    ],
+    "cflags_phase3": "-std=c11 -O3 -Wall -Wextra -Werror -DNDEBUG -fsanitize=undefined -fno-sanitize-recover=all -pthread",
+    "triorthogonality": {
+      "design_file": "uuv12_6625_1567.json",
+      "design_sha256": "3668a39fb1394c85ac2916e8bd169734bbb98e7afb44ceaa098dc79370268729",
+      "L": 12,
+      "r": 5,
+      "k": 1567,
+      "n": 6625,
+      "copy1_count": 769,
+      "is_downset_on_y0": false,
+      "lemma1_exact": {
+        "L": 12,
+        "r": 5,
+        "two_r_plus_1_lt_L": true,
+        "dim_A": 1586,
+        "dim_B": 13,
+        "dim_W": 1599,
+        "degree_bounds_on_y1": {
+          "single_B": 1,
+          "pair_A_B": 6,
+          "pair_B_B": 2,
+          "triple_A_A_B": 11,
+          "triple_A_B_B": 7,
+          "triple_B_B_B": 3
+        },
+        "max_y1_degree": 11,
+        "min_y1_monomial_weight": 2,
+        "all_monomials_up_to_2r_plus_1_even": true,
+        "representative_degree_weights_verified": true,
+        "bravyi_haah_puncturing_closure": "W has all single, pair, and triple moments even; rowspace(W) preserves even single, pair, and triple moments; puncturing independent J yields [G_1_full; G_0_full] with G_1_full|_J = I_k and G_0_full|_J = 0, so dropping J flips only single moments of G_1 from even to odd and leaves every G_0 single moment, every pair moment, and every triple moment even."
+      },
+      "c11_puncturing_and_direct_moments": {
+        "rank_A_P": 1567,
+        "rank_G0": 32,
+        "full_rank": 1599,
+        "moments_checked": true,
+        "single_violations": 0,
+        "pair_violations": 0,
+        "triple_violations": 0,
+        "triples_checked": 968766,
+        "triples_exhaustive": false
+      },
+      "pure_t_triorthogonal_certified": true,
+      "python_full_oracle": {
+        "moments_ok": true,
+        "moment_violations": [],
+        "check_rank": 32,
+        "full_rank": 1599,
+        "reduced": true,
+        "d_ge_3": true
+      }
+    },
+    "c11_engine1_hash": {
+      "engine": "msd_uuv_phase3_verify_hash",
+      "mode": "design",
+      "L": 12,
+      "r_rm": 5,
+      "n": 6625,
+      "k": 1567,
+      "r_chk": 32,
+      "N": 1599,
+      "rank_A_P": 1567,
+      "rank_G0": 32,
+      "full_rank": 1599,
+      "reduced": true,
+      "w1_accepted": 0,
+      "w2_accepted": 0,
+      "w3_accepted": 0,
+      "w1_harmful": 0,
+      "w2_harmful": 0,
+      "w3_harmful": 0,
+      "d_Z": 4,
+      "w4_accepted": 61158793,
+      "A_4": 61158793,
+      "witness": [
+        2685,
+        5699,
+        5667,
+        6367
+      ],
+      "witness_raw_verified": true,
+      "moments_checked": true,
+      "single_violations": 0,
+      "pair_violations": 0,
+      "triple_violations": 0,
+      "triples_checked": 968766,
+      "triples_exhaustive": false,
+      "moments_seconds": 0.356,
+      "build_seconds": 0.076,
+      "distance_seconds": 13.853,
+      "total_seconds": 14.287
+    },
+    "c11_engine2_sort": {
+      "engine": "msd_uuv_phase3_verify_sort",
+      "mode": "design",
+      "L": 12,
+      "r_rm": 5,
+      "n": 6625,
+      "k": 1567,
+      "r_chk": 32,
+      "N": 1599,
+      "rank_A_P": 1567,
+      "rank_G0": 32,
+      "g0_vanishes_on_J": true,
+      "reduced": true,
+      "w1_accepted": 0,
+      "w2_accepted": 0,
+      "w3_accepted": 0,
+      "d_Z": 4,
+      "witness": [
+        2760,
+        6090,
+        2786,
+        6115
+      ],
+      "witness_parent_verified": true,
+      "harmful_parent_generator": "B_lin:6",
+      "build_seconds": 0.033,
+      "distance_seconds": 0.089,
+      "total_seconds": 0.122
+    },
+    "phase12_crosscheck": {
+      "msd_dz_enum_d_Z": 4,
+      "msd_dz_enum_A_4": 61158793,
+      "msd_dz_enum_witness": [
+        1009,
+        3036,
+        1221,
+        2222
+      ],
+      "msd_mitm_d_Z": 4,
+      "msd_mitm_A_4": 61158793,
+      "msd_mitm_witness": [
+        41,
+        5335,
+        3390,
+        6183
+      ],
+      "python_witness_recheck": true
+    }
+  },
+  "frontier": {
+    "snapshot": "data/msd_triorthogonal/frontier_snapshot.json",
+    "snapshot_sha256": "452038ce2438c2591881afed68c1dcadcb2e76a36fd5c64c22b7d4246140d43c",
+    "catalogue_gates": "data/msd_triorthogonal/uuv_d4_catalogue_gates.json",
+    "catalogue_gates_sha256": "65a5fec7645e4eda669fdd9ac3b87ac456259ba11df3bca6b773d55108edd740",
+    "prior_art_pin": "data/msd_triorthogonal/phase3/prior_art_pin.json",
+    "prior_art_pin_sha256": "e426332956cd04bc97cb97fe6b2f333550954c77df2aaa4ba68b66d335b6cad5",
+    "gamma": {
+      "expression": "ln(6625/1567)/ln(4)",
+      "lower_9dp": "1.039957637",
+      "upper_9dp": "1.039957638",
+      "sublinear_n_lt_4k": false,
+      "integer_sublinear_gap_4k_minus_n": -357
+    },
+    "sources": {
+      "live_catalog": {
+        "population_rows": 1522,
+        "rows_with_stated_d4": 98,
+        "rows_with_exact_d4": 98,
+        "lowest_gamma_exact_row": {
+          "n": 1675,
+          "k": 373,
+          "d": 4,
+          "label": "1675.373.4.a",
+          "gamma": {
+            "expression": "ln(1675/373)/ln(4)",
+            "lower_9dp": "1.083456779",
+            "upper_9dp": "1.083456780",
+            "sublinear_n_lt_4k": false,
+            "integer_sublinear_gap_4k_minus_n": -183
+          }
+        },
+        "ours_lower_than_every_exact_row": true,
+        "integer_test_against_lowest": {
+          "lhs_n_ours_times_k_row": 2471125,
+          "rhs_n_row_times_k_ours": 2624725,
+          "strictly_lower": true
+        },
+        "rows_dominating_ours": []
+      },
+      "paper_2610_06535_v1_table_V": {
+        "population_rows": 220,
+        "rows_with_stated_d4": 28,
+        "rows_with_exact_d4": 28,
+        "lowest_gamma_exact_row": {
+          "n": 1675,
+          "k": 373,
+          "d": 4,
+          "gamma": {
+            "expression": "ln(1675/373)/ln(4)",
+            "lower_9dp": "1.083456779",
+            "upper_9dp": "1.083456780",
+            "sublinear_n_lt_4k": false,
+            "integer_sublinear_gap_4k_minus_n": -183
+          }
+        },
+        "ours_lower_than_every_exact_row": true,
+        "integer_test_against_lowest": {
+          "lhs_n_ours_times_k_row": 2471125,
+          "rhs_n_row_times_k_ours": 2624725,
+          "strictly_lower": true
+        },
+        "rows_dominating_ours": []
+      }
+    },
+    "vs_phase2_6626_1566": {
+      "phase2_n": 6626,
+      "phase2_k": 1566,
+      "lhs_n_ours_times_k_p2": 10374750,
+      "rhs_n_p2_times_k_ours": 10382942,
+      "ours_strictly_lower_gamma": true,
+      "ours_strictly_pareto_dominates": true
+    }
+  },
+  "lemma41_family": {
+    "family_data": "data/msd_triorthogonal/phase3/lemma41_phase3_crossings.json",
+    "ours_below_every_d4_member_with_m_at_most": 102,
+    "first_member_below_ours": {
+      "m": 103,
+      "h": 49,
+      "w": 49,
+      "r": 50,
+      "n_str": "8197632097998978770642992076268",
+      "k_str": "1943572703826856441330633566740",
+      "n_bit_length": 103,
+      "d": 4,
+      "gamma_9dp": [
+        "1.038248084",
+        "1.038248085"
+      ],
+      "ours_below_every_d4_member_with_m_at_most": 102
+    },
+    "one_parameter_family_first_r_below_ours": {
+      "r": 50,
+      "m": 103,
+      "h": 49,
+      "w": 49,
+      "n_str": "8197632097998978770642992076268",
+      "k_str": "1943572703826856441330633566740",
+      "n_bit_length": 103,
+      "d": 4,
+      "gamma_9dp": [
+        "1.038248084",
+        "1.038248085"
+      ]
+    }
+  },
+  "provenance": {
+    "source_sha256": "b9063b4160dbfc7c77df8e35061c89c2829c6102bd605baa5c2a01e0520f759b",
+    "files": {
+      "scripts/msd_uuv_phase3_engine.c": "cb30ea85e8b09196ed41ec28f7c1658cf3a6a3902492d5df541afee2fd98eb1c",
+      "scripts/msd_uuv_phase3_verify_hash.c": "51ecef5c68799c7c51d2ac8e92605ba3b479c033bfdc702c9b6ebf61589bbd48",
+      "scripts/msd_uuv_phase3_verify_sort.c": "cd5e6393d344ea2b24a376e92eca9f0767dd84183a1b78ae1158b2027e2bd08e",
+      "scripts/verify_msd_uuv_phase3_triorth.py": "e4df68bf6079913001ec2a7a53fb5d159ce1e0088270cbf84123ae5a353aedc6",
+      "scripts/msd_uuv_phase3_lemma41.py": "3d37c784d80eb284642d71016534496f7786983c9432e189be279b68d73ca7ad",
+      "scripts/certify_msd_uuv_phase3.py": "da583b2ead8f817af494af78ab62675c81a1b85f5f3c73be5a75c05613dae3f2"
+    }
+  }
+}

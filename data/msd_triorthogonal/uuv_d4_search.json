@@ -1,0 +1,30 @@
+{
+ "script": "scripts/search_msd_uuv.py",
+ "mode": "random",
+ "designs": [
+  {
+   "design": "uuv12_6626_1566.json",
+   "L": 12,
+   "r": 5,
+   "k": 1566,
+   "seed": 3,
+   "iters": 300,
+   "trials": 400,
+   "draws_used": 10,
+   "reproduces_design_file": true,
+   "design_sha256": "465ecabb83ea44a8c758063f2920e412d4d0f0f69661029ff00648a796cd0f59"
+  },
+  {
+   "design": "uuv12_6630_1562.json",
+   "L": 12,
+   "r": 5,
+   "k": 1562,
+   "seed": 1,
+   "iters": 0,
+   "trials": 400,
+   "draws_used": 19,
+   "reproduces_design_file": true,
+   "design_sha256": "a9f0acf2b16fe72ad5fa53b76cfc4472e56261e8a1b65be874c9d8792cef2202"
+  }
+ ]
+}

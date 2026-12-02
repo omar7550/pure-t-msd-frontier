@@ -1,0 +1,153 @@
+{
+ "claim": "Phase 4 C11 engine and both independent C11 d_Z = 3 verifiers reproduce committed Phase 1 records bit-for-bit",
+ "cflags_phase4": "-std=c11 -O3 -Wall -Wextra -Werror -DNDEBUG -fsanitize=undefined -fno-sanitize-recover=all",
+ "cases": {
+  "qc-msd-798-226-3.json": {
+   "design": "data/msd_triorthogonal/designs/fb8_798_226.json",
+   "n": 798,
+   "k": 226,
+   "r": 11,
+   "committed_columns_sha256": "9c8d148aff124c19bdf8ca9406be377906ac80223f36c26bfacaffd1e948206f",
+   "engine_columns_sha256_match": true,
+   "committed_A_3": 49716,
+   "verify_hash": {
+    "engine": "msd_phase4_verify_hash",
+    "n": 798,
+    "k": 226,
+    "r": 11,
+    "reduced": true,
+    "zero_columns": 0,
+    "duplicate_columns": 0,
+    "w1_accepted": 0,
+    "w1_harmful": 0,
+    "w2_accepted": 0,
+    "w2_harmful": 0,
+    "w3_accepted": 49716,
+    "w3_harmful": 49716,
+    "d_Z": 3,
+    "A_3": 49716,
+    "witness": [
+     0,
+     4,
+     225
+    ],
+    "seconds": 0.007
+   },
+   "verify_sort": {
+    "engine": "msd_phase4_verify_sort",
+    "n": 798,
+    "k": 226,
+    "r": 11,
+    "reduced": true,
+    "zero_columns": 0,
+    "duplicate_columns": 0,
+    "w1_accepted": 0,
+    "w1_harmful": 0,
+    "w2_accepted": 0,
+    "w2_harmful": 0,
+    "w3_accepted": 49716,
+    "w3_harmful": 49716,
+    "d_Z": 3,
+    "A_3": 49716,
+    "witness": [
+     0,
+     4,
+     225
+    ],
+    "seconds": 0.011
+   },
+   "engine_seconds": 0.03,
+   "raw_witness_check": {
+    "support": [
+     0,
+     4,
+     225
+    ],
+    "accepted": true,
+    "harmful": true,
+    "flipped_outputs": 111
+   }
+  },
+  "qc-msd-1574-474-3.json": {
+   "design": "data/msd_triorthogonal/designs/fb9_1574_474.json",
+   "n": 1574,
+   "k": 474,
+   "r": 12,
+   "committed_columns_sha256": "de125cfcea9e33b7b69d0bdd1d6fdc45a7d6b646266f53d754bbe12b986ba22d",
+   "engine_columns_sha256_match": true,
+   "committed_A_3": 215813,
+   "verify_hash": {
+    "engine": "msd_phase4_verify_hash",
+    "n": 1574,
+    "k": 474,
+    "r": 12,
+    "reduced": true,
+    "zero_columns": 0,
+    "duplicate_columns": 0,
+    "w1_accepted": 0,
+    "w1_harmful": 0,
+    "w2_accepted": 0,
+    "w2_harmful": 0,
+    "w3_accepted": 215813,
+    "w3_harmful": 215813,
+    "d_Z": 3,
+    "A_3": 215813,
+    "witness": [
+     0,
+     1,
+     211
+    ],
+    "seconds": 0.024
+   },
+   "verify_sort": {
+    "engine": "msd_phase4_verify_sort",
+    "n": 1574,
+    "k": 474,
+    "r": 12,
+    "reduced": true,
+    "zero_columns": 0,
+    "duplicate_columns": 0,
+    "w1_accepted": 0,
+    "w1_harmful": 0,
+    "w2_accepted": 0,
+    "w2_harmful": 0,
+    "w3_accepted": 215813,
+    "w3_harmful": 215813,
+    "d_Z": 3,
+    "A_3": 215813,
+    "witness": [
+     0,
+     1,
+     211
+    ],
+    "seconds": 0.039
+   },
+   "engine_seconds": 0.3,
+   "raw_witness_check": {
+    "support": [
+     0,
+     1,
+     211
+    ],
+    "accepted": true,
+    "harmful": true,
+    "flipped_outputs": 241
+   }
+  }
+ },
+ "provenance": {
+  "source_sha256": "bbac6e429f48fbf08d866d4c9e208ba0291e9e55549c5f8d391f1159790aa362",
+  "files": {
+   "scripts/msd_phase4_engine.c": "cd8e1fdc087d810f9e62e2707712d6085606fd970d1f49fa8aa5bac0c05aeea9",
+   "scripts/msd_phase4_verify_hash.c": "a3cab10515cea629f662834f701a204a1a49ce9e8650a7cd1fb39bf78fe5a7e2",
+   "scripts/msd_phase4_verify_sort.c": "b7dcd32e397adcac2a8a3be29f7e5e46e0fc3521189c085a2b7a493993fffc90",
+   "scripts/msd_phase4_pipeline.py": "caa50a399f65dd7b045ca8bb4e3fecb0579d5e5179f0348d3a714a9d6d5f0770",
+   "src/qc_lab/msd_triorthogonal.py": "7c3861935cf480108cc4646766abb0bc2b7469b4147fc5d7876a04296be9174d",
+   "src/qc_lab/msd_uuv.py": "9be0569cc7f5b2411f1d456917ea39f8d06ed1278f9c270fb9ac557dcd511c59",
+   "scripts/msd_dz_enum.c": "ce0f345d4c55988cd1caeb14909e3ac61b92b436fd5e83c662e296a222cb2c5e",
+   "scripts/msd_mitm.c": "a92653879c75536c14c33c77b27e23368ca1e1692e599bce548818f1f472d4d6",
+   "data/msd_triorthogonal/frontier_snapshot.json": "452038ce2438c2591881afed68c1dcadcb2e76a36fd5c64c22b7d4246140d43c",
+   "data/msd_triorthogonal/uuv_d4_catalogue_gates.json": "65a5fec7645e4eda669fdd9ac3b87ac456259ba11df3bca6b773d55108edd740"
+  }
+ }
+}

@@ -1,0 +1,236 @@
+{
+  "observed_utc": "2026-12-02T13:35:34Z",
+  "magic_state_factory_repo": {
+    "url": "https://github.com/shubhamj810/magic-state-factory-repo.git",
+    "refs": {
+      "HEAD": "7f738166c013444c401f7afde04294f8627afc4e",
+      "refs/heads/main": "7f738166c013444c401f7afde04294f8627afc4e",
+      "refs/heads/submission/issue-1": "d6889c1393f887231037daa5bb671717dab870af",
+      "refs/pull/2/head": "d6889c1393f887231037daa5bb671717dab870af",
+      "refs/pull/2/merge": "5a364465b726409ce24e2762a85a11f1cadb129c"
+    },
+    "main_commit": "7f738166c013444c401f7afde04294f8627afc4e",
+    "matches_phase2_commit_7f738166": true
+  },
+  "arxiv_2608.24000": {
+    "versions_found": [
+      "[v1]"
+    ],
+    "version_snippets": [
+      "[v1]"
+    ]
+  },
+  "arxiv_2610.06535": {
+    "versions_found": [
+      "[v1]"
+    ],
+    "version_snippets": [
+      "[v1]"
+    ]
+  },
+  "arxiv_web_search_recent": {
+    "all:triorthogonal": [
+      "2611.41321",
+      "2611.31953",
+      "2610.29457",
+      "2610.21879",
+      "2610.08012",
+      "2610.06535",
+      "2609.30860",
+      "2606.28518",
+      "2609.08203",
+      "2608.11160",
+      "2606.07734",
+      "2605.25692",
+      "2605.24519",
+      "2603.25219",
+      "2602.14499"
+    ],
+    "abs:\"magic state distillation\"": [
+      "2612.01970",
+      "2612.01428",
+      "2612.00424",
+      "2612.00419",
+      "2611.15952",
+      "2611.05047",
+      "2610.37840",
+      "2610.36963",
+      "2610.31115",
+      "2610.29457",
+      "2610.21879",
+      "2610.18225",
+      "2610.06811",
+      "2610.06730",
+      "2610.06535"
+    ],
+    "abs:\"weighted Reed-Muller\"": [
+      "2608.24000",
+      "2505.10068",
+      "1907.13068",
+      "1904.08696",
+      "1701.01059"
+    ]
+  },
+  "inspire_2608_24000_citations": {
+    "total": 9,
+    "hits": [
+      {
+        "eprints": [
+          "2609.08203"
+        ],
+        "date": "2026-09-08",
+        "title": "Asymptotically good binary triorthogonal codes and higher-level transversal gates"
+      },
+      {
+        "eprints": [
+          "2611.04964"
+        ],
+        "date": "2026-11-03",
+        "title": "Substantially Improved Rate and Distance for Addressable Transversal Phase Gates"
+      },
+      {
+        "eprints": [
+          "2609.38996"
+        ],
+        "date": "2026-09-30",
+        "title": "Constant Rate Codes with Fully Addressable Transversal T: Good Codes, Sparse Checks"
+      },
+      {
+        "eprints": [
+          "2609.35129"
+        ],
+        "date": "2026-09-28",
+        "title": "Asymptotically Good Quantum Codes with Addressable Transversal T Gates"
+      },
+      {
+        "eprints": [
+          "2611.41321"
+        ],
+        "date": "2026-11-30",
+        "title": "One Construction To Find Them: Matrix Product Quantum Codes for More Logical Qubits and Finer $Z$-Rotations"
+      },
+      {
+        "eprints": [
+          "2609.26691"
+        ],
+        "date": "2026-09-22",
+        "title": "Parallelizable and addressable transversal non-Clifford gates on good quantum LDPC codes"
+      },
+      {
+        "eprints": [
+          "2610.06535"
+        ],
+        "date": "2026-10-05",
+        "title": "Symmetry and AI-assisted discovery of magic-state factories"
+      },
+      {
+        "eprints": [
+          "2610.06811"
+        ],
+        "date": "2026-10-05",
+        "title": "Polynomial-time simulation of non-Clifford quantum error correction"
+      },
+      {
+        "eprints": [
+          "2610.06730"
+        ],
+        "date": "2026-10-05",
+        "title": "Qubit CSS codes with Universal Transversal Gates"
+      }
+    ]
+  },
+  "zenodo": {
+    "\"magic state distillation\"": [
+      {
+        "id": 23096428,
+        "created": "2026-10-02T06:27:58.921328+00:00",
+        "title": "Non-Lineer Alan Teorilerinden Topolojik Kuantum Hesaplamaya Karma Arda\u015f\u0131k D\u00fczen Modellemesi ve Verimlilik Analizi",
+        "doi": "10.5281/zenodo.23096428"
+      },
+      {
+        "id": 22020742,
+        "created": "2026-08-20T03:05:30.716554+00:00",
+        "title": "THE TT-G41 RESEARCH INITIATIVE ANNOUNCES \"PROTEIN FOLD\": A FREE, OPEN-ACCESS STRUCTURAL BIOLOGY PLATFORM FOR HUMANITY",
+        "doi": "10.5281/zenodo.22020742"
+      },
+      {
+        "id": 22019729,
+        "created": "2026-08-20T00:53:11.240341+00:00",
+        "title": "VTQ-MM-and-Ly-Algebra-5-Fold-Framework-",
+        "doi": "10.5281/zenodo.22019729"
+      },
+      {
+        "id": 21803560,
+        "created": "2026-08-05T07:52:17.674622+00:00",
+        "title": "Postmodern Physics of Hamzah Information.(87)",
+        "doi": "10.5281/zenodo.21803560"
+      },
+      {
+        "id": 20802756,
+        "created": "2026-06-22T20:56:49.938675+00:00",
+        "title": "AEGIS-FTQC: A Unified Bias-Exploited Volumetric Fault-Tolerant Quantum Computing Architecture with Ly-Algebra 5-Fold Optimizations",
+        "doi": "10.5281/zenodo.20802756"
+      }
+    ],
+    "triorthogonal": [
+      {
+        "id": 24684549,
+        "created": "2026-11-30T13:07:49.389493+00:00",
+        "title": "Short qudit triorthogonal codes (v4): distance-4 codes for p = 5, 7, 11, 13, 17, 19, 23, [[10,1,4]]_p for p >= 11, and search logs for the p = 5 length bound",
+        "doi": "10.5281/zenodo.24684549"
+      },
+      {
+        "id": 23762226,
+        "created": "2026-10-29T10:32:04.567729+00:00",
+        "title": "The distance-4 footprint of T and CCZ distillation without qubit recycling: 9 \u2264 N_T(4) \u2264 10 and N_CCZ(4) = 10",
+        "doi": "10.5281/zenodo.23762226"
+      },
+      {
+        "id": 22850834,
+        "created": "2026-09-19T23:48:34.650919+00:00",
+        "title": "Dimension-Free Identifiability of (n+2) Symmetric Cubics over Dyadic Rings",
+        "doi": "10.5281/zenodo.22850834"
+      },
+      {
+        "id": 22168074,
+        "created": "2026-08-30T02:39:18.065087+00:00",
+        "title": "A Tight Ceiling for Coset-Split Magic-Cat-State Decompositions: dim(A) \u2264 m/2 is Optimal for Every Z4-Quadratic Affine Subspace of E_m, for Every Even m",
+        "doi": "10.5281/zenodo.22168074"
+      },
+      {
+        "id": 21684197,
+        "created": "2026-07-29T17:34:01.665806+00:00",
+        "title": "The Non-Clifford Route for the Isotropic [[486,6,9]] 4D Toric Code: Two Transversal No-Gos and an Exact Magic-State Distillation Cost",
+        "doi": "10.5281/zenodo.21684197"
+      }
+    ],
+    "\"weighted Reed-Muller\"": []
+  },
+  "post_nov30_arxiv_abstracts": [
+    {
+      "id": "2611.41321",
+      "title": "One Construction To Find Them: Matrix Product Quantum Codes for More Logical Qubits and Finer $Z$-Rotations",
+      "abstract": "Many protocols for preparing magic states, such as distillation and code switching, rely on quantum codes with transversal non-Clifford gates. Most existing constructions rely on puncturing, doubling, or numerical searches, and do not systematically provide many logical qubits together with a large distance. We introduce matrix product (MP) codes as a systematic framework for constructing $r$-orthogonal codes, i.e., CSS codes with a transversal logical $Z$-rotation by $\\pi/2^{r-1}$ (triorthogonal for $r=3$). The framework combines seed codes from consecutive levels of the Clifford hierarchy into codes with many logical qubits and preserves strong orthogonality, so no Clifford corrections are needed. The MP structure also yields an efficient qubit recycling technique that compresses distillation protocols built from MP codes. Among several new high-rate codes, a $[[105,15,3]]$ strongly triorthogonal code yields, after compression to $21$ logical qubits, a factory producing $15$ $T$ states without Clifford corrections. We show that minimal $r$-orthogonal codes correspond to supports of Reed-Muller codewords and deduce that the shortest $r$-orthogonal codes with two logical qubits and distance three have length $2^{r+2}-4$. For every $r\\ge2$ and even $k$, we construct $r$-orthogonal $[[2^r+(2^{r-1}-1)k,k,2]]$ codes that unify the H ($r=2$) and Bravyi-Haah ($r=3$) families and include the codes previously found by numerical search for $r=4$. They implement the logical gate without any correction operator and reduce an input error rate $p$ to $((2^{r-1}-1)k+1)p^2$ per output to leading order. Applying our construction to asymptotically good self-dual codes yields triorthogonal codes with overhead exponent $\\gamma\\to1$. Finally, a relaxed MP framework with an exact minimum-distance formula gives several closed-form families and explicit examples of triorthogonal codes."
+    },
+    {
+      "id": "2612.01970",
+      "title": "Distilling magic states with a two-qubit stabilizer code",
+      "abstract": "Magic state distillation (MSD) is a key ingredient of fault-tolerant quantum computation. A natural question is to identify the smallest MSD protocol. For protocols based on qubit stabilizer codes, the smallest known protocol so far uses a $[\\![3, 1, 1]\\!]$ code. Here, we introduce a smaller MSD protocol that uses a $[\\![2, 1, 1]\\!]$ repetition code and show it is the unique MSD protocol based on two-qubit stabilizer codes. We characterize its distillation performance and show that certain noisy inputs can be distilled into the non-stabilizer target state $\\cos(\\theta_\\star/2)|0\\rangle+\\sin(\\theta_\\star/2)|1\\rangle$, with $\\theta_\\star\\approx0.996$. We further show that adding the rotation associated with this state to Clifford+$T$ reduces gate synthesis costs. Numerically, single-qubit synthesis requires fewer non-Clifford gates on average at the same accuracy. Finally, we study its logical-level distillation performance using the $[\\![7, 1, 3]\\!]$ Steane code under circuit-level noise."
+    },
+    {
+      "id": "2612.01428",
+      "title": "Contextuality is not sufficient for magic state distillation",
+      "abstract": "Contextuality is a nonclassical behaviour exhibited by quantum systems which is hypothesised to play a vital role in realising quantum computational advantages. On odd-dimensional qudits, Wigner function negativity characterises contextuality with respect to stabiliser measurements. Veitch et al. conjectured in 2012 that every Wigner-negative state is distillable to a magic state that enables universal quantum computation. Prakash and Gupta made progress on this question by showing that, for each finite length, there exist contextual states that cannot be distilled to a pure nonstabiliser state by any distillation routine using stabiliser codes up to that length. We disprove the conjecture of Veitch et al. by exhibiting Wigner-negative states, on any number of qudits of any odd dimension, from which no pure nonstabiliser state can be distilled, even with arbitrarily many copies and postselection. The proof adapts the recent method of Kitzinger et al. used to establish the existence of multiqubit bound magic states."
+    },
+    {
+      "id": "2612.00424",
+      "title": "A Singleton bound for codes with transversal non-Clifford gates, and a Tsfasman-Vl\u0103du\u0163-Zink construction for large alphabets",
+      "abstract": "Magic state distillation relies on codes with a transversal non-Clifford gate. How good can such codes be? For $N$-qudit CSS codes over any field with $Z$-distance $d_Z$ and a transversal diagonal gate of degree $t$, we prove the transversal Singleton bound $(t-1)K_\\tau + t(d_Z-1) \\le N + t - 2$, where $K_\\tau$ counts the logical qudits that carry magic. For $t = 3$ this gives $2R + 3\\delta_Z \\le 1$, half the rate allowed by the quantum Singleton bound. The bound is tight, and it shows two published distance bounds to be exact. Over $\\mathbb{F}_{\\ell^2}$, in every characteristic, algebraic geometry codes achieve $(t-1)R + t\\delta_Z \\ge 1 - 2(t-1)/(\\ell-1)$, a Tsfasman-Vl\u0103du\u0163-Zink-type counterpart."
+    },
+    {
+      "id": "2612.00419",
+      "title": "Asymptotically good qutrit codes with a transversal single-qutrit non-Clifford gate",
+      "abstract": "Asymptotically good codes with a transversal single-qudit non-Clifford gate allow magic state distillation with constant overhead. For qutrits the cubic phase gate is a Pauli operator, and the natural non-Clifford gate is instead the qutrit analogue of $T$, $U = \\mathrm{diag}(1, \\zeta, \\zeta^{-1})$ with $\\zeta = e^{2\\pi i/9}$. We construct asymptotically good qutrit CSS codes on which transversal $U$, up to a Pauli correction, acts as $\\bar U$ on every logical qutrit, with rate $R$ and relative $Z$-distance $\\delta_Z \\ge 1/54 - 5R/12$. They are obtained from algebraic geometry codes over $\\mathbb{F}_{81}$ by an $\\mathbb{F}_3$-linear map $\\varphi : \\mathbb{F}_{81} \\to \\mathbb{F}_3^9$ with $\\sum_p \\varphi_p(a)\\varphi_p(b)\\varphi_p(c) = \\mathrm{Tr}(abc)$, which exists because every symmetric trilinear form over $\\mathbb{F}_3$ is a sum of cubes. The codes distill the magic state $U|+\\rangle$ with constant overhead, at low rate also with an efficient decoder."
+    }
+  ]
+}

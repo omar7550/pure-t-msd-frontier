@@ -1,0 +1,49 @@
+{
+ "L": 7,
+ "Z_size": 22,
+ "target": "[[406,106,3]]",
+ "generator": "scripts/t2_a0_relaxation.py cnf --L 7 --lex --redundant",
+ "cnf_header": "p cnf 242519 992561",
+ "cnf_sha256": "70d545fb2ead42c0ebd071ee073b778e016f0478b1ff15307dbf6caef4d5ae91",
+ "solver": "kissat 4.0.4",
+ "solver_options": "run 1: -q --time=30; run 2: -q --time=30 (--time=300 for cubes that assign every split variable)",
+ "solver_options_per_run": [
+  "-q --time=30",
+  "-q --time=30 (--time=300 for cubes that assign every split variable)"
+ ],
+ "checker": "drat-trim 2e3b2dc",
+ "split_order_length": 120,
+ "split_step": 2,
+ "cover_check": "exact: prefix-free on the split order and measures summing to one",
+ "leaves": 14916,
+ "leaves_refuted_and_verified": 14916,
+ "leaves_satisfiable": 0,
+ "leaves_other": 0,
+ "leaves_unsettled_assigning_every_point": 0,
+ "leaves_proof_not_verified": 0,
+ "open_cubes": 6937,
+ "open_cubes_assigning_every_point": 69,
+ "refuted_measure": "1326043223269067517094567261940927403/1329227995784915872903807060280344576",
+ "solver_seconds_total": 6344.7,
+ "checker_seconds_total": 21308.9,
+ "proof_bytes_total": 17191989218,
+ "wall_seconds": 4459.8,
+ "runs": 2,
+ "wall_seconds_per_run": [
+  2630.3,
+  1829.5
+ ],
+ "workers_per_run": [
+  48,
+  48
+ ],
+ "environment": "one cloud container per run, with one worker process per CPU the container reported; solver and checker built in the container from the source archives below",
+ "tool_sources": {
+  "kissat": "https://github.com/arminbiere/kissat/archive/refs/tags/rel-4.0.4.tar.gz",
+  "drat-trim": "https://github.com/marijnheule/drat-trim/archive/2e3b2dc0ecf938addbd779d42877b6ed69d9a985.tar.gz"
+ },
+ "leaves_sidecar": "t2_a0_l7.leaves.json.gz",
+ "leaves_sidecar_gzip_sha256": "c55616d480bc7dfcb3ca741dec93da34a715fd00ca6fd56bf68ba13b371db667",
+ "leaves_sidecar_json_sha256": "c99bab4e24d561ca9472f106386bd1ab64baba87e024b7b88c5d0b97df281031",
+ "decided_no_design": false
+}
