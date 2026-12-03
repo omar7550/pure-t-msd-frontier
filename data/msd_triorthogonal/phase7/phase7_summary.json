@@ -1,0 +1,58 @@
+{
+  "schema": "msd_phase7_summary_v1",
+  "compiler_flags": [
+    "-std=c11",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DNDEBUG",
+    "-fsanitize=undefined",
+    "-fno-sanitize-recover=all",
+    "-pthread"
+  ],
+  "engine1_source_sha256": "6090d96516580b653543c03e9e16345c3134fa1ac9228b3c8efa2ff8bc7e188b",
+  "engine2_source_sha256": "6411c1a2c484cb045bd9fc9741c44cb74699823c982065141584596dbe775b86",
+  "certified_factories": [
+    {
+      "name": "L11_r4_hyper10_c110_s0_k552",
+      "factory": "[[3544,552,8]]",
+      "cert_file": "data/msd_triorthogonal/phase7/qc-msd-3544-552-8.json",
+      "cert_sha256": "05d9b8a1573ec36d96f5b68f67069b30cc3ca2e7c36d322ab0f1568f48ab1558",
+      "design_file": "data/msd_triorthogonal/phase7/designs/uuv_rm2_l11_r4_hyper10_c110_s0_3544_552.json",
+      "design_sha256": "64ce2149e55829fef708f159d0cc466020172bd08ee830fb4dc924a78686d45d",
+      "gamma_9dp": [
+        "0.894212810",
+        "0.894212811"
+      ],
+      "sublinear_n_lt_dk": true,
+      "sub090": true,
+      "role": "flagship_d8_sub090_global_frontier"
+    },
+    {
+      "name": "L11_r4_hyper10_c110_s1_k553",
+      "factory": "[[3543,553,7]]",
+      "cert_file": "data/msd_triorthogonal/phase7/qc-msd-3543-553-7.json",
+      "cert_sha256": "fdb6350a3f442557b1db6dff7e90eb52edb821971c1882660b459f18c595a173",
+      "design_file": "data/msd_triorthogonal/phase7/designs/uuv_rm2_l11_r4_hyper10_c110_s1_3543_553.json",
+      "design_sha256": "c96c8f81e38bd2dbd5d9a690b3250b3c8f07dc01616abc37a96c97e85b81a458",
+      "gamma_9dp": [
+        "0.954499931",
+        "0.954499932"
+      ],
+      "sublinear_n_lt_dk": true,
+      "sub090": false,
+      "role": "symmetric_d7_sublinear_and_d8_algebraic_control"
+    }
+  ],
+  "regression_file": "data/msd_triorthogonal/phase7/regression_phase6_3589_507.json",
+  "negative_controls_file": "data/msd_triorthogonal/phase7/negative_controls.json",
+  "comparisons_file": "data/msd_triorthogonal/phase7/lemma41_phase7_comparisons.json",
+  "prior_art_pin_file": "data/msd_triorthogonal/phase7/prior_art_pin.json",
+  "obstructions_and_track_findings": {
+    "hyperplane_check_rank_obstruction": "At L=11, r=4 with hyperplane C_11 : C_10 symmetry (|G|=110), B = RM(2, 11) restricts to RM(2, 10) of dimension 56 on each hyperplane x_10 in {0, 1}. Filling either hyperplane to full RM(4, 10) rank 386 leaves 0 extra A_0 checks on that hyperplane (C(1662, 7) / 2^56 ~ 97 expected w7 faults), whereas low-overlap balanced splits (|P_0|=221, |P_1|=331, overlap=56, both spanning RM(3, 10) of dim 176) keep all 11+ A_0 checks active on both hyperplanes (hyper_chk = 66 >= log2 C(1827, 7) = 63.6), achieving exact d_Z = 8 at [[3544, 552, 8]] (gamma = 0.8942 < 0.90).",
+    "c89_representation_obstruction": "Over GF(2^11)*, C_89 (order 89, 23 orbits of size 89 plus {0}) has GF(2)[C_89] = 1 (+) 8*(11-dim), forcing rank deficiency whenever >= 2 orbits of size 89 are combined in RM(4, 11).",
+    "track1_l13_exact_complexity": "At L=13, r=5, B=RM(2,13) (dim A=2380, N_parent=16384, n~14004, target gamma(d=8)~0.852), exact w7 MITM requires enumerating C(14004, 3) = 4.58e11 triples (~60x larger than L=11), exceeding single-machine 4-thread exact certification budgets.",
+    "track2_d9plus_findings": "Two Track 2 families were evaluated: (i) punctured single RM(3, 10) (N=1024, dim=176, 3*3<10) under C_11 : C_10 orbits of size >= 55 always hits an affine 4-flat in >= 8 points, capping d_Z <= 16-8 = 8; (ii) cubic (u|u+v) at L=12, r=4, B=RM(3,12) (N_parent=8192, dim A=794, d(B^perp)=16) admits full-rank GF(2^12)* : C_12 orbit designs (e.g. C_65 : C_12 giving k=651, n=7541, n_base=3445; C_39 : C_12 giving k=703, n=7489, n_base=3393) and an exact two-stage A_0|_{K_base} reduction d_Z >= min(16 - s, d^perp(A_0|_{K_base})), but exact w8 = 0 (d_Z >= 9) MITM still requires C(3393, 4) = 5.51e12 4-tuples per engine."
+  }
+}

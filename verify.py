@@ -1,9 +1,9 @@
-"""Standalone exact verifier for pure-T magic-state distillation Phases 1-4.
+"""Standalone exact verifier for pure-T magic-state distillation Phases 1-7.
 
 Uses only the Python 3 standard library and a C11 compiler (`cc`). Every check
 uses explicit conditional checks (never `assert`, so `python3 -O` cannot elide
-any check). Compiles all C11 verifiers with strict flags into a temporary
-directory, keeping the repository working tree clean.
+any check). Compiles all 13 C11 exact verifiers with strict UBSan flags into a
+temporary directory, keeping the repository working tree clean.
 """
 
 from __future__ import annotations
@@ -17,6 +17,8 @@ import subprocess
 import sys
 import tempfile
 import time
+from fractions import Fraction
+from math import comb
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +27,9 @@ SRC = ROOT / "src"
 DATA = ROOT / "data" / "msd_triorthogonal"
 DATA_P3 = DATA / "phase3"
 DATA_P4 = DATA / "phase4"
+DATA_P5 = DATA / "phase5"
+DATA_P6 = DATA / "phase6"
+DATA_P7 = DATA / "phase7"
 
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
@@ -72,6 +77,22 @@ D4_FACTORIES: list[tuple[str, str, str, int, int, int, int, int, int, bool, int,
     ("Phase 3", "phase3/qc-msd-104769-26303-4.json", "phase3/designs/uuv16_104769_26303.json", 16, 7, 104769, 26303, 47, 26350, True, 146, False),
 ]
 
+# (phase, cert_rel, engine_prefix, default_live_max_w, expect_exhaustive_triples)
+# default_live_max_w == 0 means fast exact Python design/witness check in default mode, C11 run in --full.
+P567_FACTORIES: list[tuple[str, str, str, int, bool]] = [
+    ("Phase 5", "phase5/qc-msd-3531-565-5.json", "phase5", 4, False),
+    ("Phase 5", "phase5/qc-msd-3532-564-6.json", "phase5", 5, False),
+    ("Phase 5", "phase5/qc-msd-14001-2383-5.json", "phase5", 4, False),
+    ("Phase 5", "phase5/qc-msd-14002-2382-6.json", "phase5", 4, False),
+    ("Phase 5", "phase5/qc-msd-55584-9952-5.json", "phase5", 0, False),
+    ("Phase 6", "phase6/qc-msd-3533-563-7.json", "phase6", 4, True),
+    ("Phase 6", "phase6/qc-msd-3589-507-8.json", "phase6", 4, True),
+    ("Phase 6", "phase6/qc-msd-3590-506-8.json", "phase6", 4, True),
+    ("Phase 6", "phase6/qc-msd-3588-508-7.json", "phase6", 4, True),
+    ("Phase 7", "phase7/qc-msd-3544-552-8.json", "phase7", 4, True),
+    ("Phase 7", "phase7/qc-msd-3543-553-7.json", "phase7", 4, True),
+]
+
 
 def check(cond: bool, msg: str) -> None:
     if not cond:
@@ -87,6 +108,13 @@ def run_json(cmd: list[str]) -> dict[str, Any]:
     lines = [ln for ln in proc.stdout.splitlines() if ln.strip()]
     check(bool(lines), f"no stdout from {' '.join(cmd)}")
     return json.loads(lines[-1])
+
+
+def run_json_full(cmd: list[str]) -> dict[str, Any]:
+    proc = subprocess.run(cmd, check=True, capture_output=True, text=True)
+    txt = proc.stdout.strip()
+    check(bool(txt), f"no stdout from {' '.join(cmd)}")
+    return json.loads(txt)
 
 
 def import_script(name: str) -> Any:
@@ -109,6 +137,12 @@ def compile_verifiers(workdir: Path) -> dict[str, Path]:
         ("phase4_verify_sort", ROOT / "scripts" / "msd_phase4_verify_sort.c", [*CFLAGS_STRICT, "-pthread"]),
         ("uuv_verify_hash", ROOT / "scripts" / "msd_uuv_phase3_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
         ("uuv_verify_sort", ROOT / "scripts" / "msd_uuv_phase3_verify_sort.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase5_verify_mitm", ROOT / "scripts" / "msd_phase5_verify_mitm.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase5_verify_hash", ROOT / "scripts" / "msd_phase5_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase6_verify_mitm", ROOT / "scripts" / "msd_phase6_verify_mitm.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase6_verify_hash", ROOT / "scripts" / "msd_phase6_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase7_verify_mitm", ROOT / "scripts" / "msd_phase7_verify_mitm.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase7_verify_hash", ROOT / "scripts" / "msd_phase7_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
     ]
     bins: dict[str, Path] = {}
     for name, src, flags in specs:
@@ -120,8 +154,9 @@ def compile_verifiers(workdir: Path) -> dict[str, Path]:
 
 
 def verify_provenance_and_notes() -> None:
-    # Verify provenance.files digests in all Phase 2, Phase 3, and Phase 4 certificates
     checked_digests = 0
+
+    # Phases 2, 3, and 4 provenance.files digests
     for cert_path in [
         DATA / "qc-msd-6626-1566-4.json",
         DATA / "qc-msd-6630-1562-4.json",
@@ -142,13 +177,47 @@ def verify_provenance_and_notes() -> None:
             check(actual == digest, f"provenance mismatch in {cert_path.name} for {rel}")
             checked_digests += 1
 
-    # Verify rendered public notes match committed data (--check)
+    # Phases 5, 6, and 7 source & design SHA-256 bindings
+    engine_sources = {
+        "phase5": (ROOT / "scripts" / "msd_phase5_verify_mitm.c", ROOT / "scripts" / "msd_phase5_verify_hash.c"),
+        "phase6": (ROOT / "scripts" / "msd_phase6_verify_mitm.c", ROOT / "scripts" / "msd_phase6_verify_hash.c"),
+        "phase7": (ROOT / "scripts" / "msd_phase7_verify_mitm.c", ROOT / "scripts" / "msd_phase7_verify_hash.c"),
+    }
+    engine_hashes = {k: (sha256_file(p1), sha256_file(p2)) for k, (p1, p2) in engine_sources.items()}
+
+    for _, cert_rel, eprefix, _, _ in P567_FACTORIES:
+        cert = json.loads((DATA / cert_rel).read_text(encoding="utf-8"))
+        e1_sha, e2_sha = engine_hashes[eprefix]
+        check(cert["engine1_source_sha256"] == e1_sha, f"engine1_source_sha256 mismatch in {cert_rel}")
+        check(cert["engine2_source_sha256"] == e2_sha, f"engine2_source_sha256 mismatch in {cert_rel}")
+        check(sha256_file(ROOT / cert["design_file"]) == cert["design_sha256"], f"design_sha256 mismatch in {cert_rel}")
+        checked_digests += 3
+
+    p7_sum = json.loads((DATA_P7 / "phase7_summary.json").read_text(encoding="utf-8"))
+    check(p7_sum["engine1_source_sha256"] == engine_hashes["phase7"][0], "phase7_summary engine1_source_sha256 mismatch")
+    check(p7_sum["engine2_source_sha256"] == engine_hashes["phase7"][1], "phase7_summary engine2_source_sha256 mismatch")
+    checked_digests += 2
+    for row in p7_sum["certified_factories"]:
+        check(sha256_file(ROOT / row["cert_file"]) == row["cert_sha256"], f"phase7_summary cert_sha256 mismatch for {row['name']}")
+        check(sha256_file(ROOT / row["design_file"]) == row["design_sha256"], f"phase7_summary design_sha256 mismatch for {row['name']}")
+        checked_digests += 2
+
+    p7_neg = json.loads((DATA_P7 / "negative_controls.json").read_text(encoding="utf-8"))
+    check(p7_neg["engine1_source_sha256"] == engine_hashes["phase7"][0], "phase7 negative_controls engine1_source_sha256 mismatch")
+    check(p7_neg["engine2_source_sha256"] == engine_hashes["phase7"][1], "phase7 negative_controls engine2_source_sha256 mismatch")
+    checked_digests += 2
+
+    # Verify all 6 rendered public notes match committed data (--check)
     env_py = [sys.executable]
-    for script in [
+    renderers = [
         "scripts/render_msd_uuv_note.py",
         "scripts/render_msd_uuv_phase3_note.py",
         "scripts/render_msd_phase4_note.py",
-    ]:
+        "scripts/render_msd_phase5_note.py",
+        "scripts/render_msd_phase6_note.py",
+        "scripts/render_msd_phase7_note.py",
+    ]
+    for script in renderers:
         proc = subprocess.run(
             [*env_py, str(ROOT / script), "--check"],
             env={"PYTHONPATH": str(SRC), "PATH": "/usr/bin:/bin:/usr/local/bin"},
@@ -157,7 +226,10 @@ def verify_provenance_and_notes() -> None:
         )
         check(proc.returncode == 0, f"{script} --check failed: {proc.stdout} {proc.stderr}")
 
-    print(f"Provenance & notes OK: {checked_digests} source SHA-256 digests verified; 3 rendered notes match --check.")
+    print(
+        f"Provenance & notes OK: {checked_digests} source/design/cert SHA-256 digests verified; "
+        f"{len(renderers)} rendered notes match --check."
+    )
 
 
 def verify_d3_factories(bins: dict[str, Path], workdir: Path, threads: int) -> None:
@@ -179,7 +251,6 @@ def verify_d3_factories(bins: dict[str, Path], workdir: Path, threads: int) -> N
             expected_col_sha = cert["matrix"]["columns_sha256"]
             wit_expected = cert["verification"]["c11_enumerator"]["witness"]
 
-        # Exact Theorem 1 one-copy design check in Python for L <= 10
         if L_exp <= 10:
             if phase == "Phase 4":
                 rem_flats = design.get("removed_flats", [])
@@ -221,7 +292,6 @@ def verify_d3_factories(bins: dict[str, Path], workdir: Path, threads: int) -> N
         check(eng["raw_witness_check"]["accepted"] is True and eng["raw_witness_check"]["harmful"] is True, f"raw witness check failed {design_rel}")
         check(eng["columns_sha256"] == expected_col_sha, f"columns_sha256 mismatch {cert_rel}")
 
-        # Dual independent C11 exact d_Z = 3 + exact A_3 verifiers
         vh = run_json([str(bins["phase4_verify_hash"]), str(cols_path)])
         vs = run_json([str(bins["phase4_verify_sort"]), str(cols_path), str(threads)])
         for tag, res in (("hash", vh), ("sort", vs)):
@@ -229,7 +299,6 @@ def verify_d3_factories(bins: dict[str, Path], workdir: Path, threads: int) -> N
             check(res["d_Z"] == 3 and res["A_3"] == a3_exp, f"{tag} d_Z/A_3 mismatch {cert_rel}: {res}")
             check(res["witness"] == wit_expected, f"{tag} witness mismatch {cert_rel}")
 
-        # Phase 1 C11 enumerator + MITM cross-check for L <= 10
         p1_note = ""
         if check_p1:
             e1 = run_json([str(bins["msd_dz_enum"]), str(cols_path), "3"])
@@ -269,13 +338,11 @@ def verify_d4_factories(bins: dict[str, Path], threads: int, full_hash_l16: bool
             p = cert["parameters"]
             check((p["n"], p["k"], p["d_Z"], p["r_chk"], p["N"]) == (n_exp, k_exp, 4, r_chk, N_exp), f"params mismatch {cert_rel}")
 
-        # Exact Lemma 1 check for (L, r)
         if (L_exp, r_rm) not in lemma1_checked:
             l1 = tri_mod.check_lemma1_exact(L_exp, r_rm)
             check(l1["two_r_plus_1_lt_L"] is True and l1["all_monomials_up_to_2r_plus_1_even"] is True, f"Lemma 1 failed ({L_exp},{r_rm})")
             lemma1_checked.add((L_exp, r_rm))
 
-        # Engine 2 (radix-bucketed sorted-array C11 verifier, zero hash tables) on ALL 5 d=4 factories
         vs = run_json([str(bins["uuv_verify_sort"]), "--design", str(design_path), "--threads", str(threads)])
         check((vs["L"], vs["r_rm"], vs["n"], vs["k"], vs["r_chk"], vs["N"]) == (L_exp, r_rm, n_exp, k_exp, r_chk, N_exp), f"sort dims mismatch {cert_rel}")
         check(vs["rank_A_P"] == k_exp and vs["rank_G0"] == r_chk and vs["g0_vanishes_on_J"] is True, f"sort rank/puncture failed {cert_rel}")
@@ -317,12 +384,194 @@ def verify_d4_factories(bins: dict[str, Path], threads: int, full_hash_l16: bool
         )
 
 
+def _verify_affine_3flat(pts: list[int], L: int) -> None:
+    check(len(pts) == 8 and len(set(pts)) == 8, f"witness_3flat_F must have 8 distinct points: {pts}")
+    check(all(0 <= x < (1 << L) for x in pts), "3-flat points out of F_2^L range")
+    base = pts[0]
+    shifts = sorted(x ^ base for x in pts)
+    check(shifts[0] == 0, "3-flat base shift must be 0")
+    shift_set = set(shifts)
+    for a in shifts:
+        for b in shifts:
+            check((a ^ b) in shift_set, "witness_3flat_F is not an affine 3-flat over F_2^L")
+
+
+def _expected_kept_witness_cols(design: dict[str, Any]) -> list[int]:
+    L = design["L"]
+    size = 1 << L
+    p_map = {pt: int(bit) for pt, bit in zip(design["points_P"], design["copies_h_bits"], strict=True)}
+    q_set = set(design["double_puncture_Q"])
+    punctured: set[int] = set()
+    for pt, h in p_map.items():
+        punctured.add((h << L) | pt)
+        if pt in q_set:
+            punctured.add(((1 - h) << L) | pt)
+    kept_index: dict[int, int] = {}
+    idx = 0
+    for c in range(2 * size):
+        if c not in punctured:
+            kept_index[c] = idx
+            idx += 1
+    check(idx == design["n"], f"kept column count mismatch: {idx} != {design['n']}")
+    wit: list[int] = []
+    for x in design["witness_3flat_F"]:
+        if x not in q_set:
+            h = p_map[x]
+            col = ((1 - h) << L) | x
+            check(col in kept_index, f"witness parent col {col} not in kept columns")
+            wit.append(kept_index[col])
+    return wit
+
+
+def verify_phase5_to_7_factories(bins: dict[str, Path], threads: int, full_mode: bool) -> None:
+    print(f"\n--- Verifying all {len(P567_FACTORIES)} exact d_Z = 5, 6, 7, 8 pure-T factories (Phases 5-7) ---")
+    for phase, cert_rel, eprefix, default_max_w, expect_exhaustive_tri in P567_FACTORIES:
+        t0 = time.monotonic()
+        cert = json.loads((DATA / cert_rel).read_text(encoding="utf-8"))
+        design_path = ROOT / cert["design_file"]
+        design = json.loads(design_path.read_text(encoding="utf-8"))
+
+        L, r, s = cert["L"], cert["r"], cert["s"]
+        n, k, d_Z, r_chk, N_rows = cert["n"], cert["k"], cert["d_Z"], cert["r_chk"], cert["N_rows"]
+
+        # Exact Lemma 1 + quadratic (u | u+v) design geometry check
+        dim_A = sum(comb(L, j) for j in range(r + 1))
+        dim_B = 1 + L + comb(L, 2)
+        check(2 * r + 2 < L, f"Lemma 1 degree bound failed for {cert_rel}: 2*{r}+2 >= {L}")
+        check(design["L"] == L and design["r"] == r and design["s"] == s, f"design L/r/s mismatch {cert_rel}")
+        check(design["n_parent"] == (1 << (L + 1)) and cert["n_parent"] == (1 << (L + 1)), f"n_parent mismatch {cert_rel}")
+        check(design["dim_A"] == dim_A and design["dim_B"] == dim_B, f"RM dim mismatch {cert_rel}")
+        check(len(design["points_P"]) == len(design["copies_h_bits"]), f"P/h len mismatch {cert_rel}")
+        check(len(set(design["points_P"])) == len(design["points_P"]), f"duplicate points_P in {cert_rel}")
+        check(len(design["double_puncture_Q"]) == s, f"Q size mismatch {cert_rel}")
+        check(set(design["double_puncture_Q"]).issubset(set(design["witness_3flat_F"])), f"Q not in F for {cert_rel}")
+        check(set(design["witness_3flat_F"]).issubset(set(design["points_P"])), f"F not in P for {cert_rel}")
+        _verify_affine_3flat(design["witness_3flat_F"], L)
+        check(k == len(design["points_P"]) + s and n == (1 << (L + 1)) - k, f"n/k mismatch {cert_rel}")
+        check(N_rows == dim_A + dim_B and r_chk == N_rows - k and d_Z == 8 - s, f"r_chk/N/d_Z mismatch {cert_rel}")
+
+        # Exact algebraic kept-column witness indices match both committed C11 engines
+        expected_wit = _expected_kept_witness_cols(design)
+        check(len(expected_wit) == d_Z, f"witness length mismatch {cert_rel}")
+        check(cert["dual_engine_agreement"] is True, f"dual_engine_agreement not true in {cert_rel}")
+        for ek in ("engine1_mitm", "engine2_hash"):
+            ec = cert[ek]
+            check(ec["explicit_witness_verified"] is True, f"{ek} witness not verified in {cert_rel}")
+            check(ec["explicit_witness_weight"] == d_Z, f"{ek} witness weight mismatch in {cert_rel}")
+            check(ec["explicit_witness_cols"] == expected_wit, f"{ek} witness cols mismatch in {cert_rel}")
+            for w in range(1, d_Z):
+                check(ec[f"w{w}_harmful"] == 0 and ec[f"w{w}_accepted"] == 0, f"{ek} nonzero w{w} in {cert_rel}")
+
+        # Exact outward-rounded rational gamma enclosure and sublinearity / sub-0.90 margins
+        lo, hi = gamma_interval(n, k, d_Z)
+        dlo, dhi = decimal_bounds(lo, hi, 9)
+        check(cert["gamma_9dp"] == [dlo, dhi], f"gamma_9dp mismatch {cert_rel}: {cert['gamma_9dp']} != {[dlo, dhi]}")
+        check(cert["dk_minus_n"] == d_Z * k - n, f"dk_minus_n mismatch {cert_rel}")
+        check(cert["sublinear_n_lt_dk"] is (n < d_Z * k), f"sublinear flag mismatch {cert_rel}")
+        if "sub090" in cert:
+            check(cert["sub090"] is (hi < Fraction(9, 10)), f"sub090 flag mismatch {cert_rel}")
+
+        # Live UBSan C11 dual-engine verification
+        run_w = default_max_w
+        if full_mode and eprefix == "phase5":
+            run_w = d_Z - 1
+        mode_tag = "python_geom+cert_sha"
+        if run_w > 0:
+            e1_bin = bins[f"{eprefix}_verify_mitm"]
+            e2_bin = bins[f"{eprefix}_verify_hash"]
+            r1 = run_json_full([
+                str(e1_bin),
+                "--design", str(design_path),
+                "--max-weight", str(run_w),
+                "--threads", str(threads),
+                "--check-moments",
+            ])
+            r2 = run_json_full([
+                str(e2_bin),
+                "--design", str(design_path),
+                "--max-weight", str(run_w),
+                "--threads", str(threads),
+            ])
+            for tag, res in (("mitm", r1), ("hash", r2)):
+                check((res["n"], res["k"], res["r_chk"], res["L"], res["r"], res["s"]) == (n, k, r_chk, L, r, s), f"{tag} dims mismatch {cert_rel}")
+                for w in range(1, run_w + 1):
+                    check(res[f"w{w}_accepted"] == 0 and res[f"w{w}_harmful"] == 0, f"{tag} live w{w} nonzero {cert_rel}")
+                check(res["explicit_witness_verified"] is True and res["explicit_witness_weight"] == d_Z, f"{tag} live witness failed {cert_rel}")
+                check(res["explicit_witness_cols"] == expected_wit, f"{tag} live witness cols mismatch {cert_rel}")
+                if eprefix in ("phase6", "phase7") and cert.get("symmetry", "none") != "none":
+                    c_e = cert["engine1_mitm"]
+                    check(res["aut_group_verified"] is True, f"{tag} aut_group_verified failed {cert_rel}")
+                    check(res["aut_group_order"] == c_e["aut_group_order"], f"{tag} aut_group_order mismatch {cert_rel}")
+                    check(res["max_kept_orbit_size"] == c_e["max_kept_orbit_size"], f"{tag} max_kept_orbit_size mismatch {cert_rel}")
+                    check(res["aut_kept_orbits"] == c_e["aut_kept_orbits"], f"{tag} aut_kept_orbits mismatch {cert_rel}")
+                    if eprefix == "phase7":
+                        check(res["aut_field_bits"] == c_e["aut_field_bits"], f"{tag} aut_field_bits mismatch {cert_rel}")
+            m = r1["moments"]
+            check(m["passed"] is True and m["singles_bad"] == 0 and m["pairs_bad"] == 0 and m["triples_bad"] == 0, f"moments failed {cert_rel}")
+            if expect_exhaustive_tri:
+                check(m["triples_exhaustive"] is True and m["triples_checked"] == comb(N_rows, 3), f"non-exhaustive triples {cert_rel}")
+                mode_tag = f"live w<=4 + 100% triples({m['triples_checked']:,}) + mitm+hash"
+            else:
+                exact_tag = "FULL EXACT" if run_w == d_Z - 1 else f"w<={run_w}"
+                mode_tag = f"live {exact_tag} + moments + mitm+hash"
+
+        sym_txt = cert.get("symmetry", "none")
+        sub_txt = f"SUB-0.90 ({d_Z}k-n={d_Z*k-n})" if cert.get("sub090") else (f"SUBLINEAR ({d_Z}k-n={d_Z*k-n})" if n < d_Z * k else f"d_Z*k-n={d_Z*k-n}")
+        dt = time.monotonic() - t0
+        print(
+            f"  [PASS] {phase:7s} [[{n:5d},{k:4d},{d_Z}]]  (L={L:2d},r={r},s={s}) r_chk={r_chk:3d}  "
+            f"gamma=[{dlo}, {dhi}]  {sub_txt:18s}  sym={sym_txt}  ({mode_tag}, {dt:.2f}s)"
+        )
+
+    # Live UBSan C11 tamper & algebraic negative-control checks across Phases 5, 6, and 7
+    print("\n--- Verifying live UBSan C11 tamper & negative controls (Phases 5-7) ---")
+    t0 = time.monotonic()
+
+    # Phase 5: --tamper-w4 on [[3531,565,5]] + algebraic s=4 negative control [[3530,566,4]]
+    p5_base = DATA_P5 / "designs" / "uuv_rm2_l11_r4_s3_3531_565.json"
+    p5_s4 = DATA_P5 / "designs" / "tampered_s4_3530_566.json"
+    for ep in ("phase5_verify_mitm", "phase5_verify_hash"):
+        rt = run_json_full([str(bins[ep]), "--design", str(p5_base), "--tamper-w4", "--max-weight", "4", "--threads", "1"])
+        check(rt["tamper_w4"] is True and rt["d_ge_5"] is False and rt["w4_harmful"] == 1, f"{ep} tamper-w4 failed: {rt}")
+        rs4 = run_json_full([str(bins[ep]), "--design", str(p5_s4), "--max-weight", "4", "--threads", "1"])
+        check(rs4["d_ge_5"] is False and rs4["w4_harmful"] == 1, f"{ep} s=4 control failed: {rs4}")
+
+    # Phase 6: --tamper-w4 on [[3589,507,8]] + L=9, r=3 4-flat dual obstruction controls
+    p6_base = DATA_P6 / "designs" / "uuv_rm2_l11_r4_c253_s0_3589_507.json"
+    p6_obs_s1 = DATA_P6 / "designs" / "obstruction_l9_r3_s1_893_131.json"
+    p6_obs_s0 = DATA_P6 / "designs" / "obstruction_l9_r3_s0_894_130.json"
+    for ep in ("phase6_verify_mitm", "phase6_verify_hash"):
+        rt = run_json_full([str(bins[ep]), "--design", str(p6_base), "--tamper-w4", "--max-weight", "4", "--threads", "1"])
+        check(rt["tamper_w4"] is True and rt["d_ge_5"] is False and rt["w4_harmful"] >= 1 and rt["aut_group_verified"] is True, f"{ep} tamper-w4 failed: {rt}")
+        r_s1 = run_json_full([str(bins[ep]), "--design", str(p6_obs_s1), "--max-weight", "4", "--threads", "1"])
+        check(r_s1["d_ge_5"] is False and r_s1["w3_harmful"] == 3 and r_s1["w4_harmful"] == 44, f"{ep} L=9 s=1 control failed: {r_s1}")
+        r_s0 = run_json_full([str(bins[ep]), "--design", str(p6_obs_s0), "--max-weight", "4", "--threads", "1"])
+        check(r_s0["d_ge_5"] is False and r_s0["w3_harmful"] == 3 and r_s0["w4_harmful"] == 43, f"{ep} L=9 s=0 control failed: {r_s0}")
+
+    # Phase 7: --tamper-w4 on flagship sub-0.90 [[3544,552,8]]
+    p7_base = DATA_P7 / "designs" / "uuv_rm2_l11_r4_hyper10_c110_s0_3544_552.json"
+    for ep in ("phase7_verify_mitm", "phase7_verify_hash"):
+        rt = run_json_full([str(bins[ep]), "--design", str(p7_base), "--tamper-w4", "--max-weight", "4", "--threads", "1"])
+        check(
+            rt["tamper_w4"] is True
+            and rt["d_ge_5"] is False
+            and rt["w4_harmful"] == 1
+            and rt["aut_group_verified"] is True
+            and rt["aut_field_bits"] == 10
+            and rt["aut_group_order"] == 110,
+            f"{ep} tamper-w4 failed: {rt}",
+        )
+
+    dt = time.monotonic() - t0
+    print(f"  [PASS] All 6 Phase 5-7 UBSan C11 engines caught every injected tamper & algebraic obstruction ({dt:.2f}s).")
+
+
 def verify_frontier_and_lemma41() -> None:
-    print("\n--- Verifying exact integer catalogue comparisons & Wills Lemma 4.1 crossings ---")
-    snap = json.loads((DATA / "frontier_snapshot.json").read_text(encoding="utf-8"))
+    print("\n--- Verifying exact integer catalogue comparisons & Wills Lemma 4.1 crossings (Phases 1-7) ---")
+    snap_path = DATA / "frontier_snapshot.json"
+    snap = json.loads(snap_path.read_text(encoding="utf-8"))
     gates = json.loads((DATA / "uuv_d4_catalogue_gates.json").read_text(encoding="utf-8"))
 
-    # Filter live catalogue @ 7f738166 strictly to pure-T rows (gate_family == 'T' and gate == '0+1+...+(k-1)')
     gate_map = gates["gates"]
     pop_a = [
         row
@@ -337,19 +586,16 @@ def verify_frontier_and_lemma41() -> None:
     check(len(pop_a) == 1522 and len(d3_a) == 350 and len(d4_a) == 98, f"unexpected catalogue counts: {len(pop_a)}, {len(d3_a)}, {len(d4_a)}")
     check(len(pop_b) == 220 and len(d3_b) == 149 and len(d4_b) == 28, f"unexpected TABLE V counts: {len(pop_b)}, {len(d3_b)}, {len(d4_b)}")
 
-    # Verify d=3 global Pareto dominance of catalogue #1 [[3122,974,3]] by [[3119,977,3]]
     check(3119 < 3122 and 977 > 974, "Pareto dominance of [[3122,974,3]]")
     check(2351 < 2360 and 721 > 712, "Pareto dominance of [[2360,712,3]]")
     for n, k in [(3119, 977), (6201, 1991), (12356, 4028), (24656, 8112)]:
         check(all(same_distance_gamma_order(n, k, r["n"], r["k"]) < 0 for r in d3_a), f"[[{n},{k},3]] must beat all 350 live d=3")
         check(all(same_distance_gamma_order(n, k, r["n"], r["k"]) < 0 for r in d3_b), f"[[{n},{k},3]] must beat all 149 TABLE V d=3")
 
-    # Verify every Phase 2 & 3 d=4 factory beats all 98 live d=4 and all 28 TABLE V d=4 rows
     for _, _, _, _, _, n, k, _, _, _, _, _ in D4_FACTORIES:
         check(all(same_distance_gamma_order(n, k, r["n"], r["k"]) < 0 for r in d4_a), f"[[{n},{k},4]] must beat all 98 live d=4")
         check(all(same_distance_gamma_order(n, k, r["n"], r["k"]) < 0 for r in d4_b), f"[[{n},{k},4]] must beat all 28 TABLE V d=4")
 
-    # Verify exact Wills Lemma 4.1 crossings via exact big-integer arithmetic
     l41_mod = import_script("msd_uuv_phase3_lemma41")
     all_d4 = [
         ("qc-msd-6630-1562-4.json", 6630, 1562),
@@ -371,7 +617,6 @@ def verify_frontier_and_lemma41() -> None:
         got = first_m[name]["ours_below_every_d4_member_with_m_at_most"]
         check(got == exp_m, f"Lemma 4.1 m_max mismatch for {name}: {got} != {exp_m}")
 
-    # Confirm committed Phase 3 Lemma 4.1 crossings file matches exact recomputation
     p3_factories = [
         ("qc-msd-6625-1567-4.json", 6625, 1567),
         ("qc-msd-26316-6452-4.json", 26316, 6452),
@@ -382,25 +627,41 @@ def verify_frontier_and_lemma41() -> None:
     check(crossings["first_sublinear_lemma41_d4_member"]["m"] == 143, "first sublinear Lemma 4.1 d=4 must be m=143")
     check(crossings["example_3_8_d4"]["ours_below_every_member"] is True, "Hastings-Haah Example 3.8 check failed")
 
-    # Confirm zero admissible Wills Lemma 4.1 members have d = 3 for m = 3..104
     d3_l41 = sum(len(lemma41_members_with_distance(m, 3)) for m in range(3, 105))
     check(d3_l41 == 0, f"expected 0 Lemma 4.1 d=3 members, got {d3_l41}")
 
+    # Phases 5, 6, and 7 exact Wills Lemma 4.1 & catalogue comparisons
+    for tag, script_name, fn_name, comp_path in [
+        ("Phase 5", "msd_phase5_lemma41", "compute_phase5_comparisons", DATA_P5 / "lemma41_phase5_comparisons.json"),
+        ("Phase 6", "msd_phase6_lemma41", "compute_phase6_comparisons", DATA_P6 / "lemma41_phase6_comparisons.json"),
+        ("Phase 7", "msd_phase7_lemma41", "compute_phase7_comparisons", DATA_P7 / "lemma41_phase7_comparisons.json"),
+    ]:
+        mod = import_script(script_name)
+        committed = json.loads(comp_path.read_text(encoding="utf-8"))
+        facs = [{"name": f["name"], "n": f["n"], "k": f["k"], "d": f["d"]} for f in committed["factories"]]
+        recomputed = getattr(mod, fn_name)(facs, snap_path)
+        check(recomputed == committed, f"{tag} Lemma 4.1 / catalogue comparison JSON mismatch")
+
     print(
-        f"  [PASS] Live catalogue @ 7f738166 (1,522 pure-T: 350 d=3, 98 d=4) & arXiv:2610.06535v1 TABLE V "
-        f"(220 pure-T: 149 d=3, 28 d=4) exact integer comparisons verified."
+        "  [PASS] Live catalogue @ 7f738166 (1,522 pure-T: 350 d=3, 98 d=4, 115 d=5, 56 d=6, 44 d=7, 19 d=8) & "
+        "arXiv:2610.06535v1 TABLE V exact integer comparisons verified."
     )
     print(
-        f"  [PASS] Wills (arXiv:2608.24000v1) Lemma 4.1 exact crossings verified across m=3..147 "
-        f"({crossings['all_members_d4']['total_d4_members_checked']:,} d=4 members, 0 d=3 members): "
-        f"[[104769,26303,4]] beats all m<=146 (first crossing m=147, n*>2^146; first sublinear Lemma 4.1 at m=143)."
+        f"  [PASS] Wills (arXiv:2608.24000v1) Lemma 4.1 exact crossings verified across d=3..8: "
+        f"d=8 [[3544,552,8]] beats all m<44 (first crossing m=44, n=15.207T); "
+        f"d=4 [[104769,26303,4]] beats all m<=146 ({crossings['all_members_d4']['total_d4_members_checked']:,} d=4 members); "
+        f"d=5,6,7 beat all m>=3 with zero finite crossing; 0 d=3 members."
     )
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--threads", type=int, default=2, choices=[1, 2], help="Worker threads for C11 verifiers (1 or 2, default 2)")
-    ap.add_argument("--full", action="store_true", help="Also run C11 Engine 1 (verify_hash --check-moments) on L=16 [[104769,26303,4]] (~10 min)")
+    ap.add_argument("--threads", type=int, default=3, choices=[1, 2, 3], help="Worker threads for C11 verifiers (1-3, default 3)")
+    ap.add_argument(
+        "--full",
+        action="store_true",
+        help="Also run slow full-weight checks (L=16 verify_hash --check-moments, L=15 [[55584,9952,5]] and L=13 [[14002,2382,6]] w5 C11 engines)",
+    )
     args = ap.parse_args()
 
     t_start = time.monotonic()
@@ -410,12 +671,13 @@ def main() -> None:
         verify_provenance_and_notes()
         verify_d3_factories(bins, workdir, args.threads)
         verify_d4_factories(bins, args.threads, args.full)
+        verify_phase5_to_7_factories(bins, args.threads, args.full)
         verify_frontier_and_lemma41()
 
     elapsed = time.monotonic() - t_start
     print(
-        f"\nALL CHECKS PASSED: 16/16 exact-certified pure-T factories (11 d=3, 5 d=4) "
-        f"verified cleanly in {elapsed:.2f}s."
+        f"\nALL CHECKS PASSED: 27/27 exact-certified pure-T factories "
+        f"(11 d=3, 5 d=4, 3 d=5, 2 d=6, 3 d=7, 3 d=8) verified cleanly in {elapsed:.2f}s."
     )
 
 

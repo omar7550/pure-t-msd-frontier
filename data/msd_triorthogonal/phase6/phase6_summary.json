@@ -1,0 +1,103 @@
+{
+  "schema": "msd_phase6_summary_v1",
+  "certified_factories": [
+    {
+      "name": "L11_r4_s1",
+      "role": "flagship_d7_sublinear_global_frontier",
+      "cert_file": "data/msd_triorthogonal/phase6/qc-msd-3533-563-7.json",
+      "factory": "[[3533,563,7]]",
+      "L": 11,
+      "r": 4,
+      "s": 1,
+      "symmetry": "none",
+      "n": 3533,
+      "k": 563,
+      "d_Z": 7,
+      "r_chk": 66,
+      "N_rows": 629,
+      "gamma_9dp": [
+        "0.943837525",
+        "0.943837526"
+      ],
+      "sublinear_n_lt_dk": true,
+      "dk_minus_n": 408,
+      "design_sha256": "567f81e718d483c9aebb9e5256917c5fc9191214092fb9f02c0c1c226c3239fe",
+      "engine1_total_sec": 127.798,
+      "engine2_total_sec": 151.936
+    },
+    {
+      "name": "L11_r4_c253_s0_k507",
+      "role": "flagship_d8_sublinear_global_frontier",
+      "cert_file": "data/msd_triorthogonal/phase6/qc-msd-3589-507-8.json",
+      "factory": "[[3589,507,8]]",
+      "L": 11,
+      "r": 4,
+      "s": 0,
+      "symmetry": "C23_semidirect_C11",
+      "n": 3589,
+      "k": 507,
+      "d_Z": 8,
+      "r_chk": 122,
+      "N_rows": 629,
+      "gamma_9dp": [
+        "0.941174756",
+        "0.941174757"
+      ],
+      "sublinear_n_lt_dk": true,
+      "dk_minus_n": 467,
+      "design_sha256": "31e05b26bd8a19f64ba0386511bcc092a2edbdf527c1e1289399b4cdd9e25378",
+      "engine1_total_sec": 481.981,
+      "engine2_total_sec": 346.847
+    },
+    {
+      "name": "L11_r4_c253_s0_k506",
+      "role": "pure_orbit_d8_sublinear_global_frontier",
+      "cert_file": "data/msd_triorthogonal/phase6/qc-msd-3590-506-8.json",
+      "factory": "[[3590,506,8]]",
+      "L": 11,
+      "r": 4,
+      "s": 0,
+      "symmetry": "C23_semidirect_C11",
+      "n": 3590,
+      "k": 506,
+      "d_Z": 8,
+      "r_chk": 123,
+      "N_rows": 629,
+      "gamma_9dp": [
+        "0.942258184",
+        "0.942258185"
+      ],
+      "sublinear_n_lt_dk": true,
+      "dk_minus_n": 458,
+      "design_sha256": "05f9faefa680116319980a90037c10516d71540c6816197a02c496de026c6c14",
+      "engine1_total_sec": 510.874,
+      "engine2_total_sec": 367.235
+    },
+    {
+      "name": "L11_r4_c253_s1_k508",
+      "role": "symmetric_d7_and_d8_algebraic_control",
+      "cert_file": "data/msd_triorthogonal/phase6/qc-msd-3588-508-7.json",
+      "factory": "[[3588,508,7]]",
+      "L": 11,
+      "r": 4,
+      "s": 1,
+      "symmetry": "C23_semidirect_C11",
+      "n": 3588,
+      "k": 508,
+      "d_Z": 7,
+      "r_chk": 121,
+      "N_rows": 629,
+      "gamma_9dp": [
+        "1.004603823",
+        "1.004603824"
+      ],
+      "sublinear_n_lt_dk": false,
+      "dk_minus_n": -32,
+      "design_sha256": "08c3cafcefffe6f187e753bf7e5b5c54d7bb326cc837d6ab67ece4260eb547b8",
+      "engine1_total_sec": 502.725,
+      "engine2_total_sec": 367.24
+    }
+  ],
+  "phase5_regressions_passed": true,
+  "negative_controls_passed": true
+}

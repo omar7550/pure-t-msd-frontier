@@ -7,4 +7,4 @@ sha256sum -c CHECKSUMS --quiet
 echo "      CHECKSUMS OK ($(wc -l < CHECKSUMS) files verified)"
 
 echo "[2/2] Running standalone exact C11 + Python verification suite..."
-nice -n 10 python3 -O verify.py "$@"
+nice -n 15 python3 -O verify.py "$@"

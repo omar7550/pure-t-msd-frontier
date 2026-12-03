@@ -1,0 +1,90 @@
+{
+  "reference_factory": "[[6626,1566,4]]",
+  "source_matrix_gz": "data/msd_triorthogonal/qc-msd-6626-1566-4.matrix.json.gz",
+  "source_matrix_gz_sha256": "7e4970e1300ac4a6d308f322b0620a1a952741c262a92f5d2865e9f34edc29ef",
+  "meta": {
+    "n": 6626,
+    "k": 1566,
+    "r_chk": 33
+  },
+  "expected_A_4": 60998241,
+  "engine1_mitm": {
+    "engine": "msd_phase5_verify_mitm",
+    "algorithm": "full_gauss_jordan_plus_lsd_radix_sort_and_prefix_bsearch",
+    "n": 6626,
+    "k": 1566,
+    "r_chk": 33,
+    "tamper_w4": false,
+    "max_weight_requested": 4,
+    "ran_w5": false,
+    "w1_accepted": 0,
+    "w1_harmful": 0,
+    "w2_accepted": 0,
+    "w2_harmful": 0,
+    "w3_accepted": 0,
+    "w3_harmful": 0,
+    "w4_accepted": 60998241,
+    "w4_harmful": 60998241,
+    "w5_accepted": 0,
+    "w5_harmful": 0,
+    "d_ge_5": false,
+    "d_ge_6": false,
+    "w4_harmful_witness": [
+      6,
+      3331,
+      16,
+      3343
+    ],
+    "w5_harmful_witness": null,
+    "explicit_witness_verified": false,
+    "explicit_witness_weight": 0,
+    "explicit_witness_label_weight": 0,
+    "explicit_witness_cols": [],
+    "timings_sec": {
+      "build": 0.0,
+      "w1_to_w4": 2.384,
+      "w5": 0.0,
+      "total": 2.385
+    }
+  },
+  "engine2_hash": {
+    "engine": "msd_phase5_verify_hash",
+    "algorithm": "algebraic_lagrange_bq_plus_open_addressing_hash_mitm",
+    "n": 6626,
+    "k": 1566,
+    "r_chk": 33,
+    "tamper_w4": false,
+    "max_weight_requested": 4,
+    "ran_w5": false,
+    "w1_accepted": 0,
+    "w1_harmful": 0,
+    "w2_accepted": 0,
+    "w2_harmful": 0,
+    "w3_accepted": 0,
+    "w3_harmful": 0,
+    "w4_accepted": 60998241,
+    "w4_harmful": 60998241,
+    "w5_accepted": 0,
+    "w5_harmful": 0,
+    "d_ge_5": false,
+    "d_ge_6": false,
+    "w4_harmful_witness": [
+      6213,
+      6260,
+      6204,
+      6251
+    ],
+    "w5_harmful_witness": null,
+    "explicit_witness_verified": false,
+    "explicit_witness_weight": 0,
+    "explicit_witness_label_weight": 0,
+    "explicit_witness_cols": [],
+    "timings_sec": {
+      "build": 0.0,
+      "w1_to_w4": 2.534,
+      "w5": 0.0,
+      "total": 2.534
+    }
+  },
+  "exact_match": true
+}

@@ -1,0 +1,159 @@
+{
+  "observed_utc": "2026-12-02T22:16:58Z",
+  "frontier_snapshot_sha256": "452038ce2438c2591881afed68c1dcadcb2e76a36fd5c64c22b7d4246140d43c",
+  "magic_state_factory_repo": {
+    "url": "https://github.com/shubhamj810/magic-state-factory-repo.git",
+    "refs": {
+      "HEAD": "7f738166c013444c401f7afde04294f8627afc4e",
+      "refs/heads/main": "7f738166c013444c401f7afde04294f8627afc4e",
+      "refs/heads/submission/issue-1": "d6889c1393f887231037daa5bb671717dab870af",
+      "refs/pull/2/head": "d6889c1393f887231037daa5bb671717dab870af",
+      "refs/pull/2/merge": "5a364465b726409ce24e2762a85a11f1cadb129c"
+    },
+    "main_commit": "7f738166c013444c401f7afde04294f8627afc4e",
+    "matches_phase2_commit_7f738166": true
+  },
+  "arxiv_versions": {
+    "2608.24000": [
+      "[v1]"
+    ],
+    "2610.06535": [
+      "[v1]"
+    ]
+  },
+  "arxiv_recent_queries": {
+    "all:triorthogonal": [
+      "2611.41321v1",
+      "2611.31953v1",
+      "2610.29457v1",
+      "2610.21879v1",
+      "2610.08012v1",
+      "2610.06535v1",
+      "2609.30860v1",
+      "2609.08203v2",
+      "2608.11160v1",
+      "2606.07734v2"
+    ],
+    "abs:\"magic state distillation\"": [
+      "2612.01970v1",
+      "2612.00424v1",
+      "2612.00419v1",
+      "2611.15952v1",
+      "2611.05047v1",
+      "2610.37840v2",
+      "2610.36963v1",
+      "2610.29457v1",
+      "2610.21879v1",
+      "2610.18225v2"
+    ],
+    "abs:\"weighted Reed-Muller\"": [
+      "2608.24000v1",
+      "2505.10068v2",
+      "1907.13068v1",
+      "1904.08696v1",
+      "1701.01059v1",
+      "1108.6185v1"
+    ]
+  },
+  "inspire_2608_24000_citations": {
+    "total": 9,
+    "hits": [
+      {
+        "eprints": [
+          "2611.41321"
+        ],
+        "date": "2026-11-30",
+        "title": "One Construction To Find Them: Matrix Product Quantum Codes for More Logical Qubits and Finer $Z$-Rotations"
+      },
+      {
+        "eprints": [
+          "2611.04964"
+        ],
+        "date": "2026-11-03",
+        "title": "Substantially Improved Rate and Distance for Addressable Transversal Phase Gates"
+      },
+      {
+        "eprints": [
+          "2610.06730"
+        ],
+        "date": "2026-10-05",
+        "title": "Qubit CSS codes with Universal Transversal Gates"
+      },
+      {
+        "eprints": [
+          "2610.06811"
+        ],
+        "date": "2026-10-05",
+        "title": "Polynomial-time simulation of non-Clifford quantum error correction"
+      },
+      {
+        "eprints": [
+          "2610.06535"
+        ],
+        "date": "2026-10-05",
+        "title": "Symmetry and AI-assisted discovery of magic-state factories"
+      },
+      {
+        "eprints": [
+          "2609.38996"
+        ],
+        "date": "2026-09-30",
+        "title": "Constant Rate Codes with Fully Addressable Transversal T: Good Codes, Sparse Checks"
+      },
+      {
+        "eprints": [
+          "2609.35129"
+        ],
+        "date": "2026-09-28",
+        "title": "Asymptotically Good Quantum Codes with Addressable Transversal T Gates"
+      },
+      {
+        "eprints": [
+          "2609.26691"
+        ],
+        "date": "2026-09-22",
+        "title": "Parallelizable and addressable transversal non-Clifford gates on good quantum LDPC codes"
+      },
+      {
+        "eprints": [
+          "2609.08203"
+        ],
+        "date": "2026-09-08",
+        "title": "Asymptotically good binary triorthogonal codes and higher-level transversal gates"
+      }
+    ]
+  },
+  "zenodo_recent": [
+    {
+      "id": 23096428,
+      "created": "2026-10-02T06:27:58.921328+00:00",
+      "title": "Non-Lineer Alan Teorilerinden Topolojik Kuantum Hesaplamaya Karma Arda\u015f\u0131k D\u00fczen Modellemesi ve Verimlilik Analizi",
+      "doi": "10.5281/zenodo.23096428"
+    },
+    {
+      "id": 22020742,
+      "created": "2026-08-20T03:05:30.716554+00:00",
+      "title": "THE TT-G41 RESEARCH INITIATIVE ANNOUNCES \"PROTEIN FOLD\": A FREE, OPEN-ACCESS STRUCTURAL BIOLOGY PLATFORM FOR HUMANITY",
+      "doi": "10.5281/zenodo.22020742"
+    },
+    {
+      "id": 22019729,
+      "created": "2026-08-20T00:53:11.240341+00:00",
+      "title": "VTQ-MM-and-Ly-Algebra-5-Fold-Framework-",
+      "doi": "10.5281/zenodo.22019729"
+    },
+    {
+      "id": 21803560,
+      "created": "2026-08-05T07:52:17.674622+00:00",
+      "title": "Postmodern Physics of Hamzah Information.(87)",
+      "doi": "10.5281/zenodo.21803560"
+    },
+    {
+      "id": 20802756,
+      "created": "2026-06-22T20:56:49.938675+00:00",
+      "title": "AEGIS-FTQC: A Unified Bias-Exploited Volumetric Fault-Tolerant Quantum Computing Architecture with Ly-Algebra 5-Fold Optimizations",
+      "doi": "10.5281/zenodo.20802756"
+    }
+  ],
+  "conclusion": "No post-2026-10-05 public qubit pure-T factory improves on catalogue d=7 [[1842,206,7]] (gamma=1.125813), d=8 [[1893,155,8]] (gamma=1.203445), or d=9..16 catalogue rows (d=9 [[4158,280,9]] gamma=1.227913, d=10 [[4179,275,10]] gamma=1.181740, d=16 [[4305,245,16]] gamma=1.033790)."
+}

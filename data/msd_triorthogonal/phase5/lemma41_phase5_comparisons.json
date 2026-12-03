@@ -1,0 +1,347 @@
+{
+  "source": {
+    "catalogue_commit": "7f738166c013444c401f7afde04294f8627afc4e",
+    "paper_table_v": "arXiv:2610.06535v1 TABLE V",
+    "wills_paper": "arXiv:2608.24000v1 Lemma 4.1 & Example 3.8"
+  },
+  "populations": {
+    "d5": {
+      "catalogue_count": 115,
+      "catalogue_best": {
+        "n": 879,
+        "k": 145,
+        "d": 5,
+        "catalog_label": null,
+        "gamma_9dp": [
+          "1.119677336",
+          "1.119677337"
+        ]
+      },
+      "table_v_count": 10,
+      "table_v_best": {
+        "n": 879,
+        "k": 145,
+        "d": 5,
+        "gamma_9dp": [
+          "1.119677336",
+          "1.119677337"
+        ]
+      }
+    },
+    "d6": {
+      "catalogue_count": 56,
+      "catalogue_best": {
+        "n": 1715,
+        "k": 287,
+        "d": 6,
+        "catalog_label": null,
+        "gamma_9dp": [
+          "0.997726633",
+          "0.997726634"
+        ]
+      },
+      "table_v_count": 30,
+      "table_v_best": {
+        "n": 1715,
+        "k": 287,
+        "d": 6,
+        "gamma_9dp": [
+          "0.997726633",
+          "0.997726634"
+        ]
+      }
+    }
+  },
+  "wills_lemma41_d5_d6": {
+    "d5": {
+      "m_checked_range": [
+        3,
+        200
+      ],
+      "members_checked": 9503,
+      "global_min_member_all_m": {
+        "m": 10,
+        "h": 1,
+        "w": 2,
+        "r": 3,
+        "n": 978,
+        "k": 46,
+        "d": 5,
+        "gamma_9dp": [
+          "1.899339037",
+          "1.899339050"
+        ]
+      },
+      "crossing_exists_for_sub_global_min": false,
+      "monotonicity_proof_note": "For d=5 every admissible Lemma 4.1 member has w<=2 (either (r,h,w)=(3,1,2) with m>=10 or (h=r-1,w=1,r>=3) with m>=2r+3>=9); for d=6 every admissible member has (r,h,w)=(4,1..2,3) with m>=12. In every branch k(m+1) < 2*k(m) for all m in the admissible range, so n(m)/k(m) = 2^m/k(m) - 1 is strictly increasing in m and achieves its exact global minimum over ALL m >= 3 at the minimal m.",
+      "example_3_8_global_min_all_m": {
+        "m": 10,
+        "r": 3,
+        "w": 2,
+        "n": 968,
+        "k": 56,
+        "d": 5,
+        "gamma_9dp": [
+          "1.770730249",
+          "1.770730250"
+        ]
+      }
+    },
+    "d6": {
+      "m_checked_range": [
+        3,
+        200
+      ],
+      "members_checked": 377,
+      "global_min_member_all_m": {
+        "m": 12,
+        "h": 2,
+        "w": 3,
+        "r": 4,
+        "n": 3864,
+        "k": 232,
+        "d": 6,
+        "gamma_9dp": [
+          "1.569809381",
+          "1.569809382"
+        ]
+      },
+      "crossing_exists_for_sub_global_min": false,
+      "monotonicity_proof_note": "For d=5 every admissible Lemma 4.1 member has w<=2 (either (r,h,w)=(3,1,2) with m>=10 or (h=r-1,w=1,r>=3) with m>=2r+3>=9); for d=6 every admissible member has (r,h,w)=(4,1..2,3) with m>=12. In every branch k(m+1) < 2*k(m) for all m in the admissible range, so n(m)/k(m) = 2^m/k(m) - 1 is strictly increasing in m and achieves its exact global minimum over ALL m >= 3 at the minimal m.",
+      "example_3_8_global_min_all_m": {
+        "m": 13,
+        "r": 4,
+        "w": 3,
+        "n": 7814,
+        "k": 378,
+        "d": 6,
+        "gamma_9dp": [
+          "1.690393225",
+          "1.690393233"
+        ]
+      }
+    }
+  },
+  "factories": [
+    {
+      "name": "L15_r6_s3",
+      "n": 55584,
+      "k": 9952,
+      "d": 5,
+      "gamma_9dp": [
+        "1.068771799",
+        "1.068771800"
+      ],
+      "sublinear_n_lt_dk": false,
+      "dk_minus_n": -5824,
+      "vs_catalogue_best": {
+        "ref_n": 879,
+        "ref_k": 145,
+        "lhs_n_refk": 8059680,
+        "rhs_refn_k": 8747808,
+        "strictly_lower_gamma": true,
+        "catalogue_rows_at_or_below": 0
+      },
+      "vs_table_v_best": {
+        "ref_n": 879,
+        "ref_k": 145,
+        "lhs_n_refk": 8059680,
+        "rhs_refn_k": 8747808,
+        "strictly_lower_gamma": true,
+        "table_v_rows_at_or_below": 0
+      },
+      "vs_wills_lemma41_all_m": {
+        "ref_m": 10,
+        "ref_n": 978,
+        "ref_k": 46,
+        "lhs_n_refk": 2556864,
+        "rhs_refn_k": 9733056,
+        "beats_every_member_for_all_m": true
+      },
+      "vs_example38_all_m": {
+        "ref_m": 10,
+        "ref_n": 968,
+        "ref_k": 56,
+        "lhs_n_refk": 3112704,
+        "rhs_refn_k": 9633536,
+        "beats_every_member_for_all_m": true
+      }
+    },
+    {
+      "name": "L13_r5_s3",
+      "n": 14001,
+      "k": 2383,
+      "d": 5,
+      "gamma_9dp": [
+        "1.100240365",
+        "1.100240366"
+      ],
+      "sublinear_n_lt_dk": false,
+      "dk_minus_n": -2086,
+      "vs_catalogue_best": {
+        "ref_n": 879,
+        "ref_k": 145,
+        "lhs_n_refk": 2030145,
+        "rhs_refn_k": 2094657,
+        "strictly_lower_gamma": true,
+        "catalogue_rows_at_or_below": 0
+      },
+      "vs_table_v_best": {
+        "ref_n": 879,
+        "ref_k": 145,
+        "lhs_n_refk": 2030145,
+        "rhs_refn_k": 2094657,
+        "strictly_lower_gamma": true,
+        "table_v_rows_at_or_below": 0
+      },
+      "vs_wills_lemma41_all_m": {
+        "ref_m": 10,
+        "ref_n": 978,
+        "ref_k": 46,
+        "lhs_n_refk": 644046,
+        "rhs_refn_k": 2330574,
+        "beats_every_member_for_all_m": true
+      },
+      "vs_example38_all_m": {
+        "ref_m": 10,
+        "ref_n": 968,
+        "ref_k": 56,
+        "lhs_n_refk": 784056,
+        "rhs_refn_k": 2306744,
+        "beats_every_member_for_all_m": true
+      }
+    },
+    {
+      "name": "L13_r5_s2",
+      "n": 14002,
+      "k": 2382,
+      "d": 6,
+      "gamma_9dp": [
+        "0.988558864",
+        "0.988558865"
+      ],
+      "sublinear_n_lt_dk": true,
+      "dk_minus_n": 290,
+      "vs_catalogue_best": {
+        "ref_n": 1715,
+        "ref_k": 287,
+        "lhs_n_refk": 4018574,
+        "rhs_refn_k": 4085130,
+        "strictly_lower_gamma": true,
+        "catalogue_rows_at_or_below": 0
+      },
+      "vs_table_v_best": {
+        "ref_n": 1715,
+        "ref_k": 287,
+        "lhs_n_refk": 4018574,
+        "rhs_refn_k": 4085130,
+        "strictly_lower_gamma": true,
+        "table_v_rows_at_or_below": 0
+      },
+      "vs_wills_lemma41_all_m": {
+        "ref_m": 12,
+        "ref_n": 3864,
+        "ref_k": 232,
+        "lhs_n_refk": 3248464,
+        "rhs_refn_k": 9204048,
+        "beats_every_member_for_all_m": true
+      },
+      "vs_example38_all_m": {
+        "ref_m": 13,
+        "ref_n": 7814,
+        "ref_k": 378,
+        "lhs_n_refk": 5292756,
+        "rhs_refn_k": 18612948,
+        "beats_every_member_for_all_m": true
+      }
+    },
+    {
+      "name": "L11_r4_s2",
+      "n": 3532,
+      "k": 564,
+      "d": 6,
+      "gamma_9dp": [
+        "1.023890394",
+        "1.023890395"
+      ],
+      "sublinear_n_lt_dk": false,
+      "dk_minus_n": -148,
+      "vs_catalogue_best": {
+        "ref_n": 1715,
+        "ref_k": 287,
+        "lhs_n_refk": 1013684,
+        "rhs_refn_k": 967260,
+        "strictly_lower_gamma": false,
+        "catalogue_rows_at_or_below": 1
+      },
+      "vs_table_v_best": {
+        "ref_n": 1715,
+        "ref_k": 287,
+        "lhs_n_refk": 1013684,
+        "rhs_refn_k": 967260,
+        "strictly_lower_gamma": false,
+        "table_v_rows_at_or_below": 1
+      },
+      "vs_wills_lemma41_all_m": {
+        "ref_m": 12,
+        "ref_n": 3864,
+        "ref_k": 232,
+        "lhs_n_refk": 819424,
+        "rhs_refn_k": 2179296,
+        "beats_every_member_for_all_m": true
+      },
+      "vs_example38_all_m": {
+        "ref_m": 13,
+        "ref_n": 7814,
+        "ref_k": 378,
+        "lhs_n_refk": 1335096,
+        "rhs_refn_k": 4407096,
+        "beats_every_member_for_all_m": true
+      }
+    },
+    {
+      "name": "L11_r4_s3",
+      "n": 3531,
+      "k": 565,
+      "d": 5,
+      "gamma_9dp": [
+        "1.138602893",
+        "1.138602894"
+      ],
+      "sublinear_n_lt_dk": false,
+      "dk_minus_n": -706,
+      "vs_catalogue_best": {
+        "ref_n": 879,
+        "ref_k": 145,
+        "lhs_n_refk": 511995,
+        "rhs_refn_k": 496635,
+        "strictly_lower_gamma": false,
+        "catalogue_rows_at_or_below": 2
+      },
+      "vs_table_v_best": {
+        "ref_n": 879,
+        "ref_k": 145,
+        "lhs_n_refk": 511995,
+        "rhs_refn_k": 496635,
+        "strictly_lower_gamma": false,
+        "table_v_rows_at_or_below": 2
+      },
+      "vs_wills_lemma41_all_m": {
+        "ref_m": 10,
+        "ref_n": 978,
+        "ref_k": 46,
+        "lhs_n_refk": 162426,
+        "rhs_refn_k": 552570,
+        "beats_every_member_for_all_m": true
+      },
+      "vs_example38_all_m": {
+        "ref_m": 10,
+        "ref_n": 968,
+        "ref_k": 56,
+        "lhs_n_refk": 197736,
+        "rhs_refn_k": 546920,
+        "beats_every_member_for_all_m": true
+      }
+    }
+  ]
+}
