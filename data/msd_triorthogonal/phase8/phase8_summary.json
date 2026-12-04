@@ -1,0 +1,92 @@
+{
+  "schema": "msd_phase8_summary_v1",
+  "compiler_flags": [
+    "-std=c11",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DNDEBUG",
+    "-fsanitize=undefined",
+    "-fno-sanitize-recover=all",
+    "-pthread"
+  ],
+  "engine1_source": "scripts/msd_phase8_verify_mitm.c",
+  "engine1_source_sha256": "efe2fa508247a81ffd7767457cb60e8100adb8a17b32642482a155f49803ba50",
+  "engine2_source": "scripts/msd_phase8_verify_hash.c",
+  "engine2_source_sha256": "2a16ca13d8b88d24313e0aae404cf9c46792a73464f80c9f94df7618230bca16",
+  "steps_present": [
+    "l13_main",
+    "cap7_main",
+    "reg_p7_3544",
+    "l13_tamper_w4",
+    "l13_tamper_w7",
+    "cap7_tamper_w4",
+    "cap7_tamper_w8"
+  ],
+  "steps_missing": [],
+  "certified_factories": [
+    {
+      "step": "l13_main",
+      "name": "L13_r5_hyper12_c156_s0_k2290",
+      "role": "d8_base_code_reduction",
+      "factory": "[[14094,2290,8]]",
+      "cert_file": "data/msd_triorthogonal/phase8/qc-msd-14094-2290-8.json",
+      "cert_sha256": "eae9ff5619538546abe676d9f5a9e61302caf92de7accbad2c1473876187607f",
+      "design_file": "data/msd_triorthogonal/phase8/designs/uuv_rm2_l13_r5_hyper12_c156_s0_14094_2290.json",
+      "design_sha256": "458bc769834665a050e7e35297176ebddb7ef01258dbc68aad95ad5f3de07759",
+      "gamma_9dp": [
+        "0.873887205",
+        "0.873887206"
+      ]
+    },
+    {
+      "step": "cap7_main",
+      "name": "RM3_10_cap7_k48",
+      "role": "d9_direct_n_le_1000",
+      "factory": "[[976,48,9]]",
+      "cert_file": "data/msd_triorthogonal/phase8/qc-msd-976-48-9.json",
+      "cert_sha256": "34859c032b08e39b243622cc11acf8f0f2b4609d2cdaf4e1b3ce415e0546b4ae",
+      "design_file": "data/msd_triorthogonal/phase8/designs/punctured_rm3_l10_cap7_976_48.json",
+      "design_sha256": "571a39b5b34a6ae2355af6ac27a701c8068287832c203082e4512791d2cb353b",
+      "gamma_9dp": [
+        "1.370939323",
+        "1.370939324"
+      ]
+    }
+  ],
+  "step_seconds": {
+    "l13_main": {
+      "engine1_mitm": 958.537,
+      "engine2_hash": 651.916
+    },
+    "cap7_main": {
+      "engine1_mitm": 313.986,
+      "engine2_hash": 514.574
+    },
+    "reg_p7_3544": {
+      "engine1_mitm": 137.759,
+      "engine2_hash": 98.376
+    },
+    "l13_tamper_w4": {
+      "engine1_mitm": 2.801,
+      "engine2_hash": 2.819
+    },
+    "l13_tamper_w7": {
+      "engine1_mitm": 884.603,
+      "engine2_hash": 604.158
+    },
+    "cap7_tamper_w4": {
+      "engine1_mitm": 0.03,
+      "engine2_hash": 0.016
+    },
+    "cap7_tamper_w8": {
+      "engine1_mitm": 378.318,
+      "engine2_hash": 484.424
+    }
+  },
+  "regression_file": "data/msd_triorthogonal/phase8/regression_phase7_3544_552.json",
+  "negative_controls_file": "data/msd_triorthogonal/phase8/negative_controls.json",
+  "comparisons_file": "data/msd_triorthogonal/phase8/phase8_comparisons.json",
+  "prior_art_pin_file": "data/msd_triorthogonal/phase8/prior_art_pin.json"
+}

@@ -1,8 +1,8 @@
-"""Standalone exact verifier for pure-T magic-state distillation Phases 1-7.
+"""Standalone exact verifier for pure-T magic-state distillation Phases 1-8.
 
 Uses only the Python 3 standard library and a C11 compiler (`cc`). Every check
 uses explicit conditional checks (never `assert`, so `python3 -O` cannot elide
-any check). Compiles all 13 C11 exact verifiers with strict UBSan flags into a
+any check). Compiles all 15 C11 exact verifiers with strict UBSan flags into a
 temporary directory, keeping the repository working tree clean.
 """
 
@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -30,6 +31,7 @@ DATA_P4 = DATA / "phase4"
 DATA_P5 = DATA / "phase5"
 DATA_P6 = DATA / "phase6"
 DATA_P7 = DATA / "phase7"
+DATA_P8 = DATA / "phase8"
 
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
@@ -143,6 +145,8 @@ def compile_verifiers(workdir: Path) -> dict[str, Path]:
         ("phase6_verify_hash", ROOT / "scripts" / "msd_phase6_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
         ("phase7_verify_mitm", ROOT / "scripts" / "msd_phase7_verify_mitm.c", [*CFLAGS_STRICT, "-pthread"]),
         ("phase7_verify_hash", ROOT / "scripts" / "msd_phase7_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase8_verify_mitm", ROOT / "scripts" / "msd_phase8_verify_mitm.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase8_verify_hash", ROOT / "scripts" / "msd_phase8_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
     ]
     bins: dict[str, Path] = {}
     for name, src, flags in specs:
@@ -177,11 +181,12 @@ def verify_provenance_and_notes() -> None:
             check(actual == digest, f"provenance mismatch in {cert_path.name} for {rel}")
             checked_digests += 1
 
-    # Phases 5, 6, and 7 source & design SHA-256 bindings
+    # Phases 5, 6, 7, and 8 source & design SHA-256 bindings
     engine_sources = {
         "phase5": (ROOT / "scripts" / "msd_phase5_verify_mitm.c", ROOT / "scripts" / "msd_phase5_verify_hash.c"),
         "phase6": (ROOT / "scripts" / "msd_phase6_verify_mitm.c", ROOT / "scripts" / "msd_phase6_verify_hash.c"),
         "phase7": (ROOT / "scripts" / "msd_phase7_verify_mitm.c", ROOT / "scripts" / "msd_phase7_verify_hash.c"),
+        "phase8": (ROOT / "scripts" / "msd_phase8_verify_mitm.c", ROOT / "scripts" / "msd_phase8_verify_hash.c"),
     }
     engine_hashes = {k: (sha256_file(p1), sha256_file(p2)) for k, (p1, p2) in engine_sources.items()}
 
@@ -207,7 +212,49 @@ def verify_provenance_and_notes() -> None:
     check(p7_neg["engine2_source_sha256"] == engine_hashes["phase7"][1], "phase7 negative_controls engine2_source_sha256 mismatch")
     checked_digests += 2
 
-    # Verify all 6 rendered public notes match committed data (--check)
+    p8_e1, p8_e2 = engine_hashes["phase8"]
+    p8_sum = json.loads((DATA_P8 / "phase8_summary.json").read_text(encoding="utf-8"))
+    check(p8_sum["engine1_source_sha256"] == p8_e1, "phase8_summary engine1_source_sha256 mismatch")
+    check(p8_sum["engine2_source_sha256"] == p8_e2, "phase8_summary engine2_source_sha256 mismatch")
+    checked_digests += 2
+    for row in p8_sum["certified_factories"]:
+        cpath = ROOT / row["cert_file"]
+        dpath = ROOT / row["design_file"]
+        check(sha256_file(cpath) == row["cert_sha256"], f"phase8_summary cert_sha256 mismatch for {row['name']}")
+        check(sha256_file(dpath) == row["design_sha256"], f"phase8_summary design_sha256 mismatch for {row['name']}")
+        cdoc = json.loads(cpath.read_text(encoding="utf-8"))
+        check(cdoc["engine1_source_sha256"] == p8_e1, f"phase8 cert engine1_source_sha256 mismatch for {row['name']}")
+        check(cdoc["engine2_source_sha256"] == p8_e2, f"phase8 cert engine2_source_sha256 mismatch for {row['name']}")
+        check(cdoc["design_sha256"] == row["design_sha256"], f"phase8 cert design_sha256 mismatch for {row['name']}")
+        checked_digests += 5
+
+    p8_reg = json.loads((DATA_P8 / "regression_phase7_3544_552.json").read_text(encoding="utf-8"))
+    check(p8_reg["engine1_source_sha256"] == p8_e1, "phase8 regression engine1_source_sha256 mismatch")
+    check(p8_reg["engine2_source_sha256"] == p8_e2, "phase8 regression engine2_source_sha256 mismatch")
+    check(sha256_file(ROOT / p8_reg["design_file"]) == p8_reg["design_sha256"], "phase8 regression design_sha256 mismatch")
+    check(
+        sha256_file(ROOT / p8_reg["phase7_certificate"]) == p8_reg["phase7_certificate_sha256"],
+        "phase8 regression phase7_certificate_sha256 mismatch",
+    )
+    checked_digests += 4
+
+    p8_neg = json.loads((DATA_P8 / "negative_controls.json").read_text(encoding="utf-8"))
+    for step_name, sec in p8_neg["controls"].items():
+        check(sec["engine1_source_sha256"] == p8_e1, f"phase8 negative_controls[{step_name}] engine1_source_sha256 mismatch")
+        check(sec["engine2_source_sha256"] == p8_e2, f"phase8 negative_controls[{step_name}] engine2_source_sha256 mismatch")
+        check(sha256_file(ROOT / sec["design_file"]) == sec["design_sha256"], f"phase8 negative_controls[{step_name}] design_sha256 mismatch")
+        checked_digests += 3
+
+    # Verify Phase 8 design generator reproduces all 3 Phase 8 design files byte-for-byte
+    proc_p8_des = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "msd_phase8_designs.py"), "--check"],
+        env={"PYTHONPATH": str(SRC), "PATH": "/usr/bin:/bin:/usr/local/bin"},
+        capture_output=True,
+        text=True,
+    )
+    check(proc_p8_des.returncode == 0, f"msd_phase8_designs.py --check failed: {proc_p8_des.stdout} {proc_p8_des.stderr}")
+
+    # Verify all 7 rendered public notes match committed data (--check)
     env_py = [sys.executable]
     renderers = [
         "scripts/render_msd_uuv_note.py",
@@ -216,6 +263,7 @@ def verify_provenance_and_notes() -> None:
         "scripts/render_msd_phase5_note.py",
         "scripts/render_msd_phase6_note.py",
         "scripts/render_msd_phase7_note.py",
+        "scripts/render_msd_phase8_note.py",
     ]
     for script in renderers:
         proc = subprocess.run(
@@ -566,8 +614,308 @@ def verify_phase5_to_7_factories(bins: dict[str, Path], threads: int, full_mode:
     print(f"  [PASS] All 6 Phase 5-7 UBSan C11 engines caught every injected tamper & algebraic obstruction ({dt:.2f}s).")
 
 
+PTHREAD_EAGAIN_SHIM = r"""
+#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <errno.h>
+#include <pthread.h>
+#include <stdint.h>
+#include <stdlib.h>
+
+typedef int (*create_fn)(pthread_t *, const pthread_attr_t *, void *(*)(void *), void *);
+typedef int (*join_fn)(pthread_t, void **);
+static int seen_calls;
+
+int pthread_create(pthread_t *thread, const pthread_attr_t *attr, void *(*start)(void *), void *arg) {
+    const char *addr = getenv("FAIL_WORKER_ADDR"), *after = getenv("FAIL_AFTER");
+    if (addr && *addr && (uintptr_t)start == (uintptr_t)strtoull(addr, NULL, 16)) {
+        if (seen_calls++ >= (after ? atoi(after) : 0)) {
+            if (thread) *thread = (pthread_t)0;
+            return EAGAIN;
+        }
+    }
+    return ((create_fn)dlsym(RTLD_NEXT, "pthread_create"))(thread, attr, start, arg);
+}
+
+int pthread_join(pthread_t thread, void **retval) {
+    if (thread == (pthread_t)0) return ESRCH;
+    return ((join_fn)dlsym(RTLD_NEXT, "pthread_join"))(thread, retval);
+}
+"""
+
+
+def _symbol_address(binary: Path, symbol: str) -> str:
+    nm = subprocess.run(["nm", str(binary)], check=True, capture_output=True, text=True)
+    for line in nm.stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 3 and parts[2] == symbol:
+            return parts[0]
+    raise RuntimeError(f"VERIFICATION FAILED: symbol {symbol!r} not found in {binary}")
+
+
+def _verify_affine_flat(pts: list[int], dim: int, L: int) -> None:
+    check(len(pts) == (1 << dim) and len(set(pts)) == (1 << dim), f"flat must have {1 << dim} distinct points")
+    check(all(0 <= x < (1 << L) for x in pts), f"flat points out of F_2^{L} range")
+    base = pts[0]
+    diffs = {x ^ base for x in pts}
+    for a in diffs:
+        for b in diffs:
+            check((a ^ b) in diffs, f"witness_flat_F is not an affine {dim}-flat over F_2^{L}")
+
+
+def verify_phase8_factories(bins: dict[str, Path], workdir: Path, threads: int) -> None:
+    print("\n--- Verifying both Phase 8 exact d_Z = 8 (sub-0.88) & d_Z = 9 (n<=1000) pure-T factories ---")
+    p8_designs = import_script("msd_phase8_designs")
+    p8_certify = import_script("msd_phase8_certify")
+
+    l13_design_path = DATA_P8 / "designs" / "uuv_rm2_l13_r5_hyper12_c156_s0_14094_2290.json"
+    cap_design_path = DATA_P8 / "designs" / "punctured_rm3_l10_cap7_976_48.json"
+    reg_design_path = DATA_P8 / "designs" / "regression_phase7_3544_552.json"
+
+    d13 = json.loads(l13_design_path.read_text(encoding="utf-8"))
+    d9 = json.loads(cap_design_path.read_text(encoding="utf-8"))
+    c13 = json.loads((DATA_P8 / "qc-msd-14094-2290-8.json").read_text(encoding="utf-8"))
+    c9 = json.loads((DATA_P8 / "qc-msd-976-48-9.json").read_text(encoding="utf-8"))
+    p7 = json.loads((DATA_P7 / "qc-msd-3544-552-8.json").read_text(encoding="utf-8"))
+    summary = json.loads((DATA_P8 / "phase8_summary.json").read_text(encoding="utf-8"))
+
+    # 1. Stored certificates, dual-engine agreement across all 7 steps, and exact Python GF(2) / symmetry / witness checks
+    all_steps = ["l13_main", "cap7_main", "reg_p7_3544", "l13_tamper_w4", "l13_tamper_w7", "cap7_tamper_w4", "cap7_tamper_w8"]
+    check(summary["steps_present"] == all_steps and summary["steps_missing"] == [], f"phase8_summary steps mismatch: {summary}")
+    stored = p8_certify.load_stored(DATA_P8)
+    check(sorted(stored) == sorted(all_steps), f"phase8 stored steps mismatch: {sorted(stored)}")
+    for step in all_steps:
+        p8_certify.check_agreement(stored[step]["engine1_mitm"], stored[step]["engine2_hash"])
+    for step in ("l13_main", "cap7_main"):
+        p8_certify.check_main(step, stored[step]["engine1_mitm"])
+        p8_certify.check_main(step, stored[step]["engine2_hash"])
+
+    # Exact Python GF(2) rank & symmetry & witness recomputation
+    t0 = time.monotonic()
+    P13, P9 = d13["points_P"], d9["points_P"]
+    check(
+        p8_designs.gf2_rank(p8_designs.rm_point_rows(P13, 13, 5)) == len(P13) == 2290,
+        "Phase 8 (H1) rank of RM(5,13) on P != 2290",
+    )
+    check(
+        p8_designs.gf2_rank(p8_designs.rm_point_rows(P9, 10, 3)) == len(P9) == 48,
+        "Phase 8 rank of RM(3,10) on P != 48",
+    )
+    copy_map = {pt: int(bit) for pt, bit in zip(P13, d13["copies_h_bits"], strict=True)}
+    for pt in P13:
+        lo12 = pt & 4095
+        for img in (
+            p8_designs.gf_mul(lo12, d13["aut_mul_g"], 12, d13["gf_poly"]),
+            p8_designs.gf_mul(lo12, lo12, 12, d13["gf_poly"]),
+        ):
+            tgt = (pt & 4096) | img
+            check(tgt in copy_map and copy_map[tgt] == copy_map[pt], f"C_13:C_12 invariance failed at point {pt}")
+
+    # Witness geometry & kept-column mapping for [[14094, 2290, 8]] and [[976, 48, 9]]
+    F13 = d13["witness_flat_F"]
+    _verify_affine_flat(F13, 3, 13)
+    check(set(F13).issubset(set(P13)), "[[14094,2290,8]] witness 3-flat not contained in P")
+    for mon in (m for m in range(1 << 13) if bin(m).count("1") <= 2):
+        check(sum(1 for x in F13 if (x & mon) == mon) % 2 == 0, "[[14094,2290,8]] 3-flat not orthogonal to RM(2,13)")
+    punct13 = {copy_map[p] * 8192 + p for p in P13}
+    kept13 = [c for c in range(16384) if c not in punct13]
+    col_of13 = {c: j for j, c in enumerate(kept13)}
+    expect_w13 = [col_of13[(1 - copy_map[x]) * 8192 + x] for x in F13]
+    check(
+        c13["engine1_mitm"]["explicit_witness_cols"] == expect_w13 == c13["engine2_hash"]["explicit_witness_cols"],
+        "[[14094,2290,8]] witness cols mismatch",
+    )
+
+    F9 = d9["witness_flat_F"]
+    _verify_affine_flat(F9, 4, 10)
+    check(len(set(F9) & set(P9)) == 7, "[[976,48,9]] witness 4-flat must meet P in 7 points")
+    for mon in (m for m in range(1 << 10) if bin(m).count("1") <= 3):
+        check(sum(1 for x in F9 if (x & mon) == mon) % 2 == 0, "[[976,48,9]] 4-flat not orthogonal to RM(3,10)")
+    kept9 = [x for x in range(1024) if x not in set(P9)]
+    expect_w9 = [kept9.index(x) for x in F9 if x not in set(P9)]
+    check(
+        len(expect_w9) == 9
+        and c9["engine1_mitm"]["explicit_witness_cols"] == expect_w9 == c9["engine2_hash"]["explicit_witness_cols"],
+        "[[976,48,9]] witness cols mismatch",
+    )
+
+    # Exact outward-rounded rational gamma enclosures & Lemma 1 triorthogonality
+    for cert, n_exp, k_exp, d_exp, exp_sub088 in (
+        (c13, 14094, 2290, 8, True),
+        (c9, 976, 48, 9, False),
+    ):
+        lo, hi = gamma_interval(n_exp, k_exp, d_exp, terms=120)
+        dlo, dhi = decimal_bounds(lo, hi, 9)
+        check(cert["gamma_9dp"] == [dlo, dhi], f"Phase 8 gamma_9dp mismatch for {cert['factory']}")
+        check(cert["gamma_below_088"] is exp_sub088 and (hi < Fraction(88, 100)) is exp_sub088, f"sub-0.88 mismatch for {cert['factory']}")
+        check(cert["dk_minus_n"] == d_exp * k_exp - n_exp, f"dk_minus_n mismatch for {cert['factory']}")
+        check(
+            cert["lemma1_triorthogonality"] == p8_certify.lemma1_exact(cert["family"], cert["L"], cert["r"]),
+            f"Lemma 1 mismatch for {cert['factory']}",
+        )
+    dt_py = time.monotonic() - t0
+
+    # 2. Live UBSan C11 dual-engine replays (fast low-weight + full Base-Code Reduction hypotheses + exhaustive moments where fast)
+    e1_bin = bins["phase8_verify_mitm"]
+    e2_bin = bins["phase8_verify_hash"]
+    count_keys = [f"w{w}_{kind}" for w in range(1, 9) for kind in ("accepted", "harmful")]
+
+    # [[14094, 2290, 8]]: full Base-Code Reduction hypotheses, d(RM(2,13)^perp)=8, C_13:C_12 order 156, base w<=5, raw witness
+    t1 = time.monotonic()
+    for tag, bpath, eng in (("mitm", e1_bin, "engine1_mitm"), ("hash", e2_bin, "engine2_hash")):
+        out_p = workdir / f"p8_l13_{tag}.json"
+        subprocess.run(
+            [str(bpath), "--design", str(l13_design_path), "--mode", "base", "--max-weight", "5", "--threads", str(threads), "--json-out", str(out_p)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        res = json.loads(out_p.read_text(encoding="utf-8"))
+        check(res["base"] == c13[eng]["base"] and res["base"]["hypotheses_verified"] is True, f"p8 l13 {tag} base hypotheses mismatch")
+        check(
+            (res["n"], res["k"], res["r_chk"], res["aut_group_order"], res["aut_kept_orbits"]) == (14094, 2290, 182, 156, 126),
+            f"p8 l13 {tag} dims/group mismatch",
+        )
+        check(all(res[k] == 0 for k in count_keys) and res["d_ge_6"] is True, f"p8 l13 {tag} live w<=5 failed")
+        check(res["explicit_witness_verified"] is True and res["explicit_witness_cols"] == expect_w13, f"p8 l13 {tag} witness failed")
+        check(res["search"]["table_items"] == comb(5902, 2) and res["search"]["queries"] == res["search"]["queries_expected"], f"p8 l13 {tag} totals failed")
+    dt_l13 = time.monotonic() - t1
+    print(
+        f"  [PASS] Phase 8 [[14094,2290,8]]  (L=13,r=5,s=0) r_chk=182  "
+        f"gamma=[{c13['gamma_9dp'][0]}, {c13['gamma_9dp'][1]}]  SUB-0.88 (8k-n=4226)  sym=C_13:C_12(|G|=156)  "
+        f"(Base-Code Reduction + live w<=5 + d(RM(2,13)^perp)=8 + mitm+hash, {dt_l13 + dt_py:.2f}s)"
+    )
+
+    # [[976, 48, 9]]: live w<=6 + 100% exhaustive C(176,3)=893,200 triples + raw witness
+    t2 = time.monotonic()
+    for tag, bpath, eng in (("mitm", e1_bin, "engine1_mitm"), ("hash", e2_bin, "engine2_hash")):
+        out_p = workdir / f"p8_cap7_{tag}.json"
+        subprocess.run(
+            [str(bpath), "--design", str(cap_design_path), "--mode", "direct", "--max-weight", "6", "--threads", str(threads), "--check-moments", "--json-out", str(out_p)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        res = json.loads(out_p.read_text(encoding="utf-8"))
+        check((res["n"], res["k"], res["r_chk"]) == (976, 48, 128), f"p8 cap7 {tag} dims mismatch")
+        check(all(res[k] == 0 for k in count_keys) and res["d_ge_7"] is True, f"p8 cap7 {tag} live w<=6 failed")
+        check(
+            res["moments"]["passed"] is True and res["moments"]["triples_exhaustive"] is True and res["moments"]["triples_checked"] == comb(176, 3),
+            f"p8 cap7 {tag} moments failed",
+        )
+        check(
+            res["explicit_witness_verified"] is True
+            and res["explicit_witness_weight"] == 9
+            and res["explicit_witness_cols"] == expect_w9,
+            f"p8 cap7 {tag} witness failed",
+        )
+    dt_cap = time.monotonic() - t2
+    print(
+        f"  [PASS] Phase 8 [[  976,  48,9]]  (RM(3,10))      r_chk=128  "
+        f"gamma=[{c9['gamma_9dp'][0]}, {c9['gamma_9dp'][1]}]  n<=1000 d=9 record  sym=none              "
+        f"(live w<=6 + 100% triples(893,200) + mitm+hash, {dt_cap:.2f}s)"
+    )
+
+    # Phase 7 [[3544, 552, 8]] cross-phase regression on Phase 8 engines (live w<=4 + 100% triples)
+    t3 = time.monotonic()
+    for tag, bpath, eng in (("mitm", e1_bin, "engine1_mitm"), ("hash", e2_bin, "engine2_hash")):
+        out_p = workdir / f"p8_reg7_{tag}.json"
+        subprocess.run(
+            [str(bpath), "--design", str(reg_design_path), "--mode", "direct", "--max-weight", "4", "--threads", str(threads), "--check-moments", "--json-out", str(out_p)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        res = json.loads(out_p.read_text(encoding="utf-8"))
+        for key in ("n", "k", "r_chk", "aut_group_verified", "aut_field_bits", "aut_group_order", "max_kept_orbit_size", "aut_kept_orbits", "explicit_witness_cols"):
+            check(res[key] == p7[eng][key], f"p8 reg7 {tag} mismatch on {key}")
+        check(res["moments"]["passed"] is True and res["moments"]["triples_checked"] == comb(629, 3), f"p8 reg7 {tag} moments failed")
+        check(all(res[k] == 0 for k in count_keys) and res["d_ge_5"] is True, f"p8 reg7 {tag} live w<=4 failed")
+
+    # 3. Live UBSan C11 tamper controls (--tamper-w4 on both designs) & malformed JSON fail-closed check
+    tamper_counts: dict[str, list[list[int]]] = {}
+    for tag, bpath in (("mitm", e1_bin), ("hash", e2_bin)):
+        out_a = workdir / f"p8_t13_{tag}.json"
+        out_b = workdir / f"p8_t9_{tag}.json"
+        subprocess.run(
+            [str(bpath), "--design", str(l13_design_path), "--mode", "base", "--max-weight", "4", "--threads", "1", "--tamper-w4", "--json-out", str(out_a)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        subprocess.run(
+            [str(bpath), "--design", str(cap_design_path), "--mode", "direct", "--max-weight", "4", "--threads", "1", "--tamper-w4", "--json-out", str(out_b)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        ra = json.loads(out_a.read_text(encoding="utf-8"))
+        rb = json.loads(out_b.read_text(encoding="utf-8"))
+        for name, r in (("l13_tamper_w4", ra), ("cap7_tamper_w4", rb)):
+            check(
+                r["tamper_w4"] is True and r["d_ge_5"] is False and r["w4_harmful"] == 1 and r["explicit_witness_verified"] is False,
+                f"Phase 8 {tag} {name} failed: {r}",
+            )
+        tamper_counts[tag] = [[r[k] for k in count_keys] for r in (ra, rb)]
+    check(tamper_counts["mitm"] == tamper_counts["hash"], "Phase 8 tamper dual-engine mismatch")
+
+    bad_json = workdir / "p8_bad.json"
+    bad_json.write_text('{"family": "uuv_rm2", "L": 13, "r": 5}\n', encoding="utf-8")
+    for tag, bpath in (("mitm", e1_bin), ("hash", e2_bin)):
+        rej_out = workdir / f"p8_rej_{tag}.json"
+        proc = subprocess.run([str(bpath), "--design", str(bad_json), "--json-out", str(rej_out)], capture_output=True, text=True)
+        check(proc.returncode != 0 and "ERROR" in proc.stderr and not rej_out.exists(), f"Phase 8 {tag} accepted malformed JSON")
+    dt_tamper = time.monotonic() - t3
+    print(f"  [PASS] Phase 8 regression, --tamper-w4 controls & malformed-input rejection passed on both UBSan engines ({dt_tamper:.2f}s).")
+
+    # 4. Live LD_PRELOAD pthread_create EAGAIN fail-closed check on both Phase 8 C11 engines (Linux)
+    if sys.platform.startswith("linux") and shutil.which("nm") is not None:
+        t4 = time.monotonic()
+        cc = shutil.which("cc")
+        check(cc is not None, "no C11 compiler (`cc`) found")
+        shim_src = workdir / "fail_pthread_shim.c"
+        shim_so = workdir / "fail_pthread_shim.so"
+        shim_src.write_text(PTHREAD_EAGAIN_SHIM.lstrip(), encoding="utf-8")
+        subprocess.run([cc, "-std=c11", "-O2", "-shared", "-fPIC", str(shim_src), "-ldl", "-o", str(shim_so)], check=True, capture_output=True, text=True)
+
+        p8_e1_src = ROOT / "scripts" / "msd_phase8_verify_mitm.c"
+        p8_e2_src = ROOT / "scripts" / "msd_phase8_verify_hash.c"
+        cases = [
+            ("mitm", p8_e1_src, "mitm_pass_worker", ["--max-weight", "5"]),
+            ("mitm", p8_e1_src, "mitm_moment_worker", ["--max-weight", "4", "--check-moments"]),
+            ("hash", p8_e2_src, "hash_pass_worker", ["--max-weight", "5"]),
+            ("hash", p8_e2_src, "hash_moment_worker", ["--max-weight", "4", "--check-moments"]),
+        ]
+        nopie_bins: dict[str, Path] = {}
+        for tag, src_path, sym, extra_args in cases:
+            if tag not in nopie_bins:
+                exe = workdir / f"p8_{tag}_nopie"
+                subprocess.run(
+                    [cc, "-std=c11", "-O2", "-fno-inline", "-no-pie", "-pthread", str(src_path), "-o", str(exe)],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                nopie_bins[tag] = exe
+            exe = nopie_bins[tag]
+            addr = _symbol_address(exe, sym)
+            base_cmd = [str(exe), "--design", str(cap_design_path), *extra_args, "--threads", "2"]
+            for fail_after in ("0", "1"):
+                fail_out = workdir / f"p8_{tag}_{sym}_fail{fail_after}.json"
+                env = dict(os.environ, LD_PRELOAD=str(shim_so), FAIL_WORKER_ADDR=addr, FAIL_AFTER=fail_after)
+                proc = subprocess.run([*base_cmd, "--json-out", str(fail_out)], env=env, capture_output=True, text=True, check=False)
+                check(proc.returncode != 0, f"LD_PRELOAD EAGAIN ({sym}, after={fail_after}): exited 0")
+                check(not fail_out.exists(), f"LD_PRELOAD EAGAIN ({sym}, after={fail_after}): wrote output file")
+                check(
+                    f"pthread_create failed for {sym}" in proc.stderr and "d_ge_" not in proc.stdout,
+                    f"LD_PRELOAD EAGAIN ({sym}, after={fail_after}): missing expected error message",
+                )
+        dt_eagain = time.monotonic() - t4
+        print(f"  [PASS] Phase 8 LD_PRELOAD pthread_create EAGAIN fail-closed check passed on all 4 worker entrypoints ({dt_eagain:.2f}s).")
+
+
 def verify_frontier_and_lemma41() -> None:
-    print("\n--- Verifying exact integer catalogue comparisons & Wills Lemma 4.1 crossings (Phases 1-7) ---")
+    print("\n--- Verifying exact integer catalogue comparisons & Wills Lemma 4.1 crossings (Phases 1-8) ---")
     snap_path = DATA / "frontier_snapshot.json"
     snap = json.loads(snap_path.read_text(encoding="utf-8"))
     gates = json.loads((DATA / "uuv_d4_catalogue_gates.json").read_text(encoding="utf-8"))
@@ -630,7 +978,7 @@ def verify_frontier_and_lemma41() -> None:
     d3_l41 = sum(len(lemma41_members_with_distance(m, 3)) for m in range(3, 105))
     check(d3_l41 == 0, f"expected 0 Lemma 4.1 d=3 members, got {d3_l41}")
 
-    # Phases 5, 6, and 7 exact Wills Lemma 4.1 & catalogue comparisons
+    # Phases 5, 6, 7, and 8 exact Wills Lemma 4.1 & catalogue comparisons
     for tag, script_name, fn_name, comp_path in [
         ("Phase 5", "msd_phase5_lemma41", "compute_phase5_comparisons", DATA_P5 / "lemma41_phase5_comparisons.json"),
         ("Phase 6", "msd_phase6_lemma41", "compute_phase6_comparisons", DATA_P6 / "lemma41_phase6_comparisons.json"),
@@ -642,15 +990,32 @@ def verify_frontier_and_lemma41() -> None:
         recomputed = getattr(mod, fn_name)(facs, snap_path)
         check(recomputed == committed, f"{tag} Lemma 4.1 / catalogue comparison JSON mismatch")
 
+    p8_lem = import_script("msd_phase8_lemma41")
+    p8_comp = json.loads((DATA_P8 / "phase8_comparisons.json").read_text(encoding="utf-8"))
+    p8_facs = [
+        {"name": f["name"], "n": f["n"], "k": f["k"], "d": f["d"], "n_cap": f["scope_n_cap"]}
+        for f in p8_comp["factories"]
+    ]
+    p8_fresh = p8_lem.compute_phase8_comparisons(p8_facs, snap_path)
+    check(json.loads(json.dumps(p8_fresh)) == p8_comp, "Phase 8 Lemma 4.1 / catalogue comparison JSON mismatch")
+
+    f13, f9 = p8_comp["factories"]
+    check(f13["wills_lemma41_crossing"]["factory_beats_every_member_with_m_below"] == 48, "Phase 8 d=8 Lemma 4.1 crossing must be m=48")
+    check(f13["wills_lemma41_crossing"]["first_crossing_member"]["n"] == 242063932068768, "Phase 8 d=8 Lemma 4.1 crossing n mismatch")
+    check(f13["published"]["catalogue"]["rows_at_or_below_factory_all_n"] == 0, "Phase 8 d=8 must beat all 19 exact catalogue rows")
+    check(f9["published"]["catalogue"]["rows_exact_d_in_scope"] == 13 and f9["published"]["catalogue"]["rows_at_or_below_factory_in_scope"] == 0, "Phase 8 d=9 must beat all 13 exact n<=1000 catalogue rows")
+    check(f9["published"]["catalogue"]["rows_at_or_below_factory_all_n"] == 2, "Phase 8 d=9 must disclose 2 larger catalogue rows")
+
     print(
-        "  [PASS] Live catalogue @ 7f738166 (1,522 pure-T: 350 d=3, 98 d=4, 115 d=5, 56 d=6, 44 d=7, 19 d=8) & "
+        "  [PASS] Live catalogue @ 7f738166 (1,522 pure-T: 350 d=3, 98 d=4, 115 d=5, 56 d=6, 44 d=7, 19 d=8, 13 exact n<=1000 d=9) & "
         "arXiv:2610.06535v1 TABLE V exact integer comparisons verified."
     )
     print(
-        f"  [PASS] Wills (arXiv:2608.24000v1) Lemma 4.1 exact crossings verified across d=3..8: "
+        f"  [PASS] Wills (arXiv:2608.24000v1) Lemma 4.1 exact crossings verified across d=3..9: "
+        f"d=8 [[14094,2290,8]] beats all m<48 (first crossing m=48, n=242.064T); "
         f"d=8 [[3544,552,8]] beats all m<44 (first crossing m=44, n=15.207T); "
         f"d=4 [[104769,26303,4]] beats all m<=146 ({crossings['all_members_d4']['total_d4_members_checked']:,} d=4 members); "
-        f"d=5,6,7 beat all m>=3 with zero finite crossing; 0 d=3 members."
+        f"d=5,6,7 beat all m>=3 with zero finite crossing; 0 d=3 members; 0 n<=1000 d>=9 members."
     )
 
 
@@ -672,12 +1037,13 @@ def main() -> None:
         verify_d3_factories(bins, workdir, args.threads)
         verify_d4_factories(bins, args.threads, args.full)
         verify_phase5_to_7_factories(bins, args.threads, args.full)
+        verify_phase8_factories(bins, workdir, args.threads)
         verify_frontier_and_lemma41()
 
     elapsed = time.monotonic() - t_start
     print(
-        f"\nALL CHECKS PASSED: 27/27 exact-certified pure-T factories "
-        f"(11 d=3, 5 d=4, 3 d=5, 2 d=6, 3 d=7, 3 d=8) verified cleanly in {elapsed:.2f}s."
+        f"\nALL CHECKS PASSED: 29/29 exact-certified pure-T factories "
+        f"(11 d=3, 5 d=4, 3 d=5, 2 d=6, 3 d=7, 4 d=8, 1 d=9) verified cleanly in {elapsed:.2f}s."
     )
 
 

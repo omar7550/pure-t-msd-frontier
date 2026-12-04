@@ -1,0 +1,400 @@
+{
+  "schema": "msd_phase8_comparisons_v1",
+  "source": {
+    "snapshot_file": "data/msd_triorthogonal/frontier_snapshot.json",
+    "catalogue_commit": "7f738166c013444c401f7afde04294f8627afc4e",
+    "catalogue_population": "live_catalog.pure_T rows of the snapshot that pass the pure-T filter",
+    "catalogue_filter": {
+      "filter": "gate_family == 'T' and gate == '0+1+...+(k-1)'",
+      "gate_record_file": "data/msd_triorthogonal/uuv_d4_catalogue_gates.json",
+      "snapshot_rows": 1525,
+      "rows_passing_filter": 1522,
+      "rows_left_out": [
+        {
+          "label": "25.2.2.a",
+          "n": 25,
+          "k": 2,
+          "d": 2,
+          "gate": "0+01"
+        },
+        {
+          "label": "76.2.4.a",
+          "n": 76,
+          "k": 2,
+          "d": 4,
+          "gate": "0+01"
+        },
+        {
+          "label": "117.2.4.a",
+          "n": 117,
+          "k": 2,
+          "d": 4,
+          "gate": "0+01"
+        }
+      ]
+    },
+    "catalogue_rows_total": 1522,
+    "paper_table": "arXiv:2610.06535v1 TABLE V (paper_2610_06535_table1.pure_T rows of the snapshot)",
+    "paper_table_rows_total": 220,
+    "wills_paper": "arXiv:2608.24000v1 Lemma 4.1 and Example 3.8"
+  },
+  "factories": [
+    {
+      "name": "L13_r5_hyper12_c156_s0_k2290",
+      "n": 14094,
+      "k": 2290,
+      "d": 8,
+      "scope_n_cap": null,
+      "gamma_9dp": [
+        "0.873887205",
+        "0.873887206"
+      ],
+      "dk_minus_n": 4226,
+      "sublinear_n_lt_dk": true,
+      "gamma_below_088": true,
+      "gamma_below_090": true,
+      "published": {
+        "catalogue": {
+          "rows_exact_d_all_n": 19,
+          "rows_exact_d_in_scope": 19,
+          "scope_n_cap": null,
+          "rows_at_or_below_factory_in_scope": 0,
+          "rows_at_or_below_factory_all_n": 0,
+          "rows_at_or_below_factory_all_n_list": [],
+          "best_in_scope": {
+            "n": 1893,
+            "k": 155,
+            "d": 8,
+            "gamma_9dp": [
+              "1.203444763",
+              "1.203444764"
+            ],
+            "label": "1893.155.8.a",
+            "ref_n": 1893,
+            "ref_k": 155,
+            "lhs_n_times_refk": 2184570,
+            "rhs_refn_times_k": 4334970,
+            "factory_strictly_lower_gamma": true
+          },
+          "best_all_n": {
+            "n": 1893,
+            "k": 155,
+            "d": 8,
+            "gamma_9dp": [
+              "1.203444763",
+              "1.203444764"
+            ],
+            "label": "1893.155.8.a",
+            "ref_n": 1893,
+            "ref_k": 155,
+            "lhs_n_times_refk": 2184570,
+            "rhs_refn_times_k": 4334970,
+            "factory_strictly_lower_gamma": true
+          }
+        },
+        "table_v": {
+          "rows_exact_d_all_n": 1,
+          "rows_exact_d_in_scope": 1,
+          "scope_n_cap": null,
+          "rows_at_or_below_factory_in_scope": 0,
+          "rows_at_or_below_factory_all_n": 0,
+          "rows_at_or_below_factory_all_n_list": [],
+          "best_in_scope": {
+            "n": 742,
+            "k": 36,
+            "d": 8,
+            "gamma_9dp": [
+              "1.455116791",
+              "1.455116792"
+            ],
+            "ref_n": 742,
+            "ref_k": 36,
+            "lhs_n_times_refk": 507384,
+            "rhs_refn_times_k": 1699180,
+            "factory_strictly_lower_gamma": true
+          },
+          "best_all_n": {
+            "n": 742,
+            "k": 36,
+            "d": 8,
+            "gamma_9dp": [
+              "1.455116791",
+              "1.455116792"
+            ],
+            "ref_n": 742,
+            "ref_k": 36,
+            "lhs_n_times_refk": 507384,
+            "rhs_refn_times_k": 1699180,
+            "factory_strictly_lower_gamma": true
+          }
+        },
+        "catalogue_rows_d_ge_with_ratio_at_or_below_in_scope": {
+          "count": 0,
+          "rows": []
+        }
+      },
+      "lab_certificates_same_d": [
+        {
+          "name": "Phase 7 [[3544,552,8]]",
+          "n": 3544,
+          "k": 552,
+          "d": 8,
+          "certificate": "data/msd_triorthogonal/phase7/qc-msd-3544-552-8.json",
+          "gamma_9dp": [
+            "0.894212810",
+            "0.894212811"
+          ],
+          "ref_n": 3544,
+          "ref_k": 552,
+          "lhs_n_times_refk": 7779888,
+          "rhs_refn_times_k": 8115760,
+          "factory_strictly_lower_gamma": true
+        },
+        {
+          "name": "Phase 6 [[3589,507,8]]",
+          "n": 3589,
+          "k": 507,
+          "d": 8,
+          "certificate": "data/msd_triorthogonal/phase6/qc-msd-3589-507-8.json",
+          "gamma_9dp": [
+            "0.941174756",
+            "0.941174757"
+          ],
+          "ref_n": 3589,
+          "ref_k": 507,
+          "lhs_n_times_refk": 7145658,
+          "rhs_refn_times_k": 8218810,
+          "factory_strictly_lower_gamma": true
+        }
+      ],
+      "example38_all_m": {
+        "distance": 8,
+        "parameter_pairs_r_w": [
+          [
+            6,
+            5
+          ]
+        ],
+        "members_exist": true,
+        "best_member_least_m": {
+          "m": 19,
+          "r": 6,
+          "w": 5,
+          "n": 507624,
+          "k": 16664,
+          "d": 8,
+          "gamma_9dp": [
+            "1.642984539",
+            "1.642984544"
+          ],
+          "ref_n": 507624,
+          "ref_k": 16664,
+          "lhs_n_times_refk": 234862416,
+          "rhs_refn_times_k": 1162458960,
+          "factory_strictly_lower_gamma": true
+        }
+      },
+      "wills_lemma41_crossing": {
+        "distance": 8,
+        "first_admissible_m": 14,
+        "factory_beats_every_member_with_m_below": 48,
+        "members_enumerated_for_m_from_3_to": 48,
+        "best_beaten_member": {
+          "m": 46,
+          "h": 19,
+          "w": 20,
+          "r": 21,
+          "n": 60666929247198,
+          "k": 9701814930466,
+          "d": 8,
+          "gamma_9dp": [
+            "0.881527908",
+            "0.881527909"
+          ],
+          "ref_n": 60666929247198,
+          "ref_k": 9701814930466,
+          "lhs_n_times_refk": 136737379629987804,
+          "rhs_refn_times_k": 138927267976083420,
+          "factory_strictly_lower_gamma": true
+        },
+        "first_crossing_member": {
+          "m": 48,
+          "h": 20,
+          "w": 21,
+          "r": 22,
+          "n": 242063932068768,
+          "k": 39411044641888,
+          "d": 8,
+          "gamma_9dp": [
+            "0.872905411",
+            "0.872905412"
+          ],
+          "lhs_willsn_times_k": 554326404437478720,
+          "rhs_n_times_willsk": 555459263182769472,
+          "wills_at_or_below_factory": true,
+          "length_ratio_floor": 17174963251
+        }
+      }
+    },
+    {
+      "name": "RM3_10_cap7_k48",
+      "n": 976,
+      "k": 48,
+      "d": 9,
+      "scope_n_cap": 1000,
+      "gamma_9dp": [
+        "1.370939323",
+        "1.370939324"
+      ],
+      "dk_minus_n": -544,
+      "sublinear_n_lt_dk": false,
+      "gamma_below_088": false,
+      "gamma_below_090": false,
+      "published": {
+        "catalogue": {
+          "rows_exact_d_all_n": 16,
+          "rows_exact_d_in_scope": 13,
+          "scope_n_cap": 1000,
+          "rows_at_or_below_factory_in_scope": 0,
+          "rows_at_or_below_factory_all_n": 2,
+          "rows_at_or_below_factory_all_n_list": [
+            {
+              "n": 1836,
+              "k": 96,
+              "d": 9,
+              "gamma_9dp": [
+                "1.343056331",
+                "1.343056332"
+              ],
+              "label": "1836.96.9.a"
+            },
+            {
+              "n": 4158,
+              "k": 280,
+              "d": 9,
+              "gamma_9dp": [
+                "1.227912655",
+                "1.227912656"
+              ],
+              "label": "4158.280.9.a"
+            }
+          ],
+          "best_in_scope": {
+            "n": 756,
+            "k": 32,
+            "d": 9,
+            "gamma_9dp": [
+              "1.439227244",
+              "1.439227245"
+            ],
+            "label": "756.32.9.a",
+            "ref_n": 756,
+            "ref_k": 32,
+            "lhs_n_times_refk": 31232,
+            "rhs_refn_times_k": 36288,
+            "factory_strictly_lower_gamma": true
+          },
+          "best_all_n": {
+            "n": 4158,
+            "k": 280,
+            "d": 9,
+            "gamma_9dp": [
+              "1.227912655",
+              "1.227912656"
+            ],
+            "label": "4158.280.9.a",
+            "ref_n": 4158,
+            "ref_k": 280,
+            "lhs_n_times_refk": 273280,
+            "rhs_refn_times_k": 199584,
+            "factory_strictly_lower_gamma": false
+          }
+        },
+        "table_v": {
+          "rows_exact_d_all_n": 1,
+          "rows_exact_d_in_scope": 1,
+          "scope_n_cap": 1000,
+          "rows_at_or_below_factory_in_scope": 0,
+          "rows_at_or_below_factory_all_n": 0,
+          "rows_at_or_below_factory_all_n_list": [],
+          "best_in_scope": {
+            "n": 756,
+            "k": 32,
+            "d": 9,
+            "gamma_9dp": [
+              "1.439227244",
+              "1.439227245"
+            ],
+            "ref_n": 756,
+            "ref_k": 32,
+            "lhs_n_times_refk": 31232,
+            "rhs_refn_times_k": 36288,
+            "factory_strictly_lower_gamma": true
+          },
+          "best_all_n": {
+            "n": 756,
+            "k": 32,
+            "d": 9,
+            "gamma_9dp": [
+              "1.439227244",
+              "1.439227245"
+            ],
+            "ref_n": 756,
+            "ref_k": 32,
+            "lhs_n_times_refk": 31232,
+            "rhs_refn_times_k": 36288,
+            "factory_strictly_lower_gamma": true
+          }
+        },
+        "catalogue_rows_d_ge_with_ratio_at_or_below_in_scope": {
+          "count": 0,
+          "rows": []
+        }
+      },
+      "lab_certificates_same_d": [],
+      "example38_all_m": {
+        "distance": 9,
+        "parameter_pairs_r_w": [
+          [
+            7,
+            6
+          ]
+        ],
+        "members_exist": true,
+        "best_member_least_m": {
+          "m": 22,
+          "r": 7,
+          "w": 6,
+          "n": 4084248,
+          "k": 110056,
+          "d": 9,
+          "gamma_9dp": [
+            "1.644758318",
+            "1.644758403"
+          ],
+          "ref_n": 4084248,
+          "ref_k": 110056,
+          "lhs_n_times_refk": 107414656,
+          "rhs_refn_times_k": 196043904,
+          "factory_strictly_lower_gamma": true
+        }
+      },
+      "families_with_n_le_cap": {
+        "n_cap": 1000,
+        "m_enumerated_from_3_to": 10,
+        "wills_lemma41": {
+          "members_with_n_le_cap": 40,
+          "members_with_distance_d": 0,
+          "members_with_distance_ge_d": 0,
+          "members_with_distance_ge_d_and_ratio_at_or_below_factory": 0
+        },
+        "example38": {
+          "members_with_n_le_cap": 15,
+          "members_with_distance_d": 0,
+          "members_with_distance_ge_d": 0,
+          "members_with_distance_ge_d_and_ratio_at_or_below_factory": 0
+        }
+      }
+    }
+  ]
+}
