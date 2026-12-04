@@ -1,8 +1,8 @@
-"""Standalone exact verifier for pure-T magic-state distillation Phases 1-8.
+"""Standalone exact verifier for pure-T magic-state distillation Phases 1-9.
 
 Uses only the Python 3 standard library and a C11 compiler (`cc`). Every check
 uses explicit conditional checks (never `assert`, so `python3 -O` cannot elide
-any check). Compiles all 15 C11 exact verifiers with strict UBSan flags into a
+any check). Compiles all 17 C11 exact verifiers with strict UBSan flags into a
 temporary directory, keeping the repository working tree clean.
 """
 
@@ -32,6 +32,7 @@ DATA_P5 = DATA / "phase5"
 DATA_P6 = DATA / "phase6"
 DATA_P7 = DATA / "phase7"
 DATA_P8 = DATA / "phase8"
+DATA_P9 = DATA / "phase9"
 
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
@@ -147,6 +148,8 @@ def compile_verifiers(workdir: Path) -> dict[str, Path]:
         ("phase7_verify_hash", ROOT / "scripts" / "msd_phase7_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
         ("phase8_verify_mitm", ROOT / "scripts" / "msd_phase8_verify_mitm.c", [*CFLAGS_STRICT, "-pthread"]),
         ("phase8_verify_hash", ROOT / "scripts" / "msd_phase8_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase9_verify_mitm", ROOT / "scripts" / "msd_phase9_verify_mitm.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase9_verify_hash", ROOT / "scripts" / "msd_phase9_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
     ]
     bins: dict[str, Path] = {}
     for name, src, flags in specs:
@@ -181,12 +184,13 @@ def verify_provenance_and_notes() -> None:
             check(actual == digest, f"provenance mismatch in {cert_path.name} for {rel}")
             checked_digests += 1
 
-    # Phases 5, 6, 7, and 8 source & design SHA-256 bindings
+    # Phases 5, 6, 7, 8, and 9 source & design SHA-256 bindings
     engine_sources = {
         "phase5": (ROOT / "scripts" / "msd_phase5_verify_mitm.c", ROOT / "scripts" / "msd_phase5_verify_hash.c"),
         "phase6": (ROOT / "scripts" / "msd_phase6_verify_mitm.c", ROOT / "scripts" / "msd_phase6_verify_hash.c"),
         "phase7": (ROOT / "scripts" / "msd_phase7_verify_mitm.c", ROOT / "scripts" / "msd_phase7_verify_hash.c"),
         "phase8": (ROOT / "scripts" / "msd_phase8_verify_mitm.c", ROOT / "scripts" / "msd_phase8_verify_hash.c"),
+        "phase9": (ROOT / "scripts" / "msd_phase9_verify_mitm.c", ROOT / "scripts" / "msd_phase9_verify_hash.c"),
     }
     engine_hashes = {k: (sha256_file(p1), sha256_file(p2)) for k, (p1, p2) in engine_sources.items()}
 
@@ -245,16 +249,51 @@ def verify_provenance_and_notes() -> None:
         check(sha256_file(ROOT / sec["design_file"]) == sec["design_sha256"], f"phase8 negative_controls[{step_name}] design_sha256 mismatch")
         checked_digests += 3
 
-    # Verify Phase 8 design generator reproduces all 3 Phase 8 design files byte-for-byte
-    proc_p8_des = subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "msd_phase8_designs.py"), "--check"],
-        env={"PYTHONPATH": str(SRC), "PATH": "/usr/bin:/bin:/usr/local/bin"},
-        capture_output=True,
-        text=True,
-    )
-    check(proc_p8_des.returncode == 0, f"msd_phase8_designs.py --check failed: {proc_p8_des.stdout} {proc_p8_des.stderr}")
+    p9_e1, p9_e2 = engine_hashes["phase9"]
+    p9_sum = json.loads((DATA_P9 / "phase9_summary.json").read_text(encoding="utf-8"))
+    check(p9_sum["engine1_source_sha256"] == p9_e1, "phase9_summary engine1_source_sha256 mismatch")
+    check(p9_sum["engine2_source_sha256"] == p9_e2, "phase9_summary engine2_source_sha256 mismatch")
+    checked_digests += 2
+    for row in p9_sum["certified_factories"]:
+        cpath = ROOT / row["cert_file"]
+        dpath = ROOT / row["design_file"]
+        check(sha256_file(cpath) == row["cert_sha256"], f"phase9_summary cert_sha256 mismatch for {row['name']}")
+        check(sha256_file(dpath) == row["design_sha256"], f"phase9_summary design_sha256 mismatch for {row['name']}")
+        cdoc = json.loads(cpath.read_text(encoding="utf-8"))
+        check(cdoc["engine1_source_sha256"] == p9_e1, f"phase9 cert engine1_source_sha256 mismatch for {row['name']}")
+        check(cdoc["engine2_source_sha256"] == p9_e2, f"phase9 cert engine2_source_sha256 mismatch for {row['name']}")
+        check(cdoc["design_sha256"] == row["design_sha256"], f"phase9 cert design_sha256 mismatch for {row['name']}")
+        checked_digests += 5
 
-    # Verify all 7 rendered public notes match committed data (--check)
+    p9_reg = json.loads((DATA_P9 / "regression_p8_14094_2290.json").read_text(encoding="utf-8"))
+    check(p9_reg["engine1_source_sha256"] == p9_e1, "phase9 regression engine1_source_sha256 mismatch")
+    check(p9_reg["engine2_source_sha256"] == p9_e2, "phase9 regression engine2_source_sha256 mismatch")
+    check(sha256_file(ROOT / p9_reg["design_file"]) == p9_reg["design_sha256"], "phase9 regression design_sha256 mismatch")
+    check(
+        sha256_file(ROOT / p9_reg["phase8_certificate"]) == p9_reg["phase8_certificate_sha256"],
+        "phase9 regression phase8_certificate_sha256 mismatch",
+    )
+    checked_digests += 4
+
+    for p9_ctrl_name in ("injected_fault_controls.json", "control_designs.json"):
+        p9_ctrl = json.loads((DATA_P9 / p9_ctrl_name).read_text(encoding="utf-8"))
+        for step_name, sec in p9_ctrl["controls"].items():
+            check(sec["engine1_source_sha256"] == p9_e1, f"phase9 {p9_ctrl_name}[{step_name}] engine1_source_sha256 mismatch")
+            check(sec["engine2_source_sha256"] == p9_e2, f"phase9 {p9_ctrl_name}[{step_name}] engine2_source_sha256 mismatch")
+            check(sha256_file(ROOT / sec["design_file"]) == sec["design_sha256"], f"phase9 {p9_ctrl_name}[{step_name}] design_sha256 mismatch")
+            checked_digests += 3
+
+    # Verify Phase 8 and Phase 9 design generators reproduce all committed design files byte-for-byte
+    for des_script in ("scripts/msd_phase8_designs.py", "scripts/msd_phase9_designs.py"):
+        proc_des = subprocess.run(
+            [sys.executable, str(ROOT / des_script), "--check"],
+            env={"PYTHONPATH": str(SRC), "PATH": "/usr/bin:/bin:/usr/local/bin"},
+            capture_output=True,
+            text=True,
+        )
+        check(proc_des.returncode == 0, f"{des_script} --check failed: {proc_des.stdout} {proc_des.stderr}")
+
+    # Verify all 8 rendered public notes match committed data (--check)
     env_py = [sys.executable]
     renderers = [
         "scripts/render_msd_uuv_note.py",
@@ -264,6 +303,7 @@ def verify_provenance_and_notes() -> None:
         "scripts/render_msd_phase6_note.py",
         "scripts/render_msd_phase7_note.py",
         "scripts/render_msd_phase8_note.py",
+        "scripts/render_msd_phase9_note.py",
     ]
     for script in renderers:
         proc = subprocess.run(
@@ -914,8 +954,90 @@ def verify_phase8_factories(bins: dict[str, Path], workdir: Path, threads: int) 
         print(f"  [PASS] Phase 8 LD_PRELOAD pthread_create EAGAIN fail-closed check passed on all 4 worker entrypoints ({dt_eagain:.2f}s).")
 
 
+def verify_phase9_factory(bins: dict[str, Path], workdir: Path, threads: int) -> None:
+    print("\n--- Verifying Phase 9 exact d_Z = 8 (sub-0.865) pure-T factory [[14055,2329,8]] ---")
+    p9_designs = import_script("msd_phase9_designs")
+    p9_certify = import_script("msd_phase9_certify")
+
+    main_design_path = DATA_P9 / "designs" / "uuv_rm2_l13_r5_hyper12_c156_s0_14055_2329.json"
+    d_main = json.loads(main_design_path.read_text(encoding="utf-8"))
+    c_main = json.loads((DATA_P9 / "qc-msd-14055-2329-8.json").read_text(encoding="utf-8"))
+    summary = json.loads((DATA_P9 / "phase9_summary.json").read_text(encoding="utf-8"))
+
+    # 1. Stored certificate, dual-engine agreement across all 11 steps, exact Python GF(2)/symmetry/witness
+    check(summary["steps_present"] == list(p9_certify.STEPS) and summary["steps_missing"] == [], f"phase9_summary steps mismatch: {summary}")
+    stored = p9_certify.load_stored(DATA_P9)
+    check(sorted(stored) == sorted(p9_certify.STEPS), f"phase9 stored steps mismatch: {sorted(stored)}")
+    for step in p9_certify.STEPS:
+        p9_certify.check_agreement(stored[step]["engine1_mitm"], stored[step]["engine2_hash"])
+    p9_certify.check_d8("main", stored["main"]["engine1_mitm"])
+    p9_certify.check_d8("main", stored["main"]["engine2_hash"])
+
+    t0 = time.monotonic()
+    P = d_main["points_P"]
+    check(p9_designs.gf2_rank(p9_designs.rm_point_rows(P, 13, 5)) == len(P) == 2329, "Phase 9 (H1) rank of RM(5,13) on P != 2329")
+    copy_map = {pt: int(bit) for pt, bit in zip(P, d_main["copies_h_bits"], strict=True)}
+    for pt in P:
+        lo12 = pt & 4095
+        for img in (
+            p9_designs.gf_mul(lo12, d_main["aut_mul_g"], 12, d_main["gf_poly"]),
+            p9_designs.gf_mul(lo12, lo12, 12, d_main["gf_poly"]),
+        ):
+            tgt = (pt & 4096) | img
+            check(tgt in copy_map and copy_map[tgt] == copy_map[pt], f"Phase 9 C_13:C_12 invariance failed at point {pt}")
+
+    F = d_main["witness_flat_F"]
+    _verify_affine_flat(F, 3, 13)
+    check(set(F).issubset(set(P)), "[[14055,2329,8]] witness 3-flat not contained in P")
+    for mon in (m for m in range(1 << 13) if bin(m).count("1") <= 2):
+        check(sum(1 for x in F if (x & mon) == mon) % 2 == 0, "[[14055,2329,8]] 3-flat not orthogonal to RM(2,13)")
+    punct = {copy_map[p] * 8192 + p for p in P}
+    kept = [c for c in range(16384) if c not in punct]
+    col_of = {c: j for j, c in enumerate(kept)}
+    expect_w = [col_of[(1 - copy_map[x]) * 8192 + x] for x in F]
+    check(
+        c_main["engine1_mitm"]["explicit_witness_cols"] == expect_w == c_main["engine2_hash"]["explicit_witness_cols"],
+        "[[14055,2329,8]] witness cols mismatch",
+    )
+
+    lo, hi = gamma_interval(14055, 2329, 8, terms=120)
+    dlo, dhi = decimal_bounds(lo, hi, 9)
+    check(c_main["gamma_9dp"] == [dlo, dhi] == ["0.864433636", "0.864433637"], f"Phase 9 gamma_9dp mismatch: {c_main['gamma_9dp']}")
+    check(hi < Fraction(173, 200) and 14055**200 < 8**173 * 2329**200, "Phase 9 sub-0.865 threshold failed")
+    check(c_main["dk_minus_n"] == 8 * 2329 - 14055 == 4577, "Phase 9 dk_minus_n mismatch")
+    check(c_main["lemma1_triorthogonality"] == p9_certify.lemma1_exact(13, 5), "Phase 9 Lemma 1 mismatch")
+    check(c_main["two_stage_reduction"]["lifts_examined_total"] == 250256384, "Phase 9 total lifts mismatch")
+    check(c_main["engine1_mitm"]["moments"]["triples_checked"] == comb(2472, 3) == 2514588440, "Phase 9 triples_checked mismatch")
+    dt_py = time.monotonic() - t0
+
+    # 2. Live UBSan C11 dual-engine check (all two-stage hypotheses, slack rank=92, d(RM(2,13)^perp)=8, w<=4, witness)
+    t1 = time.monotonic()
+    for tag, bkey, eng in (("mitm", "phase9_verify_mitm", "engine1_mitm"), ("hash", "phase9_verify_hash", "engine2_hash")):
+        out_p = workdir / f"p9_main_w4_{tag}.json"
+        subprocess.run(
+            [str(bins[bkey]), "--design", str(main_design_path), "--mode", "two-stage", "--max-weight", "4", "--threads", str(threads), "--json-out", str(out_p)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        res = json.loads(out_p.read_text(encoding="utf-8"))
+        check(res["base"] == c_main[eng]["base"] and res["base"]["hypotheses_verified"] is True, f"p9 main {tag} base hypotheses mismatch")
+        check(
+            (res["n"], res["k"], res["r_chk"], res["aut_group_order"], res["aut_kept_orbits"]) == (14055, 2329, 143, 156, 125),
+            f"p9 main {tag} dims/group mismatch",
+        )
+        check(res["base_words"][:4] == [0, 0, 0, 0] and res["stage2"]["accepted"][:4] == [0, 0, 0, 0] and res["d_ge_5"] is True, f"p9 main {tag} live w<=4 failed")
+        check(res["explicit_witness_verified"] is True and res["explicit_witness_cols"] == expect_w, f"p9 main {tag} witness failed")
+    dt_c = time.monotonic() - t1
+    print(
+        f"  [PASS] Phase 9 [[14055,2329,8]]  (L=13,r=5,s=0) r_chk=143  "
+        f"gamma=[{c_main['gamma_9dp'][0]}, {c_main['gamma_9dp'][1]}]  SUB-0.865 (8k-n=4577)  sym=C_13:C_12(|G|=156)  "
+        f"(2-Stage B-Check Reduction + 250,256,384 lifts + 2,514,588,440 triples + live w<=4 mitm+hash, {dt_py + dt_c:.2f}s)"
+    )
+
+
 def verify_frontier_and_lemma41() -> None:
-    print("\n--- Verifying exact integer catalogue comparisons & Wills Lemma 4.1 crossings (Phases 1-8) ---")
+    print("\n--- Verifying exact integer catalogue comparisons & Wills Lemma 4.1 crossings (Phases 1-9) ---")
     snap_path = DATA / "frontier_snapshot.json"
     snap = json.loads(snap_path.read_text(encoding="utf-8"))
     gates = json.loads((DATA / "uuv_d4_catalogue_gates.json").read_text(encoding="utf-8"))
@@ -1006,12 +1128,27 @@ def verify_frontier_and_lemma41() -> None:
     check(f9["published"]["catalogue"]["rows_exact_d_in_scope"] == 13 and f9["published"]["catalogue"]["rows_at_or_below_factory_in_scope"] == 0, "Phase 8 d=9 must beat all 13 exact n<=1000 catalogue rows")
     check(f9["published"]["catalogue"]["rows_at_or_below_factory_all_n"] == 2, "Phase 8 d=9 must disclose 2 larger catalogue rows")
 
+    p9_lem = import_script("msd_phase9_lemma41")
+    p9_comp = json.loads((DATA_P9 / "phase9_comparisons.json").read_text(encoding="utf-8"))
+    p9_fac = p9_comp["factories"][0]
+    p9_fresh = p9_lem.compute_phase9_comparisons(
+        {"name": p9_fac["name"], "n": p9_fac["n"], "k": p9_fac["k"], "d": p9_fac["d"]},
+        snap_path,
+    )
+    check(json.loads(json.dumps(p9_fresh)) == p9_comp, "Phase 9 Lemma 4.1 / catalogue comparison JSON mismatch")
+    check(p9_fac["wills_lemma41_crossing"]["factory_beats_every_member_with_m_below"] == 52, "Phase 9 d=8 Lemma 4.1 crossing must be m=52")
+    check(p9_fac["wills_lemma41_crossing"]["first_crossing_member"]["n"] == 3855250900403824, "Phase 9 d=8 Lemma 4.1 crossing n mismatch")
+    check(p9_fac["published"]["catalogue"]["rows_at_or_below_factory_all_n"] == 0, "Phase 9 d=8 must beat all 19 exact catalogue rows")
+    check(p9_fac["published"]["table_v"]["rows_at_or_below_factory_all_n"] == 0, "Phase 9 d=8 must beat TABLE V d=8")
+    check(14055 * 2290 == 32185950 < 14094 * 2329 == 32824926, "Phase 9 [[14055,2329,8]] must strictly beat Phase 8 [[14094,2290,8]]")
+
     print(
         "  [PASS] Live catalogue @ 7f738166 (1,522 pure-T: 350 d=3, 98 d=4, 115 d=5, 56 d=6, 44 d=7, 19 d=8, 13 exact n<=1000 d=9) & "
         "arXiv:2610.06535v1 TABLE V exact integer comparisons verified."
     )
     print(
         f"  [PASS] Wills (arXiv:2608.24000v1) Lemma 4.1 exact crossings verified across d=3..9: "
+        f"d=8 [[14055,2329,8]] beats all m<52 (first crossing m=52, n=3.855Q); "
         f"d=8 [[14094,2290,8]] beats all m<48 (first crossing m=48, n=242.064T); "
         f"d=8 [[3544,552,8]] beats all m<44 (first crossing m=44, n=15.207T); "
         f"d=4 [[104769,26303,4]] beats all m<=146 ({crossings['all_members_d4']['total_d4_members_checked']:,} d=4 members); "
@@ -1038,12 +1175,13 @@ def main() -> None:
         verify_d4_factories(bins, args.threads, args.full)
         verify_phase5_to_7_factories(bins, args.threads, args.full)
         verify_phase8_factories(bins, workdir, args.threads)
+        verify_phase9_factory(bins, workdir, args.threads)
         verify_frontier_and_lemma41()
 
     elapsed = time.monotonic() - t_start
     print(
-        f"\nALL CHECKS PASSED: 29/29 exact-certified pure-T factories "
-        f"(11 d=3, 5 d=4, 3 d=5, 2 d=6, 3 d=7, 4 d=8, 1 d=9) verified cleanly in {elapsed:.2f}s."
+        f"\nALL CHECKS PASSED: 30/30 exact-certified pure-T factories "
+        f"(11 d=3, 5 d=4, 3 d=5, 2 d=6, 3 d=7, 5 d=8, 1 d=9) verified cleanly in {elapsed:.2f}s."
     )
 
 

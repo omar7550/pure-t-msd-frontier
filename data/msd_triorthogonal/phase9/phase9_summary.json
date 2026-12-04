@@ -1,0 +1,103 @@
+{
+  "schema": "msd_phase9_summary_v1",
+  "compiler_flags": [
+    "-std=c11",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DNDEBUG",
+    "-fsanitize=undefined",
+    "-fno-sanitize-recover=all",
+    "-pthread"
+  ],
+  "engine1_source": "scripts/msd_phase9_verify_mitm.c",
+  "engine1_source_sha256": "dd3d237cebd62c3474797458a986392fa0ae2dfb3e1fa2a1160edc8b0d0cea03",
+  "engine2_source": "scripts/msd_phase9_verify_hash.c",
+  "engine2_source_sha256": "3f45d690ed1072781d8af711f32e60dddbafd2cb0a25652f461a3b1aa793e579",
+  "steps_present": [
+    "main",
+    "reg_p8_14094",
+    "main_tamper_w7",
+    "main_inject_none",
+    "main_inject_P",
+    "main_inject_PP",
+    "main_inject_K",
+    "main_inject_PPP",
+    "main_inject_PK",
+    "ctrl_copy0_w5",
+    "ctrl_fixed_points_w7"
+  ],
+  "steps_missing": [],
+  "certified_factories": [
+    {
+      "step": "main",
+      "name": "L13_r5_hyper12_c156_s0_k2329",
+      "role": "d8_two_stage_reduction",
+      "factory": "[[14055,2329,8]]",
+      "cert_file": "data/msd_triorthogonal/phase9/qc-msd-14055-2329-8.json",
+      "cert_sha256": "be5a4d24addf92f3e02e572ed160b9153da7e4aad6dedfd033a4ba287947aa06",
+      "design_file": "data/msd_triorthogonal/phase9/designs/uuv_rm2_l13_r5_hyper12_c156_s0_14055_2329.json",
+      "design_sha256": "5f9accdc2f5bfbe0e7c2847239965b15373cdd9ced37f99cca820de7faf6003c",
+      "gamma_9dp": [
+        "0.864433636",
+        "0.864433637"
+      ],
+      "gamma_80dp": [
+        "0.86443363635227974636584360784485219326377428947562857450595756273972094779337023",
+        "0.86443363635227974636584360784485219326377428947562857450595756273972094779337024"
+      ]
+    }
+  ],
+  "step_seconds": {
+    "main": {
+      "engine1_mitm": 1219.496,
+      "engine2_hash": 1093.647
+    },
+    "reg_p8_14094": {
+      "engine1_mitm": 1547.697,
+      "engine2_hash": 1840.18
+    },
+    "main_tamper_w7": {
+      "engine1_mitm": 1654.042,
+      "engine2_hash": 1140.987
+    },
+    "main_inject_none": {
+      "engine1_mitm": 3.233,
+      "engine2_hash": 2.741
+    },
+    "main_inject_P": {
+      "engine1_mitm": 3.583,
+      "engine2_hash": 2.977
+    },
+    "main_inject_PP": {
+      "engine1_mitm": 3.04,
+      "engine2_hash": 2.982
+    },
+    "main_inject_K": {
+      "engine1_mitm": 3.413,
+      "engine2_hash": 2.807
+    },
+    "main_inject_PPP": {
+      "engine1_mitm": 3.04,
+      "engine2_hash": 4.17
+    },
+    "main_inject_PK": {
+      "engine1_mitm": 3.195,
+      "engine2_hash": 4.062
+    },
+    "ctrl_copy0_w5": {
+      "engine1_mitm": 3.353,
+      "engine2_hash": 2.971
+    },
+    "ctrl_fixed_points_w7": {
+      "engine1_mitm": 1572.241,
+      "engine2_hash": 920.09
+    }
+  },
+  "regression_file": "data/msd_triorthogonal/phase9/regression_p8_14094_2290.json",
+  "injected_fault_controls_file": "data/msd_triorthogonal/phase9/injected_fault_controls.json",
+  "control_designs_file": "data/msd_triorthogonal/phase9/control_designs.json",
+  "comparisons_file": "data/msd_triorthogonal/phase9/phase9_comparisons.json",
+  "prior_art_pin_file": "data/msd_triorthogonal/phase9/prior_art_pin.json"
+}
