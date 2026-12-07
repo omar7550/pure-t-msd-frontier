@@ -898,7 +898,8 @@ def test_pthread_create_eagain(tmp_path: Path) -> None:
 
 
 def _reproduction_lines() -> list[str]:
-    assert NOTE.is_file() and NOTE.read_bytes()[:5] == b"%PDF-"; text = _render_note_text_for_pdf_test(ROOT)
+    assert NOTE.is_file() and NOTE.read_bytes()[:5] == b"%PDF-"
+    text = _script("render_msd_phase12_note").render_note()
     block = text.split("## 7. Reproduction", 1)[1].split("```bash\n", 1)[1].split("```", 1)[0]
     assert "..." not in block
     return [ln for ln in block.splitlines() if ln.strip()]
