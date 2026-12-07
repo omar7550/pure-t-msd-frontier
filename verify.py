@@ -1300,7 +1300,7 @@ def verify_frontier_and_lemma41() -> None:
     )
     check(json.loads(json.dumps(p14_fresh)) == p14_comp, "Phase 14 Lemma 4.1 / catalogue comparison JSON mismatch")
     check(p14_fac["wills_lemma41_crossing"]["factory_beats_every_member_with_m_below"] == 33, "Phase 14 d=16 Lemma 4.1 crossing must be m=33")
-    check(p14_fac["wills_lemma41_all_d_crossing"]["factory_beats_every_member_with_m_below"] == 33, "Phase 14 all-d Lemma 4.1 crossing must be m=33")
+    check(p14_fac["wills_lemma41_crossing_all_d"]["factory_beats_every_member_with_m_below"] == 33, "Phase 14 all-d Lemma 4.1 crossing must be m=33")
     check(p14_fac["published"]["catalogue_all_d_exact"]["rows_with_gamma_at_or_below_factory"] == 0, "Phase 14 must beat all 1,489 exact catalogue rows")
     check(p14_fac["published"]["table_v_all_d_exact"]["rows_with_gamma_at_or_below_factory"] == 0, "Phase 14 must beat all 205 exact TABLE V rows")
     check(16 * 12000 - 119072 == 72928, "Phase 14 [[119072,12000,16]] dk - n margin mismatch")
