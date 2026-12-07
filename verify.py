@@ -1,8 +1,8 @@
-"""Standalone exact verifier for pure-T magic-state distillation Phases 1-9 & 11.
+"""Standalone exact verifier for pure-T magic-state distillation Phases 1-11.
 
 Uses only the Python 3 standard library and a C11 compiler (`cc`). Every check
 uses explicit conditional checks (never `assert`, so `python3 -O` cannot elide
-any check). Compiles all 19 C11 exact verifiers with strict UBSan flags into a
+any check). Compiles all C11 exact verifiers with strict UBSan flags into a
 temporary directory, keeping the repository working tree clean.
 """
 
@@ -33,6 +33,7 @@ DATA_P6 = DATA / "phase6"
 DATA_P7 = DATA / "phase7"
 DATA_P8 = DATA / "phase8"
 DATA_P9 = DATA / "phase9"
+DATA_P10 = DATA / "phase10"
 DATA_P11 = DATA / "phase11"
 
 if str(SRC) not in sys.path:
@@ -194,6 +195,7 @@ def verify_provenance_and_notes() -> None:
         "phase7": (ROOT / "scripts" / "msd_phase7_verify_mitm.c", ROOT / "scripts" / "msd_phase7_verify_hash.c"),
         "phase8": (ROOT / "scripts" / "msd_phase8_verify_mitm.c", ROOT / "scripts" / "msd_phase8_verify_hash.c"),
         "phase9": (ROOT / "scripts" / "msd_phase9_verify_mitm.c", ROOT / "scripts" / "msd_phase9_verify_hash.c"),
+        "phase10": (ROOT / "scripts" / "msd_phase10_verify_mitm.c", ROOT / "scripts" / "msd_phase10_verify_hash.c"),
         "phase11": (ROOT / "scripts" / "msd_phase11_engine1.c", ROOT / "scripts" / "msd_phase11_engine2.c"),
     }
     engine_hashes = {k: (sha256_file(p1), sha256_file(p2)) for k, (p1, p2) in engine_sources.items()}
@@ -287,6 +289,39 @@ def verify_provenance_and_notes() -> None:
             check(sha256_file(ROOT / sec["design_file"]) == sec["design_sha256"], f"phase9 {p9_ctrl_name}[{step_name}] design_sha256 mismatch")
             checked_digests += 3
 
+    p10_e1, p10_e2 = engine_hashes["phase10"]
+    p10_sum = json.loads((DATA_P10 / "phase10_summary.json").read_text(encoding="utf-8"))
+    check(p10_sum["engine1_source_sha256"] == p10_e1, "phase10_summary engine1_source_sha256 mismatch")
+    check(p10_sum["engine2_source_sha256"] == p10_e2, "phase10_summary engine2_source_sha256 mismatch")
+    checked_digests += 2
+    for row in p10_sum["certified_factories"]:
+        cpath = ROOT / row["cert_file"]
+        dpath = ROOT / row["design_file"]
+        check(sha256_file(cpath) == row["cert_sha256"], f"phase10_summary cert_sha256 mismatch for {row['name']}")
+        check(sha256_file(dpath) == row["design_sha256"], f"phase10_summary design_sha256 mismatch for {row['name']}")
+        cdoc = json.loads(cpath.read_text(encoding="utf-8"))
+        check(cdoc["engine1_source_sha256"] == p10_e1, f"phase10 cert engine1_source_sha256 mismatch for {row['name']}")
+        check(cdoc["engine2_source_sha256"] == p10_e2, f"phase10 cert engine2_source_sha256 mismatch for {row['name']}")
+        check(cdoc["design_sha256"] == row["design_sha256"], f"phase10 cert design_sha256 mismatch for {row['name']}")
+        checked_digests += 5
+
+    p10_reg = json.loads((DATA_P10 / "regression_p8_976_48.json").read_text(encoding="utf-8"))
+    check(p10_reg["engine1_source_sha256"] == p10_e1, "phase10 regression engine1_source_sha256 mismatch")
+    check(p10_reg["engine2_source_sha256"] == p10_e2, "phase10 regression engine2_source_sha256 mismatch")
+    check(sha256_file(ROOT / p10_reg["design_file"]) == p10_reg["design_sha256"], "phase10 regression design_sha256 mismatch")
+    check(
+        sha256_file(ROOT / p10_reg["reference_certificate"]) == p10_reg["reference_certificate_sha256"],
+        "phase10 regression reference_certificate_sha256 mismatch",
+    )
+    checked_digests += 4
+
+    p10_neg = json.loads((DATA_P10 / "negative_controls.json").read_text(encoding="utf-8"))
+    for step_name, sec in p10_neg["controls"].items():
+        check(sec["engine1_source_sha256"] == p10_e1, f"phase10 negative_controls[{step_name}] engine1_source_sha256 mismatch")
+        check(sec["engine2_source_sha256"] == p10_e2, f"phase10 negative_controls[{step_name}] engine2_source_sha256 mismatch")
+        check(sha256_file(ROOT / sec["design_file"]) == sec["design_sha256"], f"phase10 negative_controls[{step_name}] design_sha256 mismatch")
+        checked_digests += 3
+
     p11_e1, p11_e2 = engine_hashes["phase11"]
     p11_cert = json.loads((DATA_P11 / "qc-msd-14042-2342-8.json").read_text(encoding="utf-8"))
     check(p11_cert["engine_sources"]["engine1"]["sha256"] == p11_e1, "phase11 cert engine1 sha256 mismatch")
@@ -294,8 +329,13 @@ def verify_provenance_and_notes() -> None:
     check(sha256_file(ROOT / p11_cert["design_file"]) == p11_cert["design_sha256"], "phase11 cert design sha256 mismatch")
     checked_digests += 3
 
-    # Verify Phase 8, Phase 9, and Phase 11 design generators reproduce all committed design files byte-for-byte
-    for des_script in ("scripts/msd_phase8_designs.py", "scripts/msd_phase9_designs.py", "scripts/msd_phase11_designs.py"):
+    # Verify Phase 8, Phase 9, Phase 10, and Phase 11 design generators reproduce all committed design files byte-for-byte
+    for des_script in (
+        "scripts/msd_phase8_designs.py",
+        "scripts/msd_phase9_designs.py",
+        "scripts/msd_phase10_designs.py",
+        "scripts/msd_phase11_designs.py",
+    ):
         proc_des = subprocess.run(
             [sys.executable, str(ROOT / des_script), "--check"],
             env={"PYTHONPATH": str(SRC), "PATH": "/usr/bin:/bin:/usr/local/bin"},
@@ -315,6 +355,7 @@ def verify_provenance_and_notes() -> None:
         "scripts/render_msd_phase7_note.py",
         "scripts/render_msd_phase8_note.py",
         "scripts/render_msd_phase9_note.py",
+        "scripts/render_msd_phase10_note.py",
         "scripts/render_msd_phase11_note.py",
     ]
     for script in renderers:
@@ -1154,6 +1195,17 @@ def verify_frontier_and_lemma41() -> None:
     check(p9_fac["published"]["table_v"]["rows_at_or_below_factory_all_n"] == 0, "Phase 9 d=8 must beat TABLE V d=8")
     check(14055 * 2290 == 32185950 < 14094 * 2329 == 32824926, "Phase 9 [[14055,2329,8]] must strictly beat Phase 8 [[14094,2290,8]]")
 
+    p10_lem = import_script("msd_phase10_lemma41")
+    p10_comp = json.loads((DATA_P10 / "phase10_comparisons.json").read_text(encoding="utf-8"))
+    p10_facs = [
+        {"name": f["name"], "n": f["n"], "k": f["k"], "d": f["d"], "n_cap": f["scope_n_cap"]}
+        for f in p10_comp["factories"]
+    ]
+    p10_fresh = p10_lem.compute_phase10_comparisons(p10_facs, snap_path)
+    check(json.loads(json.dumps(p10_fresh)) == p10_comp, "Phase 10 Lemma 4.1 / catalogue comparison JSON mismatch")
+    nogo10 = p10_comp["pigeonhole_rm3_l10_d11_nogo"]
+    check(nogo10["triples_at_threshold"] == 1140 > 1024 and nogo10["max_k_for_d_ge_11"] == 19 and nogo10["min_n_for_d_ge_11"] == 1005, "Phase 10 pigeonhole bound mismatch")
+
     p11_lem = import_script("msd_phase11_lemma41")
     p11_comp = json.loads((DATA_P11 / "phase11_comparisons.json").read_text(encoding="utf-8"))
     p11_fac = p11_comp["factories"][0]
@@ -1205,8 +1257,8 @@ def main() -> None:
 
     elapsed = time.monotonic() - t_start
     print(
-        f"\nALL CHECKS PASSED: 31/31 exact-certified pure-T factories "
-        f"(11 d=3, 5 d=4, 3 d=5, 2 d=6, 3 d=7, 6 d=8, 1 d=9) verified cleanly in {elapsed:.2f}s."
+        f"\nALL CHECKS PASSED: 34/34 exact-certified pure-T factories "
+        f"(11 d=3, 5 d=4, 3 d=5, 2 d=6, 3 d=7, 7 d=8, 2 d=9, 1 d=10) verified cleanly in {elapsed:.2f}s."
     )
 
 
