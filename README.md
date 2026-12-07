@@ -1,6 +1,8 @@
-# Exact-Certified Pure-T Magic-State Distillation Frontier (`d = 3..10`, Sub-0.862 `[[14042, 2342, 8]]` & `n ≤ 1000` `[[948, 76, 8]]`, `[[969, 55, 9]]`, `[[990, 34, 10]]`)
+# Exact-Certified Pure-T Magic-State Distillation Frontier (`d = 3..10`, Sub-0.846 `[[55904, 9632, 8]]`, Sub-0.862 `[[14042, 2342, 8]]` & `n ≤ 1000` `[[948, 76, 8]]`, `[[969, 55, 9]]`, `[[990, 34, 10]]`)
 
-Compact designs, exact JSON certificates, standalone C11 and Python 3 verifiers, and technical notes for **34 exact-certified binary pure-$T^{\otimes k}$ generalised triorthogonal (CSS) magic-state distillation factories** across **Phases 1–11** spanning every distance **`d = 3, 4, 5, 6, 7, 8, 9, 10`**:
+Compact designs, exact JSON certificates, standalone C11 and Python 3 verifiers, and technical notes for **35 exact-certified binary pure-$T^{\otimes k}$ generalised triorthogonal (CSS) magic-state distillation factories** across **Phases 1–12** spanning every distance **`d = 3, 4, 5, 6, 7, 8, 9, 10`**:
+
+- **Flagship sub-0.846 `d = 8` milestone (`γ < 0.846`, Phase 12):** **`[[55904, 9632, 8]]`** (quadratic `(u | u+v)` weighted Reed–Muller design `W = {(a, a+b) : a ∈ RM(6, 15), b ∈ RM(2, 15)}` at `(L, r, s) = (15, 6, 0)` with hyperplane `C_43 ⋊ C_2` symmetry of order `|G| = 86`, `r_chk = 438`, `N = 10,070`, certified via **Exact Degree-4 Localization (Theorem 2)** using `f(x_14, y) = 1 + Tr_14(y^43) + Tr_7(y^645) + Tr_7(y^1161) + x_14 · Tr_7(y^129) ∈ RM(4, 15)` with `P ⊆ Z(f)` (`|Z(f)| = 13,072`, `|R| = 3,440`, `r_R = 196`) proving `d(D_R) ≥ 8` with zero low-weight base words on dual algorithmically independent UBSan-hardened C11 engines + exact `G`-orbit-reduced kept-column triple moments covering all `C(10,070, 3) = 170,140,524,740` triples), proving exact integer margin `8 · 9,632 − 55,904 = 21,152 > 0` and outward-rounded overhead exponent **`γ = ln(55904/9632)/ln(8) ∈ [0.845681405, 0.845681406] < 0.8460`** (exact integer thresholds `γ < 43/50`, `< 17/20`, `< 423/500`, `< 148/175` all `True`). Decisively breaks both `γ < 0.860` and `γ < 0.850`, strictly beats Phase 11 `[[14042, 2342, 8]]` (`55,904 · 2,342 = 130,927,168 < 14,042 · 9,632 = 135,252,544`), every exact `d = 8` row in the pinned live catalogue (`magic-state-factory-repo @ 7f738166`) by **`−0.3578` (`−29.7%`)**, TABLE V (`[[742, 36, 8]]`), and every admissible `d = 8` member of Wills (`arXiv:2608.24000v1`) Lemma 4.1 for all **`m < 56`** (pushing the finite-vs-asymptotic crossing from `m = 52` past `m = 54` to **`m = 56`**, `61.428` quadrillion qubits, `> 1.098 × 10^{12}×` larger).
 
 - **Hardware-scale `n ≤ 1000` frontier at `d = 8, 9, 10` & exact `d ≥ 11` pigeonhole no-go (Phase 10):** Three dual-engine strict-UBSan C11 certified punctured `RM(3, 10)` factories (`N = 176`, 100% exhaustive `C(176, 3) = 893,200` kept-column triple moments, Phase 8 `[[976, 48, 9]]` regression, `6/6` tamper controls):
   - **`[[948, 76, 8]]`** (`C_15 : C_4`, `|G| = 60`, `25` orbits, **`γ ∈ [1.213605245, 1.213605246]`**) — new `n ≤ 1000, d = 8` record beating all 16 exact `n ≤ 1000` catalogue rows (best `[[954, 70, 8]]`, `66,360 < 72,504`).
@@ -33,10 +35,11 @@ Every single factory is reconstructed deterministically from a compact JSON desi
 
 Outward-rounded 9-decimal enclosures of `γ = ln(n/k)/ln(d)` are computed from exact rational logarithm bounds (`qc_lab.msd_uuv.gamma_interval`). Every same-distance comparison uses the exact integer inequality `n · k' < n' · k`.
 
-### Distances `d = 7, 8, 9, 10` — Quadratic `(u | u+v)` Weighted RM & Punctured RM Designs (Phases 6–11)
+### Distances `d = 7, 8, 9, 10` — Quadratic `(u | u+v)` Weighted RM & Punctured RM Designs (Phases 6–12)
 
 | Phase | Factory `[[n, k, d]]` | Parent / `(L, r, s)` | Symmetry / Mode | Checks `r_chk` | Rows `N` | `γ` Enclosure (9 dp, outward) | Margin (`d·k − n`) / Scope | Wills Lemma 4.1 Beaten | Design / Certificate |
 |---|---|---|---|---:|---:|---|---|---|---|
+| **Phase 12** | **`[[55904, 9632, 8]]`** | `(u\|u+v)`, `(15, 6, 0)` | `C_43 ⋊ C_2` (`\|G\|=86`) / `localized-two-stage` | 438 | 10,070 | **`[0.845681405, 0.845681406]`** | **Sub-0.846 (`8k − n = 21,152`)** | **`m < 56`** (crosses `m = 56`, `61.428Q`) | [`uuv_rm2_l15_r6_hyper14_c86_s0_55904_9632.json`](data/msd_triorthogonal/phase12/designs/uuv_rm2_l15_r6_hyper14_c86_s0_55904_9632.json) / [`qc-msd-55904-9632-8.json`](data/msd_triorthogonal/phase12/qc-msd-55904-9632-8.json) |
 | **Phase 11** | **`[[14042, 2342, 8]]`** | `(u\|u+v)`, `(13, 5, 0)` | `C_13 ⋊ C_12` (`\|G\|=156`) / `two-stage` | 130 | 2,472 | **`[0.861311817, 0.861311818]`** | **Sub-0.862 (`8k − n = 4,694`)** | **`m < 52`** (crosses `m = 52`, `3.855Q`) | [`uuv_rm2_l13_r5_hyper12_c156_s0_14042_2342.json`](data/msd_triorthogonal/phase11/designs/uuv_rm2_l13_r5_hyper12_c156_s0_14042_2342.json) / [`qc-msd-14042-2342-8.json`](data/msd_triorthogonal/phase11/qc-msd-14042-2342-8.json) |
 | **Phase 10** | **`[[948, 76, 8]]`** | `RM(3, 10)` punctured | `C_15 ⋊ C_4` (`\|G\|=60`) / `direct` | 100 | 176 | **`[1.213605245, 1.213605246]`** | **`n ≤ 1000` exact `d = 8` record** | `0` members with `n ≤ 1000, d ≥ 8` | [`punctured_rm3_l10_c15c4_948_76_d8.json`](data/msd_triorthogonal/phase10/designs/punctured_rm3_l10_c15c4_948_76_d8.json) / [`qc-msd-948-76-8.json`](data/msd_triorthogonal/phase10/qc-msd-948-76-8.json) |
 | **Phase 10** | **`[[969, 55, 9]]`** | `RM(3, 10)` punctured | `C_17 ⋊ C_2` (`\|G\|=34`) / `direct` | 121 | 176 | **`[1.305706961, 1.305706962]`** | **`n ≤ 1000` exact `d = 9` record** | `0` members with `n ≤ 1000, d ≥ 9` | [`punctured_rm3_l10_c17c2_969_55_d9.json`](data/msd_triorthogonal/phase10/designs/punctured_rm3_l10_c17c2_969_55_d9.json) / [`qc-msd-969-55-9.json`](data/msd_triorthogonal/phase10/qc-msd-969-55-9.json) |
@@ -198,10 +201,10 @@ rm -f p8_mitm p8_hash
 
 ## Repository Layout
 
-- [`verify.sh`](verify.sh), [`verify.py`](verify.py) — Standalone one-command exact verification entrypoint across Phases 1–9.
+- [`verify.sh`](verify.sh), [`verify.py`](verify.py) — Standalone one-command exact verification entrypoint across Phases 1–12.
 - [`CHECKSUMS`](CHECKSUMS) — SHA-256 manifest of all tracked repository files.
 - [`LICENSE`](LICENSE) — MIT License with upstream attributions.
-- [`docs/`](docs/) — Technical notes for all nine phases:
+- [`docs/`](docs/) — Technical notes for all twelve phases:
   - [`msd_triorthogonal_four_block_note.md`](docs/msd_triorthogonal_four_block_note.md) (Phase 1: `d = 3`, `L = 6..9`)
   - [`msd_triorthogonal_uuv_d4_note.md`](docs/msd_triorthogonal_uuv_d4_note.md) (Phase 2: `d = 4`, `L = 12`)
   - [`msd_triorthogonal_uuv_phase3_note.md`](docs/msd_triorthogonal_uuv_phase3_note.md) (Phase 3: sub-linear `d = 4`, `L = 12, 14, 16`)
@@ -213,10 +216,11 @@ rm -f p8_mitm p8_hash
   - [`msd_triorthogonal_phase9_note.md`](docs/msd_triorthogonal_phase9_note.md) (Phase 9: sub-0.865 `d = 8` `[[14055, 2329, 8]]` by 2-Stage `B`-Check Reduction)
   - [`msd_triorthogonal_phase10_note.md`](docs/msd_triorthogonal_phase10_note.md) (Phase 10: `n ≤ 1000` punctured `RM(3, 10)` frontier `[[948, 76, 8]]`, `[[969, 55, 9]]`, `[[990, 34, 10]]` via Separated Anchor-Annihilator Self-Join & `d ≥ 11` pigeonhole no-go bound)
   - [`msd_triorthogonal_phase11_note.md`](docs/msd_triorthogonal_phase11_note.md) (Phase 11: sub-0.862 `d = 8` `[[14042, 2342, 8]]` by streaming 2-Stage `B`-Check Reduction at `r_D = 38`)
+  - [`msd_triorthogonal_phase12_note.md`](docs/msd_triorthogonal_phase12_note.md) (Phase 12: sub-0.846 `d = 8` `[[55904, 9632, 8]]` by exact degree-4 localization at `L = 15, r = 6`, Wills Lemma 4.1 crossing `m = 56`)
 - [`src/qc_lab/`](src/qc_lab/) — Exact pure-Python `GF(2)` and rational-interval modules (`msd_triorthogonal.py`, `msd_uuv.py`).
-- [`scripts/`](scripts/) — 21 C11 exact verifiers, C11/Python design generators, certification pipelines, Lemma 4.1 crossing calculators, and deterministic note renderers.
-- [`tests/`](tests/) — Phase 9, Phase 10, and Phase 11 end-to-end `pytest` suites (`test_msd_phase9.py`, `test_msd_phase10.py`, `test_msd_phase11.py`).
-- [`data/msd_triorthogonal/`](data/msd_triorthogonal/) — Compact design JSONs, exact JSON certificates, matrix sidecars, negative controls, cross-phase regressions, pinned frontier snapshots, and Lemma 4.1 comparison tables for Phases 1–9.
+- [`scripts/`](scripts/) — 23 C11 exact verifiers, C11/Python design generators, certification pipelines, Lemma 4.1 crossing calculators, and deterministic note renderers.
+- [`tests/`](tests/) — Phase 9, Phase 10, Phase 11, and Phase 12 end-to-end `pytest` suites (`test_msd_phase9.py`, `test_msd_phase10.py`, `test_msd_phase11.py`, `test_msd_phase12.py`).
+- [`data/msd_triorthogonal/`](data/msd_triorthogonal/) — Compact design JSONs, exact JSON certificates, matrix sidecars, negative controls, cross-phase regressions, pinned frontier snapshots, and Lemma 4.1 comparison tables for Phases 1–12.
 
 ---
 

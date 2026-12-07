@@ -1,0 +1,32 @@
+{
+  "schema": "msd_phase12_summary_v1",
+  "steps_present": [
+    "main",
+    "main_inject_K",
+    "main_inject_P",
+    "main_inject_PK",
+    "main_inject_PP",
+    "main_inject_PPP",
+    "main_inject_none",
+    "baseline_phase11_w4",
+    "ctrl_copy0_w4",
+    "ctrl_localized_r36_copy0_w4"
+  ],
+  "steps_missing": [],
+  "certified_factories": [
+    {
+      "name": "L15_r6_hyper14_c86_s0_k9632",
+      "cert_file": "data/msd_triorthogonal/phase12/qc-msd-55904-9632-8.json",
+      "design_file": "data/msd_triorthogonal/phase12/designs/uuv_rm2_l15_r6_hyper14_c86_s0_55904_9632.json",
+      "n": 55904,
+      "k": 9632,
+      "d": 8,
+      "r_chk": 438,
+      "gamma_9dp": [
+        "0.845681405",
+        "0.845681406"
+      ],
+      "dual_engine_agreement": true
+    }
+  ]
+}
