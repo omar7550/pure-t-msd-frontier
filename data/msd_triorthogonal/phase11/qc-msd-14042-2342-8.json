@@ -1,0 +1,469 @@
+{
+  "schema": "msd_phase11_certificate_v1",
+  "name": "L13_r5_hyper12_c156_s0_k2342",
+  "role": "d8_two_stage_reduction_rD38",
+  "parameters": {
+    "n": 14042,
+    "k": 2342,
+    "d": 8,
+    "r_chk": 130,
+    "N_rows": 2472
+  },
+  "gamma_9dp": [
+    "0.861311817",
+    "0.861311818"
+  ],
+  "gamma_80dp": [
+    "0.86131181738952322644233567417242195720366339275119595775794572750883156872984977",
+    "0.86131181738952322644233567417242195720366339275119595775794572750883156872984978"
+  ],
+  "dk_minus_n": 4694,
+  "design_file": "data/msd_triorthogonal/phase11/designs/uuv_rm2_l13_r5_hyper12_c156_s0_14042_2342.json",
+  "design_sha256": "456e9c029bf65743503d4626311f7ccd48fc290fda5b5e33293143c29d444ec0",
+  "triorthogonality_lemma": {
+    "family": "uuv_rm2",
+    "L": 13,
+    "r": 5,
+    "condition": "2r + 2 = 12 < L = 13",
+    "max_triple_degree": 12,
+    "all_monomials_up_to_max_degree_even": true
+  },
+  "compiler_flags": [
+    "-std=c11",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DNDEBUG",
+    "-fsanitize=undefined",
+    "-fno-sanitize-recover=all",
+    "-pthread"
+  ],
+  "engine_sources": {
+    "engine1": {
+      "path": "scripts/msd_phase11_engine1.c",
+      "sha256": "5a3247412fe6802bd82c97d0d1a1baec7d4096db3b552fdfb3c248a93cc08a84"
+    },
+    "engine2": {
+      "path": "scripts/msd_phase11_engine2.c",
+      "sha256": "b24fe42449dbf67455f0a753df142dbc94d268ca9275c73c296e8889ff191c92"
+    }
+  },
+  "commands": {
+    "engine1": [
+      "nice",
+      "-n",
+      "15",
+      "<engine1>",
+      "--design",
+      "data/msd_triorthogonal/phase11/designs/uuv_rm2_l13_r5_hyper12_c156_s0_14042_2342.json",
+      "--max-weight",
+      "7",
+      "--check-moments",
+      "--threads",
+      "3"
+    ],
+    "engine2": [
+      "nice",
+      "-n",
+      "15",
+      "<engine2>",
+      "--design",
+      "data/msd_triorthogonal/phase11/designs/uuv_rm2_l13_r5_hyper12_c156_s0_14042_2342.json",
+      "--max-weight",
+      "7",
+      "--check-moments",
+      "--threads",
+      "3"
+    ]
+  },
+  "dual_engine_agreement": true,
+  "engine1": {
+    "schema": "msd_phase11_verify_v1",
+    "engine": "msd_phase11_engine1",
+    "algorithm": "forward_gj_plus_chained_buckets_max_t1_filter_plus_open_hash_stage2_gray8",
+    "family": "uuv_rm2",
+    "mode": "two-stage",
+    "L": 13,
+    "r": 5,
+    "s": 0,
+    "n": 14042,
+    "k": 2342,
+    "r_chk": 130,
+    "n_parent": 16384,
+    "dim_A": 2380,
+    "dim_B": 92,
+    "G1_identity_and_G0_zero_on_punctures": true,
+    "aut_declared": true,
+    "aut_group_verified": true,
+    "aut_field_bits": 12,
+    "aut_group_order": 156,
+    "max_kept_orbit_size": 156,
+    "aut_kept_orbits": 125,
+    "base": {
+      "n_base": 5850,
+      "delta": 38,
+      "n_P": 2342,
+      "rank_A_on_P": 2342,
+      "hyp_rank_A_on_P_full": true,
+      "double_punctures": 0,
+      "hyp_no_double_punctures": true,
+      "fold_rows_checked": 38,
+      "fold_rows_in_G0_rowspace": true,
+      "slack_beta_rank": 92,
+      "slack_syn_rank": 92,
+      "slack_joint_rank": 92,
+      "slack_injective": true,
+      "bperp_dim_B": 92,
+      "bperp_points": 8192,
+      "bperp_generators_verified": 169,
+      "bperp_orbit_chain": [
+        8192,
+        8191,
+        8190,
+        8188
+      ],
+      "bperp_lookups": 33525772,
+      "bperp_zero_sum_sets_weight_le_7": 0,
+      "bperp_weight8_flat_verified": true,
+      "bperp_distance": 8,
+      "aut_group_verified": true,
+      "aut_group_order": 156,
+      "max_orbit_size": 156,
+      "orbits": 51,
+      "hypotheses_verified": true
+    },
+    "tamper_w4": false,
+    "tamper_w7": false,
+    "tamper_slack": "none",
+    "tamper_base_weight": 0,
+    "base_words_all_w1_to_w4": [
+      0,
+      0,
+      0,
+      910
+    ],
+    "base_words": [
+      0,
+      0,
+      0,
+      18,
+      1734,
+      1412251,
+      1184899187
+    ],
+    "d_ge_5": true,
+    "d_ge_6": true,
+    "d_ge_7": true,
+    "d_ge_8": true,
+    "d_ge_9": false,
+    "explicit_witness_verified": true,
+    "explicit_witness_weight": 8,
+    "explicit_witness_label_weight": 8,
+    "explicit_witness_cols": [
+      7007,
+      12,
+      7114,
+      7117,
+      1780,
+      8777,
+      1792,
+      1802
+    ],
+    "search": {
+      "code": "base_D",
+      "columns": 5850,
+      "syndrome_bits": 38,
+      "orbit_reduced": true,
+      "anchors": 51,
+      "max_weight_requested": 7,
+      "anchored_ran": true,
+      "table_set_size": 3,
+      "pass_bits": 17,
+      "table_items": 33349828200,
+      "table_items_expected": 33349828200,
+      "queries": [
+        0,
+        118821,
+        224895605,
+        330097336791
+      ],
+      "queries_expected": [
+        0,
+        118821,
+        224895605,
+        330097336791
+      ]
+    },
+    "stage2": {
+      "max_total_weight": 7,
+      "max_slack_weight": 3,
+      "syndrome_bits": 130,
+      "kept_copies_of_P": 2342,
+      "base_points": 5850,
+      "canonical_words": [
+        0,
+        0,
+        0,
+        18,
+        1734,
+        1412251,
+        1184899187
+      ],
+      "lifts": [
+        0,
+        0,
+        0,
+        620543062656,
+        152564200512,
+        211769861952,
+        151667095936
+      ],
+      "accepted": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harmful": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted_by_slack": {
+        "none": 0,
+        "one_P": 0,
+        "two_P": 0,
+        "pair_K": 0,
+        "three_P": 0,
+        "one_P_and_pair_K": 0
+      },
+      "least_accepted_weight": 0,
+      "least_accepted_cols": [],
+      "least_base_word_weight": 4,
+      "least_base_word_points": [
+        3,
+        649,
+        6748,
+        6969
+      ]
+    },
+    "moments": {
+      "passed": true,
+      "rows": 2472,
+      "singles_checked": 2472,
+      "singles_bad": 0,
+      "pairs_checked": 3054156,
+      "pairs_bad": 0,
+      "triples_checked": 2514588440,
+      "triples_bad": 0,
+      "triples_exhaustive": true
+    },
+    "timings_sec": {
+      "search_sec": 999.176,
+      "moments_sec": 33.09,
+      "elapsed_sec": 1035.645
+    }
+  },
+  "engine2": {
+    "schema": "msd_phase11_verify_v1",
+    "engine": "msd_phase11_engine2",
+    "algorithm": "reverse_rref_point_eval_plus_scrambled_mirrored_flat_sorted_min_t3_plus_bsearch_stage2_count4",
+    "family": "uuv_rm2",
+    "mode": "two-stage",
+    "L": 13,
+    "r": 5,
+    "s": 0,
+    "n": 14042,
+    "k": 2342,
+    "r_chk": 130,
+    "n_parent": 16384,
+    "dim_A": 2380,
+    "dim_B": 92,
+    "G1_identity_and_G0_zero_on_punctures": true,
+    "aut_declared": true,
+    "aut_group_verified": true,
+    "aut_field_bits": 12,
+    "aut_group_order": 156,
+    "max_kept_orbit_size": 156,
+    "aut_kept_orbits": 125,
+    "base": {
+      "n_base": 5850,
+      "delta": 38,
+      "n_P": 2342,
+      "rank_A_on_P": 2342,
+      "hyp_rank_A_on_P_full": true,
+      "double_punctures": 0,
+      "hyp_no_double_punctures": true,
+      "fold_rows_checked": 38,
+      "fold_rows_in_G0_rowspace": true,
+      "slack_beta_rank": 92,
+      "slack_syn_rank": 92,
+      "slack_joint_rank": 92,
+      "slack_injective": true,
+      "bperp_dim_B": 92,
+      "bperp_points": 8192,
+      "bperp_generators_verified": 169,
+      "bperp_orbit_chain": [
+        8192,
+        8191,
+        8190,
+        8188
+      ],
+      "bperp_lookups": 33525772,
+      "bperp_zero_sum_sets_weight_le_7": 0,
+      "bperp_weight8_flat_verified": true,
+      "bperp_distance": 8,
+      "aut_group_verified": true,
+      "aut_group_order": 156,
+      "max_orbit_size": 156,
+      "orbits": 51,
+      "hypotheses_verified": true
+    },
+    "tamper_w4": false,
+    "tamper_w7": false,
+    "tamper_slack": "none",
+    "tamper_base_weight": 0,
+    "base_words_all_w1_to_w4": [
+      0,
+      0,
+      0,
+      910
+    ],
+    "base_words": [
+      0,
+      0,
+      0,
+      18,
+      1734,
+      1412251,
+      1184899187
+    ],
+    "d_ge_5": true,
+    "d_ge_6": true,
+    "d_ge_7": true,
+    "d_ge_8": true,
+    "d_ge_9": false,
+    "explicit_witness_verified": true,
+    "explicit_witness_weight": 8,
+    "explicit_witness_label_weight": 8,
+    "explicit_witness_cols": [
+      7007,
+      12,
+      7114,
+      7117,
+      1780,
+      8777,
+      1792,
+      1802
+    ],
+    "search": {
+      "code": "base_D",
+      "columns": 5850,
+      "syndrome_bits": 38,
+      "orbit_reduced": true,
+      "anchors": 51,
+      "max_weight_requested": 7,
+      "anchored_ran": true,
+      "table_set_size": 3,
+      "pass_bits": 17,
+      "table_items": 33349828200,
+      "table_items_expected": 33349828200,
+      "queries": [
+        0,
+        118821,
+        224895605,
+        330097336791
+      ],
+      "queries_expected": [
+        0,
+        118821,
+        224895605,
+        330097336791
+      ]
+    },
+    "stage2": {
+      "max_total_weight": 7,
+      "max_slack_weight": 3,
+      "syndrome_bits": 130,
+      "kept_copies_of_P": 2342,
+      "base_points": 5850,
+      "canonical_words": [
+        0,
+        0,
+        0,
+        18,
+        1734,
+        1412251,
+        1184899187
+      ],
+      "lifts": [
+        0,
+        0,
+        0,
+        620543062656,
+        152564200512,
+        211769861952,
+        151667095936
+      ],
+      "accepted": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "harmful": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted_by_slack": {
+        "none": 0,
+        "one_P": 0,
+        "two_P": 0,
+        "pair_K": 0,
+        "three_P": 0,
+        "one_P_and_pair_K": 0
+      },
+      "least_accepted_weight": 0,
+      "least_accepted_cols": [],
+      "least_base_word_weight": 4,
+      "least_base_word_points": [
+        3,
+        649,
+        6748,
+        6969
+      ]
+    },
+    "moments": {
+      "passed": true,
+      "rows": 2472,
+      "singles_checked": 2472,
+      "singles_bad": 0,
+      "pairs_checked": 3054156,
+      "pairs_bad": 0,
+      "triples_checked": 2514588440,
+      "triples_bad": 0,
+      "triples_exhaustive": true
+    },
+    "timings_sec": {
+      "search_sec": 1596.255,
+      "moments_sec": 30.137,
+      "elapsed_sec": 1631.719
+    }
+  }
+}

@@ -1,8 +1,8 @@
-"""Standalone exact verifier for pure-T magic-state distillation Phases 1-9.
+"""Standalone exact verifier for pure-T magic-state distillation Phases 1-9 & 11.
 
 Uses only the Python 3 standard library and a C11 compiler (`cc`). Every check
 uses explicit conditional checks (never `assert`, so `python3 -O` cannot elide
-any check). Compiles all 17 C11 exact verifiers with strict UBSan flags into a
+any check). Compiles all 19 C11 exact verifiers with strict UBSan flags into a
 temporary directory, keeping the repository working tree clean.
 """
 
@@ -33,6 +33,7 @@ DATA_P6 = DATA / "phase6"
 DATA_P7 = DATA / "phase7"
 DATA_P8 = DATA / "phase8"
 DATA_P9 = DATA / "phase9"
+DATA_P11 = DATA / "phase11"
 
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
@@ -150,6 +151,8 @@ def compile_verifiers(workdir: Path) -> dict[str, Path]:
         ("phase8_verify_hash", ROOT / "scripts" / "msd_phase8_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
         ("phase9_verify_mitm", ROOT / "scripts" / "msd_phase9_verify_mitm.c", [*CFLAGS_STRICT, "-pthread"]),
         ("phase9_verify_hash", ROOT / "scripts" / "msd_phase9_verify_hash.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase11_engine1", ROOT / "scripts" / "msd_phase11_engine1.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase11_engine2", ROOT / "scripts" / "msd_phase11_engine2.c", [*CFLAGS_STRICT, "-pthread"]),
     ]
     bins: dict[str, Path] = {}
     for name, src, flags in specs:
@@ -191,6 +194,7 @@ def verify_provenance_and_notes() -> None:
         "phase7": (ROOT / "scripts" / "msd_phase7_verify_mitm.c", ROOT / "scripts" / "msd_phase7_verify_hash.c"),
         "phase8": (ROOT / "scripts" / "msd_phase8_verify_mitm.c", ROOT / "scripts" / "msd_phase8_verify_hash.c"),
         "phase9": (ROOT / "scripts" / "msd_phase9_verify_mitm.c", ROOT / "scripts" / "msd_phase9_verify_hash.c"),
+        "phase11": (ROOT / "scripts" / "msd_phase11_engine1.c", ROOT / "scripts" / "msd_phase11_engine2.c"),
     }
     engine_hashes = {k: (sha256_file(p1), sha256_file(p2)) for k, (p1, p2) in engine_sources.items()}
 
@@ -283,8 +287,15 @@ def verify_provenance_and_notes() -> None:
             check(sha256_file(ROOT / sec["design_file"]) == sec["design_sha256"], f"phase9 {p9_ctrl_name}[{step_name}] design_sha256 mismatch")
             checked_digests += 3
 
-    # Verify Phase 8 and Phase 9 design generators reproduce all committed design files byte-for-byte
-    for des_script in ("scripts/msd_phase8_designs.py", "scripts/msd_phase9_designs.py"):
+    p11_e1, p11_e2 = engine_hashes["phase11"]
+    p11_cert = json.loads((DATA_P11 / "qc-msd-14042-2342-8.json").read_text(encoding="utf-8"))
+    check(p11_cert["engine_sources"]["engine1"]["sha256"] == p11_e1, "phase11 cert engine1 sha256 mismatch")
+    check(p11_cert["engine_sources"]["engine2"]["sha256"] == p11_e2, "phase11 cert engine2 sha256 mismatch")
+    check(sha256_file(ROOT / p11_cert["design_file"]) == p11_cert["design_sha256"], "phase11 cert design sha256 mismatch")
+    checked_digests += 3
+
+    # Verify Phase 8, Phase 9, and Phase 11 design generators reproduce all committed design files byte-for-byte
+    for des_script in ("scripts/msd_phase8_designs.py", "scripts/msd_phase9_designs.py", "scripts/msd_phase11_designs.py"):
         proc_des = subprocess.run(
             [sys.executable, str(ROOT / des_script), "--check"],
             env={"PYTHONPATH": str(SRC), "PATH": "/usr/bin:/bin:/usr/local/bin"},
@@ -304,6 +315,7 @@ def verify_provenance_and_notes() -> None:
         "scripts/render_msd_phase7_note.py",
         "scripts/render_msd_phase8_note.py",
         "scripts/render_msd_phase9_note.py",
+        "scripts/render_msd_phase11_note.py",
     ]
     for script in renderers:
         proc = subprocess.run(
@@ -1142,6 +1154,19 @@ def verify_frontier_and_lemma41() -> None:
     check(p9_fac["published"]["table_v"]["rows_at_or_below_factory_all_n"] == 0, "Phase 9 d=8 must beat TABLE V d=8")
     check(14055 * 2290 == 32185950 < 14094 * 2329 == 32824926, "Phase 9 [[14055,2329,8]] must strictly beat Phase 8 [[14094,2290,8]]")
 
+    p11_lem = import_script("msd_phase11_lemma41")
+    p11_comp = json.loads((DATA_P11 / "phase11_comparisons.json").read_text(encoding="utf-8"))
+    p11_fac = p11_comp["factories"][0]
+    p11_fresh = p11_lem.compute_phase11_comparisons(
+        {"name": p11_fac["name"], "n": p11_fac["n"], "k": p11_fac["k"], "d": p11_fac["d"]},
+        snap_path,
+    )
+    check(json.loads(json.dumps(p11_fresh)) == p11_comp, "Phase 11 Lemma 4.1 / catalogue comparison JSON mismatch")
+    check(p11_fac["wills_lemma41_crossing"]["factory_beats_every_member_with_m_below"] == 52, "Phase 11 d=8 Lemma 4.1 crossing must be m=52")
+    check(p11_fac["published"]["catalogue"]["rows_at_or_below_factory_all_n"] == 0, "Phase 11 d=8 must beat all 19 exact catalogue rows")
+    check(p11_fac["published"]["table_v"]["rows_at_or_below_factory_all_n"] == 0, "Phase 11 d=8 must beat TABLE V d=8")
+    check(14042 * 2329 == 32703818 < 14055 * 2342 == 32916810, "Phase 11 [[14042,2342,8]] must strictly beat Phase 9 [[14055,2329,8]]")
+
     print(
         "  [PASS] Live catalogue @ 7f738166 (1,522 pure-T: 350 d=3, 98 d=4, 115 d=5, 56 d=6, 44 d=7, 19 d=8, 13 exact n<=1000 d=9) & "
         "arXiv:2610.06535v1 TABLE V exact integer comparisons verified."
@@ -1180,8 +1205,8 @@ def main() -> None:
 
     elapsed = time.monotonic() - t_start
     print(
-        f"\nALL CHECKS PASSED: 30/30 exact-certified pure-T factories "
-        f"(11 d=3, 5 d=4, 3 d=5, 2 d=6, 3 d=7, 5 d=8, 1 d=9) verified cleanly in {elapsed:.2f}s."
+        f"\nALL CHECKS PASSED: 31/31 exact-certified pure-T factories "
+        f"(11 d=3, 5 d=4, 3 d=5, 2 d=6, 3 d=7, 6 d=8, 1 d=9) verified cleanly in {elapsed:.2f}s."
     )
 
 

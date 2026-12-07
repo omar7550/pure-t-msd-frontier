@@ -1,0 +1,330 @@
+{
+  "schema": "msd_phase11_comparisons_v1",
+  "source": {
+    "snapshot_file": "data/msd_triorthogonal/frontier_snapshot.json",
+    "catalogue_commit": "7f738166c013444c401f7afde04294f8627afc4e",
+    "catalogue_population": "live_catalog.pure_T rows of the snapshot that pass the pure-T filter",
+    "catalogue_filter": {
+      "filter": "gate_family == 'T' and gate == '0+1+...+(k-1)'",
+      "gate_record_file": "data/msd_triorthogonal/uuv_d4_catalogue_gates.json",
+      "snapshot_rows": 1525,
+      "rows_passing_filter": 1522,
+      "rows_left_out": [
+        {
+          "label": "25.2.2.a",
+          "n": 25,
+          "k": 2,
+          "d": 2,
+          "gate": "0+01"
+        },
+        {
+          "label": "76.2.4.a",
+          "n": 76,
+          "k": 2,
+          "d": 4,
+          "gate": "0+01"
+        },
+        {
+          "label": "117.2.4.a",
+          "n": 117,
+          "k": 2,
+          "d": 4,
+          "gate": "0+01"
+        }
+      ]
+    },
+    "catalogue_rows_total": 1522,
+    "paper_table": "arXiv:2610.06535v1 TABLE V (paper_2610_06535_table1.pure_T rows of the snapshot)",
+    "paper_table_rows_total": 220,
+    "wills_paper": "arXiv:2608.24000v1 Lemma 4.1 and Example 3.8",
+    "comparison_functions": "scripts/msd_phase8_lemma41.py",
+    "series_terms_for_80_digit_enclosures": 600
+  },
+  "factories": [
+    {
+      "name": "L13_r5_hyper12_c156_s0_k2342",
+      "n": 14042,
+      "k": 2342,
+      "d": 8,
+      "scope_n_cap": null,
+      "gamma_9dp": [
+        "0.861311817",
+        "0.861311818"
+      ],
+      "gamma_80dp": [
+        "0.86131181738952322644233567417242195720366339275119595775794572750883156872984977",
+        "0.86131181738952322644233567417242195720366339275119595775794572750883156872984978"
+      ],
+      "dk_minus_n": 4694,
+      "sublinear_n_lt_dk": true,
+      "thresholds": [
+        {
+          "p": 87,
+          "q": 100,
+          "threshold": "87/100",
+          "statement": "n^100 < d^87 * k^100",
+          "lhs_decimal_digits": 415,
+          "rhs_decimal_digits": 416,
+          "holds": true
+        },
+        {
+          "p": 173,
+          "q": 200,
+          "threshold": "173/200",
+          "statement": "n^200 < d^173 * k^200",
+          "lhs_decimal_digits": 830,
+          "rhs_decimal_digits": 831,
+          "holds": true
+        },
+        {
+          "p": 431,
+          "q": 500,
+          "threshold": "431/500",
+          "statement": "n^500 < d^431 * k^500",
+          "lhs_decimal_digits": 2074,
+          "rhs_decimal_digits": 2075,
+          "holds": true
+        },
+        {
+          "p": 603,
+          "q": 700,
+          "threshold": "603/700",
+          "statement": "n^700 < d^603 * k^700",
+          "lhs_decimal_digits": 2904,
+          "rhs_decimal_digits": 2904,
+          "holds": true
+        }
+      ],
+      "published": {
+        "catalogue": {
+          "rows_exact_d_all_n": 19,
+          "rows_exact_d_in_scope": 19,
+          "scope_n_cap": null,
+          "rows_at_or_below_factory_in_scope": 0,
+          "rows_at_or_below_factory_all_n": 0,
+          "rows_at_or_below_factory_all_n_list": [],
+          "best_in_scope": {
+            "n": 1893,
+            "k": 155,
+            "d": 8,
+            "gamma_9dp": [
+              "1.203444763",
+              "1.203444764"
+            ],
+            "label": "1893.155.8.a",
+            "ref_n": 1893,
+            "ref_k": 155,
+            "lhs_n_times_refk": 2176510,
+            "rhs_refn_times_k": 4433406,
+            "factory_strictly_lower_gamma": true
+          },
+          "best_all_n": {
+            "n": 1893,
+            "k": 155,
+            "d": 8,
+            "gamma_9dp": [
+              "1.203444763",
+              "1.203444764"
+            ],
+            "label": "1893.155.8.a",
+            "ref_n": 1893,
+            "ref_k": 155,
+            "lhs_n_times_refk": 2176510,
+            "rhs_refn_times_k": 4433406,
+            "factory_strictly_lower_gamma": true
+          }
+        },
+        "table_v": {
+          "rows_exact_d_all_n": 1,
+          "rows_exact_d_in_scope": 1,
+          "scope_n_cap": null,
+          "rows_at_or_below_factory_in_scope": 0,
+          "rows_at_or_below_factory_all_n": 0,
+          "rows_at_or_below_factory_all_n_list": [],
+          "best_in_scope": {
+            "n": 742,
+            "k": 36,
+            "d": 8,
+            "gamma_9dp": [
+              "1.455116791",
+              "1.455116792"
+            ],
+            "ref_n": 742,
+            "ref_k": 36,
+            "lhs_n_times_refk": 505512,
+            "rhs_refn_times_k": 1737764,
+            "factory_strictly_lower_gamma": true
+          },
+          "best_all_n": {
+            "n": 742,
+            "k": 36,
+            "d": 8,
+            "gamma_9dp": [
+              "1.455116791",
+              "1.455116792"
+            ],
+            "ref_n": 742,
+            "ref_k": 36,
+            "lhs_n_times_refk": 505512,
+            "rhs_refn_times_k": 1737764,
+            "factory_strictly_lower_gamma": true
+          }
+        },
+        "catalogue_rows_d_ge_with_ratio_at_or_below_in_scope": {
+          "count": 0,
+          "rows": []
+        }
+      },
+      "lab_certificates_same_d": [
+        {
+          "name": "Phase 9 [[14055,2329,8]]",
+          "n": 14055,
+          "k": 2329,
+          "d": 8,
+          "certificate": "data/msd_triorthogonal/phase9/qc-msd-14055-2329-8.json",
+          "gamma_9dp": [
+            "0.864433636",
+            "0.864433637"
+          ],
+          "gamma_80dp": [
+            "0.86443363635227974636584360784485219326377428947562857450595756273972094779337023",
+            "0.86443363635227974636584360784485219326377428947562857450595756273972094779337024"
+          ],
+          "ref_n": 14055,
+          "ref_k": 2329,
+          "lhs_n_times_refk": 32703818,
+          "rhs_refn_times_k": 32916810,
+          "factory_strictly_lower_gamma": true
+        },
+        {
+          "name": "Phase 8 [[14094,2290,8]]",
+          "n": 14094,
+          "k": 2290,
+          "d": 8,
+          "certificate": "data/msd_triorthogonal/phase8/qc-msd-14094-2290-8.json",
+          "gamma_9dp": [
+            "0.873887205",
+            "0.873887206"
+          ],
+          "gamma_80dp": [
+            "0.87388720524968224713815354388589121822503382811004626741518306076841581403260440",
+            "0.87388720524968224713815354388589121822503382811004626741518306076841581403260441"
+          ],
+          "ref_n": 14094,
+          "ref_k": 2290,
+          "lhs_n_times_refk": 32156180,
+          "rhs_refn_times_k": 33008148,
+          "factory_strictly_lower_gamma": true
+        },
+        {
+          "name": "Phase 7 [[3544,552,8]]",
+          "n": 3544,
+          "k": 552,
+          "d": 8,
+          "certificate": "data/msd_triorthogonal/phase7/qc-msd-3544-552-8.json",
+          "gamma_9dp": [
+            "0.894212810",
+            "0.894212811"
+          ],
+          "gamma_80dp": [
+            "0.89421281059228308440359568414773987788711173149279681855446983900196779122924014",
+            "0.89421281059228308440359568414773987788711173149279681855446983900196779122924015"
+          ],
+          "ref_n": 3544,
+          "ref_k": 552,
+          "lhs_n_times_refk": 7751184,
+          "rhs_refn_times_k": 8300048,
+          "factory_strictly_lower_gamma": true
+        },
+        {
+          "name": "Phase 6 [[3589,507,8]]",
+          "n": 3589,
+          "k": 507,
+          "d": 8,
+          "certificate": "data/msd_triorthogonal/phase6/qc-msd-3589-507-8.json",
+          "gamma_9dp": [
+            "0.941174756",
+            "0.941174757"
+          ],
+          "gamma_80dp": [
+            "0.94117475693757898647888628467762371421234430228962637172141503944841057611691862",
+            "0.94117475693757898647888628467762371421234430228962637172141503944841057611691863"
+          ],
+          "ref_n": 3589,
+          "ref_k": 507,
+          "lhs_n_times_refk": 7119294,
+          "rhs_refn_times_k": 8405438,
+          "factory_strictly_lower_gamma": true
+        }
+      ],
+      "example38_all_m": {
+        "distance": 8,
+        "parameter_pairs_r_w": [
+          [
+            6,
+            5
+          ]
+        ],
+        "members_exist": true,
+        "best_member_least_m": {
+          "m": 19,
+          "r": 6,
+          "w": 5,
+          "n": 507624,
+          "k": 16664,
+          "d": 8,
+          "gamma_9dp": [
+            "1.642984539",
+            "1.642984544"
+          ],
+          "ref_n": 507624,
+          "ref_k": 16664,
+          "lhs_n_times_refk": 233995888,
+          "rhs_refn_times_k": 1188855408,
+          "factory_strictly_lower_gamma": true
+        }
+      },
+      "wills_lemma41_crossing": {
+        "distance": 8,
+        "first_admissible_m": 14,
+        "factory_beats_every_member_with_m_below": 52,
+        "members_enumerated_for_m_from_3_to": 52,
+        "best_beaten_member": {
+          "m": 50,
+          "h": 21,
+          "w": 22,
+          "r": 23,
+          "n": 965973590168268,
+          "k": 159926316674356,
+          "d": 8,
+          "gamma_9dp": [
+            "0.864858795",
+            "0.864858796"
+          ],
+          "ref_n": 965973590168268,
+          "ref_k": 159926316674356,
+          "lhs_n_times_refk": 2245685338741306952,
+          "rhs_refn_times_k": 2262310148174083656,
+          "factory_strictly_lower_gamma": true
+        },
+        "first_crossing_member": {
+          "m": 52,
+          "h": 22,
+          "w": 23,
+          "r": 24,
+          "n": 3855250900403824,
+          "k": 648348726966672,
+          "d": 8,
+          "gamma_9dp": [
+            "0.857327615",
+            "0.857327616"
+          ],
+          "lhs_willsn_times_k": 9028997608745755808,
+          "rhs_n_times_willsk": 9104112824066008224,
+          "wills_at_or_below_factory": true,
+          "length_ratio_floor": 274551410084
+        }
+      }
+    }
+  ]
+}
