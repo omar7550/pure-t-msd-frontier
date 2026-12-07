@@ -36,6 +36,7 @@ DATA_P9 = DATA / "phase9"
 DATA_P10 = DATA / "phase10"
 DATA_P11 = DATA / "phase11"
 DATA_P12 = DATA / "phase12"
+DATA_P13 = DATA / "phase13"
 
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
@@ -157,6 +158,8 @@ def compile_verifiers(workdir: Path) -> dict[str, Path]:
         ("phase11_engine2", ROOT / "scripts" / "msd_phase11_engine2.c", [*CFLAGS_STRICT, "-pthread"]),
         ("phase12_engine1", ROOT / "scripts" / "msd_phase12_engine1.c", [*CFLAGS_STRICT, "-pthread"]),
         ("phase12_engine2", ROOT / "scripts" / "msd_phase12_engine2.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase13_engine1", ROOT / "scripts" / "msd_phase13_engine1.c", [*CFLAGS_STRICT, "-pthread"]),
+        ("phase13_engine2", ROOT / "scripts" / "msd_phase13_engine2.c", [*CFLAGS_STRICT, "-pthread"]),
     ]
     bins: dict[str, Path] = {}
     for name, src, flags in specs:
@@ -201,6 +204,7 @@ def verify_provenance_and_notes() -> None:
         "phase10": (ROOT / "scripts" / "msd_phase10_verify_mitm.c", ROOT / "scripts" / "msd_phase10_verify_hash.c"),
         "phase11": (ROOT / "scripts" / "msd_phase11_engine1.c", ROOT / "scripts" / "msd_phase11_engine2.c"),
         "phase12": (ROOT / "scripts" / "msd_phase12_engine1.c", ROOT / "scripts" / "msd_phase12_engine2.c"),
+        "phase13": (ROOT / "scripts" / "msd_phase13_engine1.c", ROOT / "scripts" / "msd_phase13_engine2.c"),
     }
     engine_hashes = {k: (sha256_file(p1), sha256_file(p2)) for k, (p1, p2) in engine_sources.items()}
 
@@ -340,13 +344,24 @@ def verify_provenance_and_notes() -> None:
     check(sha256_file(ROOT / p12_cert["design_file"]) == p12_cert["design_sha256"], "phase12 cert design sha256 mismatch")
     checked_digests += 3
 
-    # Verify Phase 8, Phase 9, Phase 10, Phase 11, and Phase 12 design generators reproduce all committed design files byte-for-byte
+    p13_e1, p13_e2 = engine_hashes["phase13"]
+    p13_cert = json.loads((DATA_P13 / "qc-msd-121536-9536-16.json").read_text(encoding="utf-8"))
+    p13_sum = json.loads((DATA_P13 / "phase13_summary.json").read_text(encoding="utf-8"))
+    check(p13_cert["engine_sources"]["engine1"]["sha256"] == p13_e1, "phase13 cert engine1 sha256 mismatch")
+    check(p13_cert["engine_sources"]["engine2"]["sha256"] == p13_e2, "phase13 cert engine2 sha256 mismatch")
+    check(p13_sum["engine_sources"]["engine1"]["sha256"] == p13_e1, "phase13 summary engine1 sha256 mismatch")
+    check(p13_sum["engine_sources"]["engine2"]["sha256"] == p13_e2, "phase13 summary engine2 sha256 mismatch")
+    check(sha256_file(ROOT / p13_cert["design_file"]) == p13_cert["design_sha256"], "phase13 cert design sha256 mismatch")
+    checked_digests += 5
+
+    # Verify Phase 8, Phase 9, Phase 10, Phase 11, Phase 12, and Phase 13 design generators reproduce all committed design files byte-for-byte
     for des_script in (
         "scripts/msd_phase8_designs.py",
         "scripts/msd_phase9_designs.py",
         "scripts/msd_phase10_designs.py",
         "scripts/msd_phase11_designs.py",
         "scripts/msd_phase12_designs.py",
+        "scripts/msd_phase13_designs.py",
     ):
         proc_des = subprocess.run(
             [sys.executable, str(ROOT / des_script), "--check"],
@@ -370,6 +385,7 @@ def verify_provenance_and_notes() -> None:
         "scripts/render_msd_phase10_note.py",
         "scripts/render_msd_phase11_note.py",
         "scripts/render_msd_phase12_note.py",
+        "scripts/render_msd_phase13_note.py",
     ]
     for script in renderers:
         proc = subprocess.run(
@@ -1245,6 +1261,20 @@ def verify_frontier_and_lemma41() -> None:
     check(p12_fac["published"]["table_v"]["rows_at_or_below_factory_all_n"] == 0, "Phase 12 d=8 must beat TABLE V d=8")
     check(55904 * 2342 == 130927168 < 14042 * 9632 == 135252544, "Phase 12 [[55904,9632,8]] must strictly beat Phase 11 [[14042,2342,8]]")
 
+    p13_lem = import_script("msd_phase13_lemma41")
+    p13_comp = json.loads((DATA_P13 / "phase13_comparisons.json").read_text(encoding="utf-8"))
+    p13_fac = p13_comp["factories"][0]
+    p13_fresh = p13_lem.compute_phase13_comparisons(
+        {"name": p13_fac["name"], "n": p13_fac["n"], "k": p13_fac["k"], "d": p13_fac["d"]},
+        snap_path,
+    )
+    check(json.loads(json.dumps(p13_fresh)) == p13_comp, "Phase 13 Lemma 4.1 / catalogue comparison JSON mismatch")
+    check(p13_fac["wills_lemma41_crossing"]["factory_beats_every_member_with_m_below"] == 33, "Phase 13 d=16 Lemma 4.1 crossing must be m=33")
+    check(p13_fac["published"]["catalogue"]["rows_at_or_below_factory_all_n"] == 0, "Phase 13 d=16 must beat all 2 exact d=16 catalogue rows")
+    check(p13_fac["published"]["catalogue_all_d_ge_9_exact"]["rows_with_gamma_at_or_below_factory"] == 0, "Phase 13 d=16 must beat all 97 exact d>=9 catalogue rows")
+    check(p13_fac["published"]["table_v_all_d_ge_9_exact"]["rows_with_gamma_at_or_below_factory"] == 0, "Phase 13 d=16 must beat TABLE V exact d>=9")
+    check(16 * 9536 - 121536 == 31040, "Phase 13 [[121536,9536,16]] dk - n margin mismatch")
+
     print(
         "  [PASS] Live catalogue @ 7f738166 (1,522 pure-T: 350 d=3, 98 d=4, 115 d=5, 56 d=6, 44 d=7, 19 d=8, 13 exact n<=1000 d=9) & "
         "arXiv:2610.06535v1 TABLE V exact integer comparisons verified."
@@ -1283,8 +1313,8 @@ def main() -> None:
 
     elapsed = time.monotonic() - t_start
     print(
-        f"\nALL CHECKS PASSED: 35/35 exact-certified pure-T factories "
-        f"(11 d=3, 5 d=4, 3 d=5, 2 d=6, 3 d=7, 7 d=8, 2 d=9, 1 d=10) verified cleanly in {elapsed:.2f}s."
+        f"\nALL CHECKS PASSED: 36/36 exact-certified pure-T factories "
+        f"(11 d=3, 5 d=4, 3 d=5, 2 d=6, 3 d=7, 7 d=8, 2 d=9, 1 d=10, 1 d=16) verified cleanly in {elapsed:.2f}s."
     )
 
 

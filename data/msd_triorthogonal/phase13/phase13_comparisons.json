@@ -1,0 +1,332 @@
+{
+  "schema": "msd_phase13_comparisons_v1",
+  "source": {
+    "snapshot_file": "data/msd_triorthogonal/frontier_snapshot.json",
+    "catalogue_commit": "7f738166c013444c401f7afde04294f8627afc4e",
+    "catalogue_population": "live_catalog.pure_T rows of the snapshot that pass the pure-T filter",
+    "catalogue_filter": {
+      "filter": "gate_family == 'T' and gate == '0+1+...+(k-1)'",
+      "gate_record_file": "data/msd_triorthogonal/uuv_d4_catalogue_gates.json",
+      "snapshot_rows": 1525,
+      "rows_passing_filter": 1522,
+      "rows_excluded": [
+        {
+          "label": "25.2.2.a",
+          "n": 25,
+          "k": 2,
+          "d": 2,
+          "gate": "0+01"
+        },
+        {
+          "label": "76.2.4.a",
+          "n": 76,
+          "k": 2,
+          "d": 4,
+          "gate": "0+01"
+        },
+        {
+          "label": "117.2.4.a",
+          "n": 117,
+          "k": 2,
+          "d": 4,
+          "gate": "0+01"
+        }
+      ]
+    },
+    "catalogue_rows_total": 1522,
+    "paper_table": "arXiv:2610.06535v1 TABLE V (paper_2610_06535_table1.pure_T rows of the snapshot)",
+    "paper_table_rows_total": 220,
+    "wills_paper": "arXiv:2608.24000v1 Lemma 4.1 and Example 3.8 (1 <= w < r)",
+    "comparison_functions": "scripts/msd_phase13_lemma41.py",
+    "series_terms_for_80_digit_enclosures": 1200
+  },
+  "factories": [
+    {
+      "name": "L16_r6_s4x4_s0_k9536",
+      "n": 121536,
+      "k": 9536,
+      "d": 16,
+      "scope_n_cap": null,
+      "gamma_9dp": [
+        "0.917963917",
+        "0.917963918"
+      ],
+      "gamma_80dp": [
+        "0.91796391742183398136364238157827834500598266853597486634896457861255165728286801",
+        "0.91796391742183398136364238157827834500598266853597486634896457861255165728286802"
+      ],
+      "dk_minus_n": 31040,
+      "sublinear_n_lt_dk": true,
+      "thresholds": [
+        {
+          "p": 1,
+          "q": 1,
+          "threshold": "1/1",
+          "statement": "n^1 < d^1 * k^1",
+          "lhs_decimal_digits": 6,
+          "rhs_decimal_digits": 6,
+          "holds": true
+        },
+        {
+          "p": 19,
+          "q": 20,
+          "threshold": "19/20",
+          "statement": "n^20 < d^19 * k^20",
+          "lhs_decimal_digits": 102,
+          "rhs_decimal_digits": 103,
+          "holds": true
+        },
+        {
+          "p": 23,
+          "q": 25,
+          "threshold": "23/25",
+          "statement": "n^25 < d^23 * k^25",
+          "lhs_decimal_digits": 128,
+          "rhs_decimal_digits": 128,
+          "holds": true
+        },
+        {
+          "p": 459,
+          "q": 500,
+          "threshold": "459/500",
+          "statement": "n^500 < d^459 * k^500",
+          "lhs_decimal_digits": 2543,
+          "rhs_decimal_digits": 2543,
+          "holds": true
+        }
+      ],
+      "published": {
+        "catalogue": {
+          "rows_exact_d_all_n": 2,
+          "rows_at_or_below_factory_all_n": 0,
+          "rows_at_or_below_factory_all_n_list": [],
+          "best_all_n": {
+            "n": 1476,
+            "k": 32,
+            "d": 16,
+            "gamma_9dp": [
+              "1.381868291",
+              "1.381869333"
+            ],
+            "label": "1476.32.16.a",
+            "ref_n": 1476,
+            "ref_k": 32,
+            "lhs_n_times_refk": 3889152,
+            "rhs_refn_times_k": 14075136,
+            "factory_strictly_lower_gamma": true
+          }
+        },
+        "table_v": {
+          "rows_exact_d_all_n": 0,
+          "rows_at_or_below_factory_all_n": 0,
+          "rows_at_or_below_factory_all_n_list": []
+        },
+        "catalogue_all_d_ge_9_exact": {
+          "rows_total": 97,
+          "rows_with_gamma_lt_1": 0,
+          "rows_with_gamma_at_or_below_factory": 0,
+          "best_by_gamma": {
+            "n": 4284,
+            "k": 250,
+            "d": 15,
+            "gamma_9dp": [
+              "1.049161316",
+              "1.049161317"
+            ],
+            "label": "4284.250.15.a",
+            "d_is_exact": true,
+            "factory_strictly_lower_gamma": true
+          }
+        },
+        "table_v_all_d_ge_9_exact": {
+          "rows_total": 1,
+          "rows_with_gamma_lt_1": 0,
+          "rows_with_gamma_at_or_below_factory": 0,
+          "best_by_gamma": {
+            "n": 756,
+            "k": 32,
+            "d": 9,
+            "gamma_9dp": [
+              "1.439227244",
+              "1.439227245"
+            ],
+            "factory_strictly_lower_gamma": true
+          }
+        },
+        "catalogue_all_d_ge_9_including_lb": {
+          "rows_total": 130,
+          "rows_exact": 97,
+          "rows_lower_bound_only": 33,
+          "comparison_basis": "reported_distance_floor",
+          "rows_with_reported_floor_gamma_lt_1": 22,
+          "rows_with_reported_floor_gamma_at_or_below_factory": 0,
+          "best_by_reported_floor_gamma": {
+            "n": 4578,
+            "k": 180,
+            "d_floor": 29,
+            "reported_floor_gamma_9dp": [
+              "0.961026536",
+              "0.961026538"
+            ],
+            "label": "4578.180.29.a",
+            "d_is_exact": false,
+            "d_upper": null,
+            "factory_strictly_lower_than_reported_floor_gamma": true,
+            "hypothetical_true_d_to_beat_factory": 34
+          }
+        }
+      },
+      "lab_certificates_high_d": [
+        {
+          "name": "Phase 10 [[990,34,10]]",
+          "n": 990,
+          "k": 34,
+          "d": 10,
+          "certificate": "data/msd_triorthogonal/phase10/qc-msd-990-34-10.json",
+          "gamma_9dp": [
+            "1.464156275",
+            "1.464156278"
+          ],
+          "factory_strictly_lower_gamma": true
+        },
+        {
+          "name": "Phase 10 [[969,55,9]]",
+          "n": 969,
+          "k": 55,
+          "d": 9,
+          "certificate": "data/msd_triorthogonal/phase10/qc-msd-969-55-9.json",
+          "gamma_9dp": [
+            "1.305706961",
+            "1.305706962"
+          ],
+          "factory_strictly_lower_gamma": true
+        }
+      ],
+      "example38_all_m": {
+        "distance": 16,
+        "r_upper_bound_exact": 14,
+        "r_upper_bound_proof": "for 1 <= w < r, binom_above(r+1, w) >= C(r+1, r) + C(r+1, r+1) = r + 2, so exact d requires r <= d - 2",
+        "all_m_monotonicity_proof": "for fixed w and every m >= 3r+1 > w, k(m)/2^m = Pr[Bin(m, 1/2) <= w] strictly decreases with m via k(m+1) = 2*k(m) - C(m, w), so n(m)/k(m) = 2^m/k(m) - 1 strictly increases for all m >= 3r+1",
+        "parameter_pairs_r_w": [
+          [
+            4,
+            2
+          ],
+          [
+            14,
+            13
+          ]
+        ],
+        "members_exist": true,
+        "best_member_least_m": {
+          "m": 13,
+          "r": 4,
+          "w": 2,
+          "n": 8100,
+          "k": 92,
+          "d": 16,
+          "gamma_9dp": [
+            "1.614791711",
+            "1.615074133"
+          ],
+          "ref_n": 8100,
+          "ref_k": 92,
+          "lhs_n_times_refk": 11181312,
+          "rhs_refn_times_k": 77241600,
+          "factory_strictly_lower_gamma": true
+        }
+      },
+      "wills_lemma41_crossing": {
+        "distance": 16,
+        "first_admissible_m": 13,
+        "factory_beats_every_member_with_m_below": 33,
+        "members_enumerated_for_m_from_3_to": 33,
+        "best_beaten_member": {
+          "m": 31,
+          "h": 10,
+          "w": 11,
+          "r": 13,
+          "n": 2039847246,
+          "k": 107636402,
+          "d": 16,
+          "gamma_9dp": [
+            "1.061055785",
+            "1.061055786"
+          ],
+          "ref_n": 2039847246,
+          "ref_k": 107636402,
+          "lhs_n_times_refk": 13081697753472,
+          "rhs_refn_times_k": 19451983337856,
+          "factory_strictly_lower_gamma": true
+        },
+        "first_crossing_member": {
+          "m": 33,
+          "h": 11,
+          "w": 13,
+          "r": 14,
+          "n": 7780149459,
+          "k": 809785133,
+          "d": 16,
+          "gamma_9dp": [
+            "0.816046702",
+            "0.816046703"
+          ],
+          "lhs_willsn_times_k": 74191505241024,
+          "rhs_n_times_willsk": 98418045924288,
+          "wills_at_or_below_factory": true,
+          "length_ratio_floor": 64015
+        }
+      },
+      "wills_lemma41_sub1_precedents_d_ge_9": [
+        {
+          "m": 27,
+          "h": 8,
+          "w": 10,
+          "r": 11,
+          "n": 123247456,
+          "k": 10970272,
+          "d": 13,
+          "gamma_9dp": [
+            "0.943100531",
+            "0.943100532"
+          ],
+          "sublinear_n_lt_dk": true,
+          "length_ratio_floor": 1014,
+          "factory_strictly_lower_gamma": true
+        },
+        {
+          "m": 27,
+          "h": 5,
+          "w": 8,
+          "r": 10,
+          "n": 131683741,
+          "k": 2533987,
+          "d": 64,
+          "gamma_9dp": [
+            "0.949916675",
+            "0.949935957"
+          ],
+          "sublinear_n_lt_dk": true,
+          "length_ratio_floor": 1083,
+          "factory_strictly_lower_gamma": true
+        },
+        {
+          "m": 33,
+          "h": 11,
+          "w": 13,
+          "r": 14,
+          "n": 7780149459,
+          "k": 809785133,
+          "d": 16,
+          "gamma_9dp": [
+            "0.816046702",
+            "0.816046703"
+          ],
+          "sublinear_n_lt_dk": true,
+          "length_ratio_floor": 64015,
+          "factory_strictly_lower_gamma": false
+        }
+      ]
+    }
+  ]
+}

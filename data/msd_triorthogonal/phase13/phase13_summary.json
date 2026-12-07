@@ -1,0 +1,54 @@
+{
+  "schema": "msd_phase13_summary_v1",
+  "compiler_flags": [
+    "-std=c11",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DNDEBUG",
+    "-fsanitize=undefined",
+    "-fno-sanitize-recover=all",
+    "-pthread"
+  ],
+  "engine_sources": {
+    "engine1": {
+      "path": "scripts/msd_phase13_engine1.c",
+      "sha256": "b7417dc2f1ead4d9c58629069bcd09fe8254038b020c45230357ef0d14c13a90"
+    },
+    "engine2": {
+      "path": "scripts/msd_phase13_engine2.c",
+      "sha256": "d755366b833a019218d6a243f8237e39562e7db07d74ee633fa7ae039ba20c1f"
+    }
+  },
+  "steps_present": [
+    "main",
+    "main_inject_K",
+    "main_inject_P",
+    "main_inject_PK",
+    "main_inject_PP",
+    "main_inject_PPP",
+    "main_inject_none",
+    "baseline_phase11_w4",
+    "baseline_phase12_w4",
+    "ctrl_copy0_w15",
+    "ctrl_weakened_r73_copy0_w4"
+  ],
+  "steps_missing": [],
+  "certified_factories": [
+    {
+      "name": "L16_r6_s4x4_s0_k9536",
+      "cert_file": "data/msd_triorthogonal/phase13/qc-msd-121536-9536-16.json",
+      "design_file": "data/msd_triorthogonal/phase13/designs/uuv_rm3_l16_r6_s4x4_s0_121536_9536.json",
+      "n": 121536,
+      "k": 9536,
+      "d": 16,
+      "r_chk": 6054,
+      "gamma_9dp": [
+        "0.917963917",
+        "0.917963918"
+      ],
+      "dual_engine_agreement": true
+    }
+  ]
+}
