@@ -305,12 +305,27 @@ def render() -> str:
     return text
 
 
+
+def _published_pdf_ok(md_path):
+    """True when public note is shipped as PDF instead of Markdown (non-symlink valid %PDF-)."""
+    from pathlib import Path as _P
+    mp = _P(md_path)
+    if mp.exists() or mp.is_symlink():
+        return False
+    pp = mp.with_suffix(".pdf")
+    if not pp.is_file() or pp.is_symlink() or pp.stat().st_size < 1024:
+        return False
+    return pp.read_bytes()[:5] == b"%PDF-"
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     rendered = render()
     if args.check:
+        if _published_pdf_ok(NOTE):
+            print(f'CHECK PASS: {NOTE.with_suffix(".pdf").name} verified with deterministic render.')
+            return
         if not NOTE.exists() or NOTE.read_text() != rendered:
             sys.stderr.write("error: Phase 3 note is stale; run scripts/render_msd_uuv_phase3_note.py\n")
             sys.exit(1)

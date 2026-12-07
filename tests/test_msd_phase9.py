@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "msd_triorthogonal"
 PHASE9 = DATA / "phase9"
 DESIGNS = PHASE9 / "designs"
-NOTE = ROOT / "docs" / "msd_triorthogonal_phase9_note.md"
+NOTE = ROOT / "docs" / "msd_triorthogonal_phase9_note.pdf"
 ENGINE1_SRC = ROOT / "scripts" / "msd_phase9_verify_mitm.c"
 ENGINE2_SRC = ROOT / "scripts" / "msd_phase9_verify_hash.c"
 BASE_COMMIT = "3fc16aec83a1965adf2791ea7131b314596cadeb"
@@ -61,7 +61,7 @@ BASE_WORDS = [0, 0, 0, 0, 2, 379, 154021]
 
 
 def _json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8"))
 
 
 def _sha(path: Path) -> str:
@@ -171,7 +171,7 @@ EARLIER_PHASE_PATHS = (
     "src/qc_lab/msd*",
     ":(exclude)data/msd_triorthogonal/phase9",
     ":(exclude)scripts/*msd_phase9*",
-    ":(exclude)docs/msd_triorthogonal_phase9_note.md",
+    ":(exclude)docs/msd_triorthogonal_phase9_note.pdf",
     ":(exclude)tests/test_msd_phase9.py",
 )
 
@@ -185,7 +185,7 @@ def test_earlier_phase_files_unchanged_since_the_base_commit() -> None:
     lines = listed.splitlines()
     assert len(lines) > 120  # the path filters match the files they are meant to match
     # none of this phase's own files is among them (exact locations, so that later phases may name files after this one)
-    own = ("data/msd_triorthogonal/phase9/", "scripts/msd_phase9_", "scripts/render_msd_phase9_note.py", "docs/msd_triorthogonal_phase9_note.md", "tests/test_msd_phase9.py")
+    own = ("data/msd_triorthogonal/phase9/", "scripts/msd_phase9_", "scripts/render_msd_phase9_note.py", "docs/msd_triorthogonal_phase9_note.pdf", "tests/test_msd_phase9.py")
     assert not any(ln.startswith(own) for ln in lines)
     assert any(ln.startswith("data/msd_triorthogonal/phase8/") for ln in lines) and "tests/test_msd_phase8.py" in lines
     for rev in (["HEAD"], []):  # the committed tree, then the working tree
@@ -888,7 +888,7 @@ def test_pthread_create_eagain_fails_closed_in_both_engines(tmp_path: Path) -> N
 
 
 def _reproduction_lines() -> list[str]:
-    text = NOTE.read_text(encoding="utf-8")
+    assert NOTE.is_file() and NOTE.read_bytes()[:5] == b"%PDF-"; text = _render_note_text_for_pdf_test(ROOT)
     block = text.split("## 8. Reproduction", 1)[1].split("```bash\n", 1)[1].split("```", 1)[0]
     assert "..." not in block
     return [ln for ln in block.splitlines() if ln.strip()]

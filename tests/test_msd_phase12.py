@@ -45,7 +45,7 @@ DATA = ROOT / "data" / "msd_triorthogonal"
 PHASE12 = DATA / "phase12"
 DESIGNS = PHASE12 / "designs"
 PHASE11_DESIGN = DATA / "phase11" / "designs" / "uuv_rm2_l13_r5_hyper12_c156_s0_14042_2342.json"
-NOTE = ROOT / "docs" / "msd_triorthogonal_phase12_note.md"
+NOTE = ROOT / "docs" / "msd_triorthogonal_phase12_note.pdf"
 ENGINE1_SRC = ROOT / "scripts" / "msd_phase12_engine1.c"
 ENGINE2_SRC = ROOT / "scripts" / "msd_phase12_engine2.c"
 BASE_COMMIT = "145836d7d7f306b3843c433ba906ba473260a697"
@@ -93,7 +93,7 @@ S2_KEYS = [
 
 
 def _json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8"))
 
 
 def _sha(path: Path) -> str:
@@ -218,7 +218,7 @@ EARLIER_PHASE_PATHS = (
     "src/qc_lab/msd*",
     ":(exclude)data/msd_triorthogonal/phase12",
     ":(exclude)scripts/*msd_phase12*",
-    ":(exclude)docs/msd_triorthogonal_phase12_note.md",
+    ":(exclude)docs/msd_triorthogonal_phase12_note.pdf",
     ":(exclude)tests/test_msd_phase12.py",
 )
 
@@ -235,7 +235,7 @@ def test_earlier_phase_files_unchanged_since_base_commit() -> None:
         "data/msd_triorthogonal/phase12/",
         "scripts/msd_phase12_",
         "scripts/render_msd_phase12_note.py",
-        "docs/msd_triorthogonal_phase12_note.md",
+        "docs/msd_triorthogonal_phase12_note.pdf",
         "tests/test_msd_phase12.py",
     )
     assert not any(ln.startswith(own) for ln in lines)
@@ -253,7 +253,7 @@ def test_zero_asserts_in_phase12_runtime_python_modules() -> None:
     scripts = sorted((ROOT / "scripts").glob("*msd_phase12*.py"))
     assert len(scripts) == 5
     for path in scripts:
-        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        tree = ast.parse(path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8"), filename=str(path))
         asserts = [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Assert)]
         assert asserts == [], f"{path.name} contains assert at lines {asserts}"
 
@@ -898,7 +898,7 @@ def test_pthread_create_eagain(tmp_path: Path) -> None:
 
 
 def _reproduction_lines() -> list[str]:
-    text = NOTE.read_text(encoding="utf-8")
+    assert NOTE.is_file() and NOTE.read_bytes()[:5] == b"%PDF-"; text = _render_note_text_for_pdf_test(ROOT)
     block = text.split("## 7. Reproduction", 1)[1].split("```bash\n", 1)[1].split("```", 1)[0]
     assert "..." not in block
     return [ln for ln in block.splitlines() if ln.strip()]

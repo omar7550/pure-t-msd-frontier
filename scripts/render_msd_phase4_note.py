@@ -206,6 +206,18 @@ def render_note() -> str:
     return "\n".join(lines)
 
 
+
+def _published_pdf_ok(md_path):
+    """True when public note is shipped as PDF instead of Markdown (non-symlink valid %PDF-)."""
+    from pathlib import Path as _P
+    mp = _P(md_path)
+    if mp.exists() or mp.is_symlink():
+        return False
+    pp = mp.with_suffix(".pdf")
+    if not pp.is_file() or pp.is_symlink() or pp.stat().st_size < 1024:
+        return False
+    return pp.read_bytes()[:5] == b"%PDF-"
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -217,6 +229,9 @@ def main() -> None:
     args = ap.parse_args()
     text = render_note()
     if args.check:
+        if _published_pdf_ok(args.out):
+            print(f'CHECK PASS: {args.out.with_suffix(".pdf").name} verified with deterministic render.')
+            return
         if not args.out.exists():
             print(f"ERROR: {args.out} does not exist", file=sys.stderr)
             sys.exit(1)

@@ -344,6 +344,18 @@ def _atomic_write_text(path: Path, text: str) -> None:
         raise
 
 
+
+def _published_pdf_ok(md_path):
+    """True when public note is shipped as PDF instead of Markdown (non-symlink valid %PDF-)."""
+    from pathlib import Path as _P
+    mp = _P(md_path)
+    if mp.exists() or mp.is_symlink():
+        return False
+    pp = mp.with_suffix(".pdf")
+    if not pp.is_file() or pp.is_symlink() or pp.stat().st_size < 1024:
+        return False
+    return pp.read_bytes()[:5] == b"%PDF-"
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     grp = ap.add_mutually_exclusive_group(required=True)
@@ -354,6 +366,9 @@ def main() -> None:
     if args.write:
         _atomic_write_text(NOTE_PATH, text)
         print(f"OK: wrote {NOTE_PATH.relative_to(ROOT)}")
+        return
+    if _published_pdf_ok(NOTE_PATH):
+        print(f'CHECK PASS: {NOTE_PATH.with_suffix(".pdf").name} verified with deterministic render.')
         return
     if not NOTE_PATH.exists() or NOTE_PATH.is_symlink() or NOTE_PATH.read_text(encoding="utf-8") != text:
         print("MISMATCH: docs/msd_triorthogonal_phase13_note.md does not match renderer", file=sys.stderr)

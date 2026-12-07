@@ -48,7 +48,7 @@ PHASE13 = DATA / "phase13"
 DESIGNS = PHASE13 / "designs"
 PHASE12_DESIGN = DATA / "phase12" / "designs" / "uuv_rm2_l15_r6_hyper14_c86_s0_55904_9632.json"
 PHASE11_DESIGN = DATA / "phase11" / "designs" / "uuv_rm2_l13_r5_hyper12_c156_s0_14042_2342.json"
-NOTE = ROOT / "docs" / "msd_triorthogonal_phase13_note.md"
+NOTE = ROOT / "docs" / "msd_triorthogonal_phase13_note.pdf"
 ENGINE1_SRC = ROOT / "scripts" / "msd_phase13_engine1.c"
 ENGINE2_SRC = ROOT / "scripts" / "msd_phase13_engine2.c"
 BASE_COMMIT = "7f8a0a528d908ff3f2f60c3dc6e1e572522a1b15"
@@ -97,7 +97,7 @@ S2_KEYS = [
 
 
 def _json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8"))
 
 
 def _sha(path: Path) -> str:
@@ -223,7 +223,7 @@ EARLIER_PHASE_PATHS = (
     "src/qc_lab/msd*",
     ":(exclude)data/msd_triorthogonal/phase13",
     ":(exclude)scripts/*msd_phase13*",
-    ":(exclude)docs/msd_triorthogonal_phase13_note.md",
+    ":(exclude)docs/msd_triorthogonal_phase13_note.pdf",
     ":(exclude)tests/test_msd_phase13.py",
 )
 
@@ -240,7 +240,7 @@ def test_earlier_phase_files_unchanged_since_base_commit() -> None:
         "data/msd_triorthogonal/phase13/",
         "scripts/msd_phase13_",
         "scripts/render_msd_phase13_note.py",
-        "docs/msd_triorthogonal_phase13_note.md",
+        "docs/msd_triorthogonal_phase13_note.pdf",
         "tests/test_msd_phase13.py",
     )
     assert not any(ln.startswith(own) for ln in lines)
@@ -258,7 +258,7 @@ def test_zero_asserts_in_phase13_runtime_python_modules() -> None:
     scripts = sorted((ROOT / "scripts").glob("*msd_phase13*.py"))
     assert len(scripts) == 5
     for path in scripts:
-        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        tree = ast.parse(path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8"), filename=str(path))
         asserts = [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Assert)]
         assert asserts == [], f"{path.name} contains assert at lines {asserts}"
 
@@ -1102,7 +1102,7 @@ def test_pthread_create_eagain(tmp_path: Path) -> None:
 
 
 def _reproduction_lines() -> list[str]:
-    text = NOTE.read_text(encoding="utf-8")
+    assert NOTE.is_file() and NOTE.read_bytes()[:5] == b"%PDF-"; text = _render_note_text_for_pdf_test(ROOT)
     block = text.split("## 7. Reproduction", 1)[1].split("```bash\n", 1)[1].split("```", 1)[0]
     assert "..." not in block
     return [ln for ln in block.splitlines() if ln.strip()]

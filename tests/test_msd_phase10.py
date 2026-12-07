@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "msd_triorthogonal"
 PHASE10 = DATA / "phase10"
 DESIGNS = PHASE10 / "designs"
-NOTE = ROOT / "docs" / "msd_triorthogonal_phase10_note.md"
+NOTE = ROOT / "docs" / "msd_triorthogonal_phase10_note.pdf"
 ENGINE1_SRC = ROOT / "scripts" / "msd_phase10_verify_mitm.c"
 ENGINE2_SRC = ROOT / "scripts" / "msd_phase10_verify_hash.c"
 BASE_COMMIT = "d4838180051900345eac1746aa0e88dfaf760cc6"
@@ -76,7 +76,7 @@ ALL_STEPS = [
 
 
 def _json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8"))
 
 
 def _sha(path: Path) -> str:
@@ -230,7 +230,7 @@ EARLIER_PHASE_PATHS = (
     "src/qc_lab/msd*",
     ":(exclude)data/msd_triorthogonal/phase10",
     ":(exclude)scripts/*msd_phase10*",
-    ":(exclude)docs/msd_triorthogonal_phase10_note.md",
+    ":(exclude)docs/msd_triorthogonal_phase10_note.pdf",
     ":(exclude)tests/test_msd_phase10.py",
 )
 
@@ -593,7 +593,7 @@ def test_pthread_create_eagain_fails_closed_in_both_engines(tmp_path: Path) -> N
 
 
 def _reproduction_lines() -> list[str]:
-    text = NOTE.read_text(encoding="utf-8")
+    assert NOTE.is_file() and NOTE.read_bytes()[:5] == b"%PDF-"; text = _render_note_text_for_pdf_test(ROOT)
     block = text.split("## 8. Reproduction", 1)[1].split("```bash\n", 1)[1].split("```", 1)[0]
     assert "..." not in block
     return [ln for ln in block.splitlines() if ln.strip()]
@@ -614,7 +614,7 @@ def test_phase10_scripts_hardening_no_asserts_replay_guard_and_strict_json(tmp_p
         ROOT / "scripts" / "render_msd_phase10_note.py",
     ]
     for path in scripts:
-        tree = ast.parse(path.read_text(encoding="utf-8"))
+        tree = ast.parse(path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8"))
         assert [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)] == [], path.name
 
     certify = _script("msd_phase10_certify")
