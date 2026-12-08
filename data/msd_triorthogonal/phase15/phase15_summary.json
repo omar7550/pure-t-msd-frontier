@@ -1,0 +1,56 @@
+{
+  "schema": "msd_phase15_summary_v1",
+  "compiler_flags": [
+    "-std=c11",
+    "-pedantic-errors",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DNDEBUG",
+    "-fsanitize=undefined",
+    "-fno-sanitize-recover=all",
+    "-pthread"
+  ],
+  "engine_sources": {
+    "engine1": {
+      "path": "scripts/msd_phase15_engine1.c",
+      "sha256": "89fab5bba49f9d9ad5a33fea32f126dfcad5687e9297afa9da96accaad56845b"
+    },
+    "engine2": {
+      "path": "scripts/msd_phase15_engine2.c",
+      "sha256": "6bb08a2df7d2fa1bec6f6c899df6faa2611190cfca6e2f09e5aa2db57e6d6983"
+    }
+  },
+  "steps_present": [
+    "main",
+    "main_inject_K",
+    "main_inject_P",
+    "main_inject_PK",
+    "main_inject_PP",
+    "main_inject_PPP",
+    "main_inject_none",
+    "baseline_phase12_w4",
+    "baseline_phase13_w15",
+    "baseline_phase14_w15",
+    "ctrl_copy0_w15",
+    "ctrl_weakened_r1786_copy0_w4"
+  ],
+  "steps_missing": [],
+  "certified_factories": [
+    {
+      "name": "L18_r7_gf18_c73x18_s0_k51831",
+      "cert_file": "data/msd_triorthogonal/phase15/qc-msd-472457-51831-16.json",
+      "design_file": "data/msd_triorthogonal/phase15/designs/uuv_rm3_l18_r7_gf18_c73x18_s0_472457_51831.json",
+      "n": 472457,
+      "k": 51831,
+      "d": 16,
+      "r_chk": 12161,
+      "gamma_9dp": [
+        "0.797073974",
+        "0.797073975"
+      ],
+      "dual_engine_agreement": true
+    }
+  ]
+}
